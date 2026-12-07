@@ -1,0 +1,13 @@
+{
+ "key": "28de22ad54939b1cfa6f64024c374ffdda7eaf5f00dcf200311c8c4e02625e14",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 7,
+  "tools": 10,
+  "stream": false,
+  "last_message": "[9] src/shop/repositories/base.py:1-13 (read_file)\n<source id=\"9\">\n 1 | from sqlalchemy.orm import Session\n 2 | \n 3 | \n 4 | class BaseRepository:\n 5 |     \"\"\"Generic repository over a SQLAlchemy session.\"\"\"\n 6 | \n 7 |     def __init__(self, session: Session):\n 8 |         self.session = session\n 9 |"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"choices\":[{\"finish_reason\":\"tool_calls\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"type\":\"function\",\"function\":{\"name\":\"find_references\",\"arguments\":\"{\\\"symbol\\\":\\\"BaseRepository\\\"}\"},\"id\":\"izcjFndwguWBHqEYic421gtSSRXOjBj9\"}]}}],\"created\":1796645876,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"system_fingerprint\":\"b13019-2b6867fad\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":27,\"prompt_tokens\":3010,\"total_tokens\":3037,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-wYB24LmPV5RaXl1AR6tqcBxvF11dZkzn\",\"timings\":{\"cache_n\":0,\"prompt_n\":3010,\"prompt_ms\":1335.392,\"prompt_per_token_ms\":0.44365182724252494,\"prompt_per_second\":2254.0197934389303,\"predicted_n\":27,\"predicted_ms\":303.378,\"predicted_per_token_ms\":11.668384615384614,\"predicted_per_second\":85.70166590853655,\"draft_n\":22,\"draft_n_accepted\":15}}"
+}

@@ -1,0 +1,13 @@
+{
+ "key": "5491d4d6f08c7fa786c6674742539880e27c5e39a0528e8cfc9047a3c0d07f67",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 5,
+  "tools": 10,
+  "stream": false,
+  "last_message": "2 matching line(s) in 1 file(s)\n\n[7] src/shop/services/orders.py:3-15 (grep)\n<source id=\"7\">\n3: MAX_ITEMS = 50\n15: if len(items) > MAX_ITEMS:\n</source>"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"choices\":[{\"finish_reason\":\"tool_calls\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"I found the key information. Let me read the full file to confirm the details and see how the error is handled at the API level.\",\"tool_calls\":[{\"type\":\"function\",\"function\":{\"name\":\"read_file\",\"arguments\":\"{\\\"path\\\":\\\"src/shop/services/orders.py\\\"}\"},\"id\":\"ymnLl8AyAvRVHwkStJh3vJbp5cpuDZvx\"},{\"type\":\"function\",\"function\":{\"name\":\"read_file\",\"arguments\":\"{\\\"path\\\":\\\"src/shop/api/app.py\\\"}\"},\"id\":\"ATwPnv64dMAO0oM76YKanYknfO5ydFbJ\"}]}}],\"created\":1796645560,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"system_fingerprint\":\"b13019-2b6867fad\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":85,\"prompt_tokens\":2865,\"total_tokens\":2950,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-HsmuOwNe05W3DeQGlBm2zNyvhiTc9cJ9\",\"timings\":{\"cache_n\":0,\"prompt_n\":2865,\"prompt_ms\":1564.155,\"prompt_per_token_ms\":0.5459528795811518,\"prompt_per_second\":1831.6599058277475,\"predicted_n\":85,\"predicted_ms\":2628.599,\"predicted_per_token_ms\":31.29284523809524,\"predicted_per_second\":31.95618654652155,\"draft_n\":70,\"draft_n_accepted\":49}}"
+}

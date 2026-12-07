@@ -1,0 +1,13 @@
+{
+ "key": "da4b8e7e6c429f593c4e62f743b211e0f056687f82565bcad617f83b1e8929e7",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 2,
+  "tools": 10,
+  "stream": false,
+  "last_message": "Question: How are users searched by name?\n\nSub-questions:\n1. What function or method is used to search for users by name?\n2. What database query or filter is applied when searching users by name?\n3. Is the user name search case-insensitive or does it support partial matching?"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"choices\":[{\"finish_reason\":\"tool_calls\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"I'll investigate how users are searched by name in this repository.\",\"tool_calls\":[{\"type\":\"function\",\"function\":{\"name\":\"search_code\",\"arguments\":\"{\\\"query\\\":\\\"search users by name\\\"}\"},\"id\":\"ZCsPE2xuPOOMLZ5FtJuXwRxhb5SSBDZn\"},{\"type\":\"function\",\"function\":{\"name\":\"grep\",\"arguments\":\"{\\\"pattern\\\":\\\"search.*name|find.*user.*name|filter.*name\\\",\\\"is_regex\\\":true}\"},\"id\":\"zfI1bvl6CO0NSgfqom7g2wZOHdyZeRZd\"}]}}],\"created\":1796646116,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"system_fingerprint\":\"b13019-2b6867fad\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":90,\"prompt_tokens\":2207,\"total_tokens\":2297,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-FUS3NlGKiJIf8WCXAeAKGIc8KUZ0fZ7s\",\"timings\":{\"cache_n\":0,\"prompt_n\":2207,\"prompt_ms\":904.694,\"prompt_per_token_ms\":0.40992025373810603,\"prompt_per_second\":2439.4988802843836,\"predicted_n\":90,\"predicted_ms\":946.658,\"predicted_per_token_ms\":10.636606741573035,\"predicted_per_second\":94.01494520724485,\"draft_n\":76,\"draft_n_accepted\":51}}"
+}

@@ -1,0 +1,13 @@
+{
+ "key": "44c32d52557985f71f26d6467591da75efb1673140fa581d1d07e5acc78c15bc",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 2,
+  "tools": 0,
+  "stream": false,
+  "last_message": "Where is the database file path configured, and what is its default?"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"id\":\"chatcmpl-79842a0a704f\",\"object\":\"chat.completion\",\"created\":1796646163,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"```json\\n[\\n  \\\"What configuration variable or setting name controls the database file path?\\\",\\n  \\\"What is the default value assigned to the database file path?\\\"\\n]\\n```\",\"refusal\":null,\"reasoning_content\":null,\"tool_calls\":null,\"audio\":null},\"finish_reason\":\"stop\",\"logprobs\":null}],\"usage\":{\"prompt_tokens\":92,\"completion_tokens\":39,\"total_tokens\":131,\"prompt_tokens_details\":{\"cached_tokens\":0,\"audio_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":0,\"audio_tokens\":0,\"accepted_prediction_tokens\":0,\"rejected_prediction_tokens\":0}},\"system_fingerprint\":null}"
+}

@@ -1,0 +1,13 @@
+{
+ "key": "5511d8727814aec0625a9134201b45b962f4c0f6cb2fc4fd152765ce6e65084b",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 5,
+  "tools": 10,
+  "stream": false,
+  "last_message": "1 matching line(s) in 1 file(s)\n\n[7] app/api/routes.py:9-9 (grep)\n<source id=\"7\">\n9: @router.get(\"/orders/{order_id}\")\n</source>"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"choices\":[{\"finish_reason\":\"tool_calls\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"I have all the evidence needed. Let me confirm the full chain by reading the key files.\",\"tool_calls\":[{\"type\":\"function\",\"function\":{\"name\":\"read_file\",\"arguments\":\"{\\\"path\\\":\\\"app/api/routes.py\\\"}\"},\"id\":\"j48HyTFsvfAMhipFpEpeaV7raHlBiAzG\"},{\"type\":\"function\",\"function\":{\"name\":\"read_file\",\"arguments\":\"{\\\"path\\\":\\\"app/services/orders.py\\\"}\"},\"id\":\"5SafMHvT6KtDhBOKEDJGHXIbJkDXA1yh\"},{\"type\":\"function\",\"function\":{\"name\":\"read_file\",\"arguments\":\"{\\\"path\\\":\\\"app/repositories/orders.py\\\"}\"},\"id\":\"vKbks6UrN8a5Q8P5gOXWtqWtGjJCPS4k\"}]}}],\"created\":1796646016,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"system_fingerprint\":\"b13019-2b6867fad\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":102,\"prompt_tokens\":2851,\"total_tokens\":2953,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-cHOOxJ0Zg1cBD5s7CUfZfpvLfhrnK9Uk\",\"timings\":{\"cache_n\":0,\"prompt_n\":2851,\"prompt_ms\":1153.212,\"prompt_per_token_ms\":0.40449386180287616,\"prompt_per_second\":2472.225401747467,\"predicted_n\":102,\"predicted_ms\":1032.831,\"predicted_per_token_ms\":10.226049504950494,\"predicted_per_second\":97.78947378612764,\"draft_n\":82,\"draft_n_accepted\":60}}"
+}

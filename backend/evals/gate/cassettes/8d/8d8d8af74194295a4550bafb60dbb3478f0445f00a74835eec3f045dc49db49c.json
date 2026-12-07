@@ -1,0 +1,13 @@
+{
+ "key": "8d8d8af74194295a4550bafb60dbb3478f0445f00a74835eec3f045dc49db49c",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 2,
+  "tools": 0,
+  "stream": false,
+  "last_message": "Evidence:\n\n[1] app/api/routes.py:28-30 · search_users (search_code)\n<source id=\"1\">\n@app.get(\"/users\", dependencies=[Depends(require_user)])\ndef search_users(name: str = \"\") -> list[dict]:\n    return [u.to_dict() for u in service.search(name)]\n</source>\n\n[2] app/repositories/users.py:6-30 · UserRepo"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"id\":\"chatcmpl-c4781c7e1efc\",\"object\":\"chat.completion\",\"created\":1796646130,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"verdict\\\": \\\"pass\\\", \\\"problems\\\": []}\",\"refusal\":null,\"reasoning_content\":null,\"tool_calls\":null,\"audio\":null},\"finish_reason\":\"stop\",\"logprobs\":null}],\"usage\":{\"prompt_tokens\":1572,\"completion_tokens\":13,\"total_tokens\":1585,\"prompt_tokens_details\":{\"cached_tokens\":0,\"audio_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":0,\"audio_tokens\":0,\"accepted_prediction_tokens\":0,\"rejected_prediction_tokens\":0}},\"system_fingerprint\":null}"
+}

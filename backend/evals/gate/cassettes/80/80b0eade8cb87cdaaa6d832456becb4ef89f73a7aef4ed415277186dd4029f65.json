@@ -1,0 +1,13 @@
+{
+ "key": "80b0eade8cb87cdaaa6d832456becb4ef89f73a7aef4ed415277186dd4029f65",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 16,
+  "tools": 10,
+  "stream": false,
+  "last_message": "[15] app/api/routes.py:36-52 (read_file)\n<source id=\"15\">\n36 | \n37 | \n38 | @app.post(\"/admin/users/{user_id}/disable\", dependencies=[Depends(require_admin)])\n39 | def disable_user(user_id: int) -> dict:\n40 |     service.disable(user_id)\n41 |     return {\"disabled\": user_id}\n42 | \n43 | \n44 | @app.del"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"Now I have clean evidence. Here are the findings with correct citations:\\n\\n## Findings\\n\\n**1. Dependency used to protect admin routes:** `require_admin`, defined in `app/api/auth.py` [11]. It is wired onto admin endpoints via `dependencies=[Depends(require_admin)]` on `/admin/users/{user_id}/disable` and `/admin/reports/export` [15]. (Note: the sibling route `@app.delete(\\\"/admin/users/{user_id}\\\")` at line 44 has **no** such dependency — it is unprotected [15].)\\n\\n**2. How it verifies the caller:**\\n- It reads the token from the **`X-Admin-Token` HTTP header** (parameter `x_admin_token: str = Header(default=\\\"\\\")`) [11].\\n- It compares that value against the configured secret using a **constant-time comparison**, `hmac.compare_digest(x_admin_token, config.ADMIN_TOKEN)` [11], which prevents timing attacks.\\n- The expected token comes from the environment variable `ADMIN_TOKEN` (defaulting to empty string) in `app/config.py` [14].\\n- If the configured token is missing/empty **or** the provided token doesn't match, it raises `HTTPException(403, \\\"admin only\\\")` [11].\\n\\nThis is a shared-static-token scheme, not per-user authentication. The `User.is_admin` field exists in the domain model but is **not** consulted by this dependency — protection relies solely on the header token match [11][15].\"}}],\"created\":1796646101,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"system_fingerprint\":\"b13019-2b6867fad\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":327,\"prompt_tokens\":4623,\"total_tokens\":4950,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-zM7XFqeA2RnVDMUFHphuebhMl6hail60\",\"timings\":{\"cache_n\":0,\"prompt_n\":4623,\"prompt_ms\":1902.595,\"prompt_per_token_ms\":0.4115498593986589,\"prompt_per_second\":2429.839245872085,\"predicted_n\":327,\"predicted_ms\":3175.661,\"predicted_per_token_ms\":9.741291411042946,\"predicted_per_second\":102.65579354975232,\"draft_n\":254,\"draft_n_accepted\":200}}"
+}

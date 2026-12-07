@@ -1,0 +1,13 @@
+{
+ "key": "d055a843cbfd6e8e97c43bc762b8d7360a63e92a72dc5a0b1e6718c2da183df5",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 2,
+  "tools": 0,
+  "stream": false,
+  "last_message": "How are users searched by name?"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"id\":\"chatcmpl-845de8889cb5\",\"object\":\"chat.completion\",\"created\":1796646114,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"```json\\n[\\n  \\\"What function or method is used to search for users by name?\\\",\\n  \\\"What database query or filter is applied when searching users by name?\\\",\\n  \\\"Is the user name search case-insensitive or does it support partial matching?\\\"\\n]\\n```\",\"refusal\":null,\"reasoning_content\":null,\"tool_calls\":null,\"audio\":null},\"finish_reason\":\"stop\",\"logprobs\":null}],\"usage\":{\"prompt_tokens\":85,\"completion_tokens\":59,\"total_tokens\":144,\"prompt_tokens_details\":{\"cached_tokens\":0,\"audio_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":0,\"audio_tokens\":0,\"accepted_prediction_tokens\":0,\"rejected_prediction_tokens\":0}},\"system_fingerprint\":null}"
+}

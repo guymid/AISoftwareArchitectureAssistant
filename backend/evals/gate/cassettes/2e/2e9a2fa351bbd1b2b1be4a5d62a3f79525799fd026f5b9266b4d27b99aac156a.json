@@ -1,0 +1,13 @@
+{
+ "key": "2e9a2fa351bbd1b2b1be4a5d62a3f79525799fd026f5b9266b4d27b99aac156a",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 5,
+  "tools": 10,
+  "stream": false,
+  "last_message": "no matches"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"choices\":[{\"finish_reason\":\"tool_calls\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"No matches for \\\"refund\\\" anywhere. Let me confirm by searching for cancellation logic and any related terms.\",\"tool_calls\":[{\"type\":\"function\",\"function\":{\"name\":\"grep\",\"arguments\":\"{\\\"pattern\\\":\\\"cancel\\\",\\\"max_matches\\\":40}\"},\"id\":\"OSVmkMvq3cw1UQHqKeVGiuml6ylGxZ2I\"},{\"type\":\"function\",\"function\":{\"name\":\"grep\",\"arguments\":\"{\\\"pattern\\\":\\\"refund|Refund|REFUND\\\",\\\"is_regex\\\":true,\\\"max_matches\\\":40}\"},\"id\":\"P3fECVXN8y8vy9BP3GXzxUQuZKNpUHus\"},{\"type\":\"function\",\"function\":{\"name\":\"search_code\",\"arguments\":\"{\\\"query\\\":\\\"order cancellation status change event\\\",\\\"k\\\":6}\"},\"id\":\"qxg1grD51dKDOJo3x5ir6wwunz97wLiJ\"}]}}],\"created\":1796646000,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"system_fingerprint\":\"b13019-2b6867fad\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":155,\"prompt_tokens\":2925,\"total_tokens\":3080,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-7OKvD3ISPLdfziJmfu9jPIzoSgyJpccm\",\"timings\":{\"cache_n\":0,\"prompt_n\":2925,\"prompt_ms\":1209.012,\"prompt_per_token_ms\":0.4133374358974359,\"prompt_per_second\":2419.3308255004918,\"predicted_n\":155,\"predicted_ms\":1672.09,\"predicted_per_token_ms\":10.857727272727272,\"predicted_per_second\":92.10030560555953,\"draft_n\":130,\"draft_n_accepted\":89}}"
+}

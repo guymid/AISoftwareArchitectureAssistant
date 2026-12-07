@@ -1,0 +1,13 @@
+{
+ "key": "65292ede074520c34d361bfa8a47b404ec0added5f8c8002b2d0e11f288fd6df",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 2,
+  "tools": 0,
+  "stream": false,
+  "last_message": "Sources:\n\n[1] README.md:1-8\n<source id=\"1\">\n# Orders service (architecture fixture)\n\nA tiny layered service: `app/api` (HTTP routes) calls `app/services`, which uses\n`app/repositories` for persistence and `app/domain` for the business types.\n\nSeeded defects for the analysis tests: a dependency cycle"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"id\":\"chatcmpl-53501a82b437\",\"object\":\"chat.completion\",\"created\":1796645484,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"NOT_FOUND\",\"refusal\":null,\"reasoning_content\":\"The sources don't mention any message broker or event publishing. So answer NOT_FOUND.\",\"tool_calls\":null,\"audio\":null},\"finish_reason\":\"stop\",\"logprobs\":null}],\"usage\":{\"prompt_tokens\":1401,\"completion_tokens\":21,\"total_tokens\":1422,\"prompt_tokens_details\":{\"cached_tokens\":0,\"audio_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":17,\"audio_tokens\":0,\"accepted_prediction_tokens\":0,\"rejected_prediction_tokens\":0}},\"system_fingerprint\":null}"
+}

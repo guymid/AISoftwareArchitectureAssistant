@@ -1,0 +1,13 @@
+{
+ "key": "95a47bd24b6519c05cbe945e828cc853cbd5bfec0b20e6c7095b1f5ab24c66cf",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 8,
+  "tools": 10,
+  "stream": false,
+  "last_message": "[4] app/api/routes.py:33-35 · register (search_code) (already shown above)\n\n[7] tests/test_users.py:6-7 · test_normalise_email (search_code)\n<source id=\"7\">\ndef test_normalise_email():\n    assert normalise_email(\"  Ann@Example.COM \") == \"ann@example.com\"\n</source>\n\n[8] app/services/users.py:4-5 · no"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"choices\":[{\"finish_reason\":\"tool_calls\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"Let me look at the full accounts service structure to confirm there's no email functionality.\",\"tool_calls\":[{\"type\":\"function\",\"function\":{\"name\":\"list_directory\",\"arguments\":\"{\\\"path\\\":\\\"app\\\",\\\"depth\\\":3}\"},\"id\":\"yI5RQMpj6KOlFfF4LOOZjQZxXoFTYe9x\"},{\"type\":\"function\",\"function\":{\"name\":\"grep\",\"arguments\":\"{\\\"pattern\\\":\\\"reset|password|token|verify|forgot\\\",\\\"path_glob\\\":\\\"**/accounts/**\\\"}\"},\"id\":\"Ti7KSiNK9W1N6IZwLE89WhS0cycCO7BY\"}]}}],\"created\":1796646196,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"system_fingerprint\":\"b13019-2b6867fad\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":102,\"prompt_tokens\":3405,\"total_tokens\":3507,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-pA4X2C4GM6gpLOGcuBYN3iGPWtyRrune\",\"timings\":{\"cache_n\":0,\"prompt_n\":3405,\"prompt_ms\":1386.889,\"prompt_per_token_ms\":0.4073095447870778,\"prompt_per_second\":2455.1351982747,\"predicted_n\":102,\"predicted_ms\":1070.945,\"predicted_per_token_ms\":10.603415841584157,\"predicted_per_second\":94.3092315665137,\"draft_n\":82,\"draft_n_accepted\":60}}"
+}

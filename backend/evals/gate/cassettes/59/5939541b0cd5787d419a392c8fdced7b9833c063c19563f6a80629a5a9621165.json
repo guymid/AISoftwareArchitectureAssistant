@@ -1,0 +1,13 @@
+{
+ "key": "5939541b0cd5787d419a392c8fdced7b9833c063c19563f6a80629a5a9621165",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 2,
+  "tools": 0,
+  "stream": false,
+  "last_message": "Evidence:\n\n[1] app/services/users.py:4-5 · normalise_email (search_code)\n<source id=\"1\">\ndef normalise_email(email: str) -> str:\n    return email.strip().lower()\n</source>\n\n[2] tests/test_users.py:6-7 · test_normalise_email (search_code)\n<source id=\"2\">\ndef test_normalise_email():\n    assert normali"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"id\":\"chatcmpl-4b7820b6a5da\",\"object\":\"chat.completion\",\"created\":1796646187,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"verdict\\\": \\\"pass\\\", \\\"problems\\\": []}\",\"refusal\":null,\"reasoning_content\":null,\"tool_calls\":null,\"audio\":null},\"finish_reason\":\"stop\",\"logprobs\":null}],\"usage\":{\"prompt_tokens\":1355,\"completion_tokens\":13,\"total_tokens\":1368,\"prompt_tokens_details\":{\"cached_tokens\":0,\"audio_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":0,\"audio_tokens\":0,\"accepted_prediction_tokens\":0,\"rejected_prediction_tokens\":0}},\"system_fingerprint\":null}"
+}

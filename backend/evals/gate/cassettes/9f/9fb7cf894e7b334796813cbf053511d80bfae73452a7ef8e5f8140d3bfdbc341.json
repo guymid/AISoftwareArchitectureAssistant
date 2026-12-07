@@ -1,0 +1,13 @@
+{
+ "key": "9fb7cf894e7b334796813cbf053511d80bfae73452a7ef8e5f8140d3bfdbc341",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 8,
+  "tools": 10,
+  "stream": false,
+  "last_message": "3 matching line(s) in 2 file(s)\n\n[12] app/api/auth.py:14-15 (grep)\n<source id=\"12\">\n14: def require_admin(x_admin_token: str = Header(default=\"\")) -> None:\n15: if not config.ADMIN_TOKEN or not hmac.compare_digest(x_admin_token, config.ADMIN_TOKEN):\n</source>\n\n[13] app/config.py:7-7 (grep)\n<source id"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"I have all the evidence needed. Here are my findings:\\n\\n## Findings\\n\\n**1. Dependency used to protect admin routes:** `require_admin`, defined in `app/api/auth.py` [2][7][14]. It is applied as a FastAPI dependency on the admin endpoints via `dependencies=[Depends(require_admin)]` — specifically `/admin/users/{user_id}/disable` [1] and `/admin/reports/export` [8].\\n\\n**2. How it verifies the caller:**\\n- It reads the caller's token from the **`X-Admin-Token` HTTP header** (parameter `x_admin_token: str = Header(default=\\\"\\\")`) [2][14].\\n- It compares that value against the configured secret using a **constant-time comparison**, `hmac.compare_digest(x_admin_token, config.ADMIN_TOKEN)` [2][15], which prevents timing attacks.\\n- The expected token comes from the environment variable `ADMIN_TOKEN` (defaulting to empty string) in `app/config.py` [13].\\n- If the configured token is missing/empty **or** the provided token doesn't match, it raises `HTTPException(403, \\\"admin only\\\")` [2][15].\\n\\nNote: this is a shared-static-token scheme (not per-user authentication). The `User.is_admin` field exists in the domain model [4], but admin route protection does **not** check that flag — it relies solely on the header token match.\"}}],\"created\":1796646087,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"system_fingerprint\":\"b13019-2b6867fad\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":309,\"prompt_tokens\":3538,\"total_tokens\":3847,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-x1wTUdzvRegeCKzWM0TfoLIJ14h5syTS\",\"timings\":{\"cache_n\":0,\"prompt_n\":3538,\"prompt_ms\":1412.123,\"prompt_per_token_ms\":0.39913029960429625,\"prompt_per_second\":2505.447471643759,\"predicted_n\":309,\"predicted_ms\":3241.569,\"predicted_per_token_ms\":10.524574675324676,\"predicted_per_second\":95.01571615473866,\"draft_n\":258,\"draft_n_accepted\":180}}"
+}

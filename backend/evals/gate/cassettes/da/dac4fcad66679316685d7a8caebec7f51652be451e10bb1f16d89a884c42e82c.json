@@ -1,0 +1,13 @@
+{
+ "key": "dac4fcad66679316685d7a8caebec7f51652be451e10bb1f16d89a884c42e82c",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 2,
+  "tools": 0,
+  "stream": false,
+  "last_message": "Evidence:\n\n[1] requirements.txt:1-1 (grep)\n<source id=\"1\">\n1: fastapi==0.110.0\n</source>\n\n[2] pyproject.toml:5-5 (grep)\n<source id=\"2\">\n5: \"fastapi==0.100.0\",\n</source>\n\nAnswer:\n`requirements.txt` declares `fastapi==0.110.0` [1], while `pyproject.toml` declares `fastapi==0.100.0` [2].\n\nNote that the"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"id\":\"chatcmpl-7b9f8aae7df9\",\"object\":\"chat.completion\",\"created\":1796646064,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"verdict\\\": \\\"pass\\\", \\\"problems\\\": []}\",\"refusal\":null,\"reasoning_content\":null,\"tool_calls\":null,\"audio\":null},\"finish_reason\":\"stop\",\"logprobs\":null}],\"usage\":{\"prompt_tokens\":267,\"completion_tokens\":13,\"total_tokens\":280,\"prompt_tokens_details\":{\"cached_tokens\":0,\"audio_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":0,\"audio_tokens\":0,\"accepted_prediction_tokens\":0,\"rejected_prediction_tokens\":0}},\"system_fingerprint\":null}"
+}

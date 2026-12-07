@@ -1,0 +1,13 @@
+{
+ "key": "8217760231e460628a346bda0b46ef8c22ac6428907a32c0a8f530a01f3ccd12",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 2,
+  "tools": 0,
+  "stream": false,
+  "last_message": "Sources:\n\n[1] README.md:1-7\n<source id=\"1\">\n# Accounts service\n\nA small user-accounts API. `app/api` holds the HTTP routes and their authentication\ndependencies, `app/services` the use cases, `app/repositories` the SQL access, `app/domain` the\nbusiness types and `app/db` the database connection.\n\nRu"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"id\":\"chatcmpl-eea6d66d5acd\",\"object\":\"chat.completion\",\"created\":1796645509,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"NOT_FOUND\",\"refusal\":null,\"reasoning_content\":\"The user asks how the accounts service sends password-reset emails. The sources contain nothing about email sending — no SMTP, no mail module. So answer NOT_FOUND.\",\"tool_calls\":null,\"audio\":null},\"finish_reason\":\"stop\",\"logprobs\":null}],\"usage\":{\"prompt_tokens\":1282,\"completion_tokens\":36,\"total_tokens\":1318,\"prompt_tokens_details\":{\"cached_tokens\":0,\"audio_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":32,\"audio_tokens\":0,\"accepted_prediction_tokens\":0,\"rejected_prediction_tokens\":0}},\"system_fingerprint\":null}"
+}

@@ -1,0 +1,13 @@
+{
+ "key": "290f7a734ed3cf97304c1a2445c5c397ef3d07e613e48b99a07bcb280f232ce7",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 2,
+  "tools": 0,
+  "stream": false,
+  "last_message": "Evidence:\n\n[1] app/domain/order.py:14-16 · OrderRepositoryPort (search_code)\n<source id=\"1\">\nclass OrderRepositoryPort(ABC):\n    @abstractmethod\n    def load(self, order_id: int) -> Order: ...\n</source>\n\n[2] app/repositories/orders.py:5-7 · SqlOrderRepository (search_code)\n<source id=\"2\">\nclass SqlO"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"id\":\"chatcmpl-1507b3adfca7\",\"object\":\"chat.completion\",\"created\":1796646037,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"verdict\\\": \\\"pass\\\", \\\"problems\\\": []}\",\"refusal\":null,\"reasoning_content\":null,\"tool_calls\":null,\"audio\":null},\"finish_reason\":\"stop\",\"logprobs\":null}],\"usage\":{\"prompt_tokens\":702,\"completion_tokens\":13,\"total_tokens\":715,\"prompt_tokens_details\":{\"cached_tokens\":0,\"audio_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":0,\"audio_tokens\":0,\"accepted_prediction_tokens\":0,\"rejected_prediction_tokens\":0}},\"system_fingerprint\":null}"
+}

@@ -1,0 +1,13 @@
+{
+ "key": "53b7b63f1e1df587f3f5da69eafeb198fce3469690617775a47d6f2b3a4cb5d3",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 2,
+  "tools": 0,
+  "stream": false,
+  "last_message": "Evidence:\n\n[1] app/api/routes.py:9-11 · get_order (search_code)\n<source id=\"1\">\n@router.get(\"/orders/{order_id}\")\ndef get_order(order_id: int) -> dict:\n    return OrderService().get(order_id).to_dict()\n</source>\n\n[2] app/domain/order.py:5-11 · Order (search_code)\n<source id=\"2\">\n@dataclass\nclass Ord"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"id\":\"chatcmpl-c01a37c89d4e\",\"object\":\"chat.completion\",\"created\":1796646027,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"verdict\\\": \\\"pass\\\", \\\"problems\\\": []}\",\"refusal\":null,\"reasoning_content\":null,\"tool_calls\":null,\"audio\":null},\"finish_reason\":\"stop\",\"logprobs\":null}],\"usage\":{\"prompt_tokens\":1360,\"completion_tokens\":13,\"total_tokens\":1373,\"prompt_tokens_details\":{\"cached_tokens\":0,\"audio_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":0,\"audio_tokens\":0,\"accepted_prediction_tokens\":0,\"rejected_prediction_tokens\":0}},\"system_fingerprint\":null}"
+}

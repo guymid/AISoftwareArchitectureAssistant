@@ -1,0 +1,13 @@
+{
+ "key": "a9ee0a1f879de039adca6783839d251e32195462303edae75e87fa49309c84c3",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 2,
+  "tools": 10,
+  "stream": false,
+  "last_message": "Question: Which FastAPI version does each dependency manifest declare?\n\nSub-questions:\n1. What FastAPI version is declared in requirements.txt?\n2. What FastAPI version is declared in pyproject.toml?\n3. What FastAPI version is declared in setup.py or setup.cfg?"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"choices\":[{\"finish_reason\":\"tool_calls\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"type\":\"function\",\"function\":{\"name\":\"grep\",\"arguments\":\"{\\\"pattern\\\":\\\"fastapi\\\",\\\"path_glob\\\":\\\"requirements*.txt\\\",\\\"case_sensitive\\\":false}\"},\"id\":\"C67ACq0EACdIscseQghk5JgW7PO8xjkw\"},{\"type\":\"function\",\"function\":{\"name\":\"grep\",\"arguments\":\"{\\\"pattern\\\":\\\"fastapi\\\",\\\"path_glob\\\":\\\"pyproject.toml\\\",\\\"case_sensitive\\\":false}\"},\"id\":\"O2ngh6VbJL0CPG1xS1BqDooJYRQ6foMO\"},{\"type\":\"function\",\"function\":{\"name\":\"grep\",\"arguments\":\"{\\\"pattern\\\":\\\"fastapi\\\",\\\"path_glob\\\":\\\"setup.py\\\",\\\"case_sensitive\\\":false}\"},\"id\":\"VN4v4b0AEij2iBEz34UiHq3ev4wylDP0\"},{\"type\":\"function\",\"function\":{\"name\":\"grep\",\"arguments\":\"{\\\"pattern\\\":\\\"fastapi\\\",\\\"path_glob\\\":\\\"setup.cfg\\\",\\\"case_sensitive\\\":false}\"},\"id\":\"8qEhvC4tQevwq0nagS9pOijLBk2fwRuN\"}]}}],\"created\":1796646058,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"system_fingerprint\":\"b13019-2b6867fad\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":212,\"prompt_tokens\":2204,\"total_tokens\":2416,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-O0kTSrkgF53lZrnbVyg0vY3YdAlGM6fR\",\"timings\":{\"cache_n\":0,\"prompt_n\":2204,\"prompt_ms\":905.711,\"prompt_per_token_ms\":0.4109396551724138,\"prompt_per_second\":2433.4473137678574,\"predicted_n\":212,\"predicted_ms\":2115.767,\"predicted_per_token_ms\":10.0273317535545,\"predicted_per_second\":99.72742745302295,\"draft_n\":166,\"draft_n_accepted\":128}}"
+}

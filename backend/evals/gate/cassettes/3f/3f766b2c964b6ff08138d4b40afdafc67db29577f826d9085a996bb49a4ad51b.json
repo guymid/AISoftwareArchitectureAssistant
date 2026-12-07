@@ -1,0 +1,13 @@
+{
+ "key": "3f766b2c964b6ff08138d4b40afdafc67db29577f826d9085a996bb49a4ad51b",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 2,
+  "tools": 0,
+  "stream": false,
+  "last_message": "What does SqlOrderRepository put in an order's source field, and where does that value come from?"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"id\":\"chatcmpl-b386ed784d4c\",\"object\":\"chat.completion\",\"created\":1796646038,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"```json\\n[\\n  \\\"What is the 'source' field on the Order entity or model?\\\",\\n  \\\"How does SqlOrderRepository set or populate the source field when creating or saving an order?\\\",\\n  \\\"Where does the value assigned to the source field originate from (e.g., a parameter, config, constant)?\\\"\\n]\\n```\",\"refusal\":null,\"reasoning_content\":null,\"tool_calls\":null,\"audio\":null},\"finish_reason\":\"stop\",\"logprobs\":null}],\"usage\":{\"prompt_tokens\":99,\"completion_tokens\":73,\"total_tokens\":172,\"prompt_tokens_details\":{\"cached_tokens\":0,\"audio_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":0,\"audio_tokens\":0,\"accepted_prediction_tokens\":0,\"rejected_prediction_tokens\":0}},\"system_fingerprint\":null}"
+}

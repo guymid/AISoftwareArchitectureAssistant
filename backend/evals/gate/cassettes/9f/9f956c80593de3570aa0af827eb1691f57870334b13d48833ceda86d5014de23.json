@@ -1,0 +1,13 @@
+{
+ "key": "9f956c80593de3570aa0af827eb1691f57870334b13d48833ceda86d5014de23",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 5,
+  "tools": 10,
+  "stream": false,
+  "last_message": "no matches"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"choices\":[{\"finish_reason\":\"tool_calls\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"Let me look at the full routes file, auth dependencies, and check for any notifications/audit logging.\",\"tool_calls\":[{\"type\":\"function\",\"function\":{\"name\":\"read_file\",\"arguments\":\"{\\\"path\\\":\\\"app/api/routes.py\\\"}\"},\"id\":\"4Mf6Jj23SvqgdwiIGYmS9hR37j3QaCVR\"},{\"type\":\"function\",\"function\":{\"name\":\"read_file\",\"arguments\":\"{\\\"path\\\":\\\"app/api/auth.py\\\"}\"},\"id\":\"KpzcnsUb7NmoyRyzZjjQK0O5RmnuZ0Fi\"},{\"type\":\"function\",\"function\":{\"name\":\"grep\",\"arguments\":\"{\\\"pattern\\\":\\\"audit|notify|email|send_mail|log\\\",\\\"max_matches\\\":40}\"},\"id\":\"46yGaD3TPonKoP0BLSLHYxQ3OZMqfJHA\"}]}}],\"created\":1796646137,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"system_fingerprint\":\"b13019-2b6867fad\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":123,\"prompt_tokens\":3346,\"total_tokens\":3469,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-JrPzWtGCcoXTQrR2J4EFOJDLMp8NAYiV\",\"timings\":{\"cache_n\":0,\"prompt_n\":3346,\"prompt_ms\":1347.066,\"prompt_per_token_ms\":0.40258995815899584,\"prompt_per_second\":2483.9168979099763,\"predicted_n\":123,\"predicted_ms\":1275.256,\"predicted_per_token_ms\":10.452918032786886,\"predicted_per_second\":95.6670660635982,\"draft_n\":104,\"draft_n_accepted\":70}}"
+}

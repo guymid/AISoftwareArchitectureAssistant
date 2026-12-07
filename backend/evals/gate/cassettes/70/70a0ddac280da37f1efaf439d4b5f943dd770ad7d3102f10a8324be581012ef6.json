@@ -1,0 +1,13 @@
+{
+ "key": "70a0ddac280da37f1efaf439d4b5f943dd770ad7d3102f10a8324be581012ef6",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 2,
+  "tools": 0,
+  "stream": false,
+  "last_message": "Sources:\n\n[1] src/shop/services/orders.py:8-18 · OrderService\n<source id=\"1\">\nclass OrderService:\n    \"\"\"Business rules for placing orders.\"\"\"\n\n    def __init__(self, repo: OrderRepository):\n        self.repo = repo\n\n    def place_order(self, customer_id: int, items: list) -> dict:\n        if len(it"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"id\":\"chatcmpl-f285d7b937c3\",\"object\":\"chat.completion\",\"created\":1796645297,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"**Maximum: 50 items.** `MAX_ITEMS` is defined as `50` in `src/shop/services/orders.py` [2].\\n\\n**When exceeded:** `OrderService.place_order` checks `if len(items) > MAX_ITEMS` and raises `ValueError(\\\"too many items\\\")` before any total is computed or the order is persisted [1]. So an over-sized order never reaches `self.repo.add(...)` — it fails immediately with that exception.\\n\\nNote: this check lives in the service layer, so the API handler `create_order` in `src/shop/api/app.py` has no explicit handling for it and would propagate the error to the client [3].\",\"refusal\":null,\"reasoning_content\":\"The user asks about MAX_ITEMS. Source [2] defines MAX_ITEMS = 50. Source [1] shows place_order raises ValueError(\\\"too many items\\\") if len(items) > MAX_ITEMS.\\n\\nAnswer concisely with citations.\",\"tool_calls\":null,\"audio\":null},\"finish_reason\":\"stop\",\"logprobs\":null}],\"usage\":{\"prompt_tokens\":835,\"completion_tokens\":191,\"total_tokens\":1026,\"prompt_tokens_details\":{\"cached_tokens\":0,\"audio_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":49,\"audio_tokens\":0,\"accepted_prediction_tokens\":0,\"rejected_prediction_tokens\":0}},\"system_fingerprint\":null}"
+}

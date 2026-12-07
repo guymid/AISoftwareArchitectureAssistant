@@ -1,0 +1,10 @@
+# Paths the assistant should not index when it ingests THIS repository (gitignore syntax).
+# The evaluation datasets must never be retrievable: questions would match themselves.
+backend/evals/datasets/
+backend/evals/results/
+docs/RESULTS.md
+# generated API artefacts (large, duplicated from the Python schemas)
+lib/api/openapi.json
+lib/api/schema.d.ts
+# the fixture repo is tested separately
+backend/tests/fixtures/

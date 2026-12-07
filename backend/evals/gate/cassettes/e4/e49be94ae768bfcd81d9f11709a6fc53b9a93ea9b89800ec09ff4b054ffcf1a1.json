@@ -1,0 +1,13 @@
+{
+ "key": "e49be94ae768bfcd81d9f11709a6fc53b9a93ea9b89800ec09ff4b054ffcf1a1",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 5,
+  "tools": 10,
+  "stream": false,
+  "last_message": "3 matching line(s) in 2 file(s)\n\n[7] app/api/routes.py:29-30 (grep)\n<source id=\"7\">\n29: def search_users(name: str = \"\") -> list[dict]:\n30: return [u.to_dict() for u in service.search(name)]\n</source>\n\n[8] app/services/users.py:17-17 (grep)\n<source id=\"8\">\n17: def search(self, name: str) -> list[Use"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"choices\":[{\"finish_reason\":\"tool_calls\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"Let me read the full repository file to confirm the exact SQL query and check for any case-insensitivity handling.\",\"tool_calls\":[{\"type\":\"function\",\"function\":{\"name\":\"read_file\",\"arguments\":\"{\\\"path\\\":\\\"app/repositories/users.py\\\"}\"},\"id\":\"s1laWTiSzul3RQYN6icxQVlipn0wYRqD\"},{\"type\":\"function\",\"function\":{\"name\":\"grep\",\"arguments\":\"{\\\"pattern\\\":\\\"LOWER|upper|casefold|collate|NOCASE\\\",\\\"is_regex\\\":true}\"},\"id\":\"2TTmBrhtcOLct5KTZwMRl6E4vrNIqkoS\"}]}}],\"created\":1796646119,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"system_fingerprint\":\"b13019-2b6867fad\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":100,\"prompt_tokens\":3349,\"total_tokens\":3449,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-X0Gr7Gdy9lIvNCPXQplPpyqQIJNxaDM8\",\"timings\":{\"cache_n\":0,\"prompt_n\":3349,\"prompt_ms\":1366.274,\"prompt_per_token_ms\":0.4079647656016721,\"prompt_per_second\":2451.1920742105904,\"predicted_n\":100,\"predicted_ms\":1070.377,\"predicted_per_token_ms\":10.811888888888888,\"predicted_per_second\":92.49077661422098,\"draft_n\":82,\"draft_n_accepted\":58}}"
+}

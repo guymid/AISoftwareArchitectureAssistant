@@ -1,0 +1,13 @@
+{
+ "key": "fd85e442e728576ae34b78c304dff3be262300890d47c53d49d4678aeed525aa",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 2,
+  "tools": 10,
+  "stream": false,
+  "last_message": "Question: How does the shop process refunds for cancelled orders?\n\nSub-questions:\n1. What is the refund processing logic when an order is cancelled?\n2. Where are refund amounts calculated or issued in the codebase?\n3. What triggers a refund event or status change on cancellation?"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"choices\":[{\"finish_reason\":\"tool_calls\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"I'll investigate how refunds are processed for cancelled orders.\",\"tool_calls\":[{\"type\":\"function\",\"function\":{\"name\":\"search_code\",\"arguments\":\"{\\\"query\\\":\\\"refund processing for cancelled order\\\",\\\"k\\\":8}\"},\"id\":\"KN4gQ4lI8tmy8OsituhAdHxe5xuynzfO\"},{\"type\":\"function\",\"function\":{\"name\":\"grep\",\"arguments\":\"{\\\"pattern\\\":\\\"refund\\\",\\\"max_matches\\\":60}\"},\"id\":\"TtS4mGSWK5s0UmgTennspuNrkqZsTx3q\"}]}}],\"created\":1796645997,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"system_fingerprint\":\"b13019-2b6867fad\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":89,\"prompt_tokens\":2204,\"total_tokens\":2293,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-gn6bbIUEBCO0xglva3RAWa55WwmZMpa0\",\"timings\":{\"cache_n\":0,\"prompt_n\":2204,\"prompt_ms\":927.091,\"prompt_per_token_ms\":0.4206401996370236,\"prompt_per_second\":2377.3286549001123,\"predicted_n\":89,\"predicted_ms\":892.68,\"predicted_per_token_ms\":10.144090909090908,\"predicted_per_second\":98.57955818434378,\"draft_n\":70,\"draft_n_accepted\":53}}"
+}

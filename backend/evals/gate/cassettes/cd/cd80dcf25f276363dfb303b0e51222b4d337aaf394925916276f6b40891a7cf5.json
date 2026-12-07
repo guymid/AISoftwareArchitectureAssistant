@@ -1,0 +1,13 @@
+{
+ "key": "cd80dcf25f276363dfb303b0e51222b4d337aaf394925916276f6b40891a7cf5",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 2,
+  "tools": 0,
+  "stream": false,
+  "last_message": "Evidence:\n\n[1] app/repositories/orders.py:5-7 · SqlOrderRepository (search_code)\n<source id=\"1\">\nclass SqlOrderRepository(OrderRepositoryPort):\n    def load(self, order_id: int) -> Order:\n        return Order(order_id, source=API_VERSION)\n</source>\n\n[2] app/services/orders.py:5-10 · OrderService (se"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"id\":\"chatcmpl-2d9b6b315a4c\",\"object\":\"chat.completion\",\"created\":1796646050,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"`SqlOrderRepository.load()` sets `source=API_VERSION`, i.e. the literal string `\\\"v1\\\"` [9, 8].\\n\\n**Where the value comes from:** `API_VERSION = \\\"v1\\\"` is defined in `app/api/routes.py:6` [10, 12], and the repository imports it directly from that API module via `from app.api.routes import API_VERSION` [9, 11].\\n\\n**Architectural note:** This is a layer violation — `app/repositories/orders.py` (persistence layer) depends on a constant defined in `app/api/routes.py` (HTTP layer), which the README lists as one of the seeded defects alongside the api → services → repositories → api dependency cycle [6, 9].\\n\\nFor context, `Order` is a dataclass with `source: str = \\\"\\\"` and serializes it via `to_dict()` as `{\\\"id\\\": self.id, \\\"source\\\": self.source}` [4], so the value reaches the HTTP response through `get_order`, which returns `OrderService().get(order_id).to_dict()` [12, 2].\",\"refusal\":null,\"reasoning_content\":\"The user asks what SqlOrderRepository puts in the source field and where the value comes from. Answer with citations.\",\"tool_calls\":null,\"audio\":null},\"finish_reason\":\"stop\",\"logprobs\":null}],\"usage\":{\"prompt_tokens\":1442,\"completion_tokens\":261,\"total_tokens\":1703,\"prompt_tokens_details\":{\"cached_tokens\":0,\"audio_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":23,\"audio_tokens\":0,\"accepted_prediction_tokens\":0,\"rejected_prediction_tokens\":0}},\"system_fingerprint\":null}"
+}

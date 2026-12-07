@@ -1,0 +1,13 @@
+{
+ "key": "ddebedd8508f5eac75ac6b11a2e523a3e08ed57517762b268ec4c3f47dab2c58",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 8,
+  "tools": 10,
+  "stream": false,
+  "last_message": "1 matching line(s) in 1 file(s)\n\n[8] src/shop/services/orders.py:5-5 (grep)\n<source id=\"8\">\n5: CURRENCY = \"EUR\"\n</source>"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"choices\":[{\"finish_reason\":\"tool_calls\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"type\":\"function\",\"function\":{\"name\":\"get_docs\",\"arguments\":\"{\\\"topic\\\":\\\"currency order service EUR\\\"}\"},\"id\":\"isEQ6c3MYVaibHiluDkga0hbwCtWiYgF\"}]}}],\"created\":1796645987,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"system_fingerprint\":\"b13019-2b6867fad\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":29,\"prompt_tokens\":3198,\"total_tokens\":3227,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-tv6sOYi0N7iRH35xCAuHrOfjjpPaPEoU\",\"timings\":{\"cache_n\":0,\"prompt_n\":3198,\"prompt_ms\":1345.623,\"prompt_per_token_ms\":0.4207701688555347,\"prompt_per_second\":2376.5943358578147,\"predicted_n\":29,\"predicted_ms\":319.987,\"predicted_per_token_ms\":11.428107142857144,\"predicted_per_second\":87.50355483191504,\"draft_n\":24,\"draft_n_accepted\":16}}"
+}

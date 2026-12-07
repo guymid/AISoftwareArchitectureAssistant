@@ -1,0 +1,13 @@
+{
+ "key": "3d63dca6d99476532a6b8ae04f375b4c011b9c68538975e03da7c5227b4320a0",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 2,
+  "tools": 10,
+  "stream": false,
+  "last_message": "Question: How does GET /orders/{order_id} load an order, from the route down to the repository?\n\nSub-questions:\n1. Where is the route handler for GET /orders/{order_id} defined?\n2. What service or use-case method does the route handler call to fetch an order?\n3. How does the repository query or load"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"choices\":[{\"finish_reason\":\"tool_calls\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"I'll investigate how GET /orders/{order_id} is implemented, tracing from route to repository.\",\"tool_calls\":[{\"type\":\"function\",\"function\":{\"name\":\"search_code\",\"arguments\":\"{\\\"query\\\":\\\"GET /orders/{order_id} route handler\\\"}\"},\"id\":\"W8VrggURcv5ree5qHApsrbSULeWg0j7m\"},{\"type\":\"function\",\"function\":{\"name\":\"grep\",\"arguments\":\"{\\\"pattern\\\":\\\"/orders/\\\",\\\"path_glob\\\":\\\"**/*.py\\\"}\"},\"id\":\"Jzb3mSBLu1U9y4pDkOg6nAjZrp8qzirM\"}]}}],\"created\":1796646014,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"system_fingerprint\":\"b13019-2b6867fad\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":93,\"prompt_tokens\":2225,\"total_tokens\":2318,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-VwO2j7mGzYFKFBX3E01MmW02PtsugyNV\",\"timings\":{\"cache_n\":0,\"prompt_n\":2225,\"prompt_ms\":920.695,\"prompt_per_token_ms\":0.41379550561797757,\"prompt_per_second\":2416.652637409783,\"predicted_n\":93,\"predicted_ms\":962.024,\"predicted_per_token_ms\":10.456782608695653,\"predicted_per_second\":95.63170981181344,\"draft_n\":70,\"draft_n_accepted\":57}}"
+}

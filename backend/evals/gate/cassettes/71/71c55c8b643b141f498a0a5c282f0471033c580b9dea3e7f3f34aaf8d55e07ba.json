@@ -1,0 +1,13 @@
+{
+ "key": "71c55c8b643b141f498a0a5c282f0471033c580b9dea3e7f3f34aaf8d55e07ba",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 8,
+  "tools": 10,
+  "stream": false,
+  "last_message": "[8] src/shop (list_directory)\n<source id=\"8\">\napi/  (1 files)\n  app.py\nrepositories/  (2 files)\n  base.py\n  orders.py\nservices/  (1 files)\n  orders.py\n</source>"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"I have all the evidence needed. Here are the findings:\\n\\n**Web framework:** **FastAPI**\\n- Declared as a dependency in `pyproject.toml`: `\\\"fastapi>=0.110\\\"` [2]\\n- Imported and used to create the app instance in `src/shop/api/app.py`: `from fastapi import FastAPI` / `app = FastAPI()` [3]\\n\\n**ORM:** **SQLAlchemy**\\n- Declared as a dependency in `pyproject.toml`: `\\\"sqlalchemy>=2.0\\\"` [2]\\n- Imported and used in `src/shop/repositories/base.py`: `from sqlalchemy.orm import Session` — described as \\\"Generic repository over a SQLAlchemy session\\\" [7]\"}}],\"created\":1796645978,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"system_fingerprint\":\"b13019-2b6867fad\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":153,\"prompt_tokens\":2923,\"total_tokens\":3076,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-zTANTSWgYxKYI1s06WrSca6m8DazDYRE\",\"timings\":{\"cache_n\":0,\"prompt_n\":2923,\"prompt_ms\":1273.439,\"prompt_per_token_ms\":0.43566164899076293,\"prompt_per_second\":2295.3592594541237,\"predicted_n\":153,\"predicted_ms\":1611.372,\"predicted_per_token_ms\":10.601131578947369,\"predicted_per_second\":94.32955270415522,\"draft_n\":120,\"draft_n_accepted\":92}}"
+}

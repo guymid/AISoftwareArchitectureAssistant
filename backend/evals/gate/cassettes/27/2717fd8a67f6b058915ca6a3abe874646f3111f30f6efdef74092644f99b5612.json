@@ -1,0 +1,13 @@
+{
+ "key": "2717fd8a67f6b058915ca6a3abe874646f3111f30f6efdef74092644f99b5612",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 2,
+  "tools": 10,
+  "stream": false,
+  "last_message": "Question: How does the web client fetch a customer's orders?\n\nSub-questions:\n1. What API endpoint or method does the web client use to retrieve customer orders?\n2. How is the order data fetched and rendered in the web client component?\n3. What parameters (e.g., customer ID, pagination) are passed wh"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"choices\":[{\"finish_reason\":\"tool_calls\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"I'll investigate how the web client fetches customer orders by searching for relevant code.\",\"tool_calls\":[{\"type\":\"function\",\"function\":{\"name\":\"search_code\",\"arguments\":\"{\\\"query\\\":\\\"fetch customer orders API endpoint\\\",\\\"k\\\":8}\"},\"id\":\"U7wjhi8s5eEgWCLsimpWtVNWGmmfQz2a\"},{\"type\":\"function\",\"function\":{\"name\":\"search_code\",\"arguments\":\"{\\\"query\\\":\\\"getOrders listOrders customer orders web client\\\",\\\"k\\\":8}\"},\"id\":\"QeZII8UjjzIQ5rS1D0xtcY1EsTN2QLgX\"}]}}],\"created\":1796645957,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"system_fingerprint\":\"b13019-2b6867fad\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":99,\"prompt_tokens\":2216,\"total_tokens\":2315,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-C3OO37Ks2vTgVUYe1RySjgudPmqg0YpZ\",\"timings\":{\"cache_n\":0,\"prompt_n\":2216,\"prompt_ms\":947.555,\"prompt_per_token_ms\":0.4275970216606498,\"prompt_per_second\":2338.650526882345,\"predicted_n\":99,\"predicted_ms\":1051.311,\"predicted_per_token_ms\":10.727663265306122,\"predicted_per_second\":93.21694531874965,\"draft_n\":78,\"draft_n_accepted\":59}}"
+}

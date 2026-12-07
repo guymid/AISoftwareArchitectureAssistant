@@ -1,0 +1,13 @@
+{
+ "key": "ebf188c1bcdad841bd02e06e9af7717916ac2be855b6f1210cb5c34d2cd5d588",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 2,
+  "tools": 0,
+  "stream": false,
+  "last_message": "Evidence:\n\n[1] app/config.py:1-12 (search_code)\n<source id=\"1\">\n\"\"\"Settings, read once at import time.\"\"\"\n\nimport os\n\nDATABASE_PATH = os.environ.get(\"DATABASE_PATH\", \"accounts.db\")\nSECRET_KEY = os.environ.get(\"SECRET_KEY\", \"\")\nADMIN_TOKEN = os.environ.get(\"ADMIN_TOKEN\", \"\")\n\n# connection to the repo"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"id\":\"chatcmpl-f79b63f91357\",\"object\":\"chat.completion\",\"created\":1796646170,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"The database file path is configured in `app/config.py` as the module-level constant `DATABASE_PATH`, read once at import time from the environment variable of the same name [1, 7].\\n\\n- **Definition:** `DATABASE_PATH = os.environ.get(\\\"DATABASE_PATH\\\", \\\"accounts.db\\\")` in `app/config.py:5` [1, 7]\\n- **Default:** `\\\"accounts.db\\\"` (a relative path) when the environment variable is unset [1, 7]\\n- **Usage:** `get_connection()` in `app/db/connection.py` opens the SQLite connection with `sqlite3.connect(config.DATABASE_PATH)` and sets `row_factory = sqlite3.Row` [2]\\n\\nNote: `config.py` also hardcodes other values (`DB_USER`, `DB_PASSWORD`, `REPORTS_DIR`) rather than reading them from the environment [1, 7].\",\"refusal\":null,\"reasoning_content\":\"The question asks where the DB file path is configured and its default. Evidence [1] and [7] show app/config.py line 5. Answer concisely with citations.\",\"tool_calls\":null,\"audio\":null},\"finish_reason\":\"stop\",\"logprobs\":null}],\"usage\":{\"prompt_tokens\":994,\"completion_tokens\":221,\"total_tokens\":1215,\"prompt_tokens_details\":{\"cached_tokens\":0,\"audio_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":37,\"audio_tokens\":0,\"accepted_prediction_tokens\":0,\"rejected_prediction_tokens\":0}},\"system_fingerprint\":null}"
+}

@@ -1,0 +1,13 @@
+{
+ "key": "87776ade883fac0be4b34d1f3284eec4cc42489b2ac25125dd5ad57ea31132df",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 2,
+  "tools": 10,
+  "stream": false,
+  "last_message": "Question: What does the README say the billing worker does?\n\nSub-questions:\n1. What does the README say about the billing worker?\n2. Where is the billing worker described in the repository documentation?"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"choices\":[{\"finish_reason\":\"tool_calls\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"type\":\"function\",\"function\":{\"name\":\"get_docs\",\"arguments\":\"{\\\"topic\\\":\\\"billing worker\\\"}\"},\"id\":\"2mmDxCKdkgLCKF6ujKcGzorNrtWsvUFE\"},{\"type\":\"function\",\"function\":{\"name\":\"grep\",\"arguments\":\"{\\\"pattern\\\":\\\"billing worker\\\",\\\"case_sensitive\\\":false}\"},\"id\":\"Ssr0qsdL7RyCpZJr7iVLRh784En5fzCO\"}]}}],\"created\":1796646350,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"system_fingerprint\":\"b13019-2b6867fad\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":66,\"prompt_tokens\":2187,\"total_tokens\":2253,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-Rt0ojGnF6i3Bzgvr7MPHxN8rgAjkCpo4\",\"timings\":{\"cache_n\":0,\"prompt_n\":2187,\"prompt_ms\":950.483,\"prompt_per_token_ms\":0.43460585276634656,\"prompt_per_second\":2300.9354191500533,\"predicted_n\":66,\"predicted_ms\":692.517,\"predicted_per_token_ms\":10.654107692307694,\"predicted_per_second\":93.86051172750993,\"draft_n\":54,\"draft_n_accepted\":38}}"
+}

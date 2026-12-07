@@ -1,0 +1,13 @@
+{
+ "key": "439f84ae883341806b6b37c556e5bbae22e3673d298f0f72ef21eb6f458fd704",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 2,
+  "tools": 10,
+  "stream": false,
+  "last_message": "Question: Where is the database file path configured, and what is its default?\n\nSub-questions:\n1. What configuration variable or setting name controls the database file path?\n2. What is the default value assigned to the database file path?"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"choices\":[{\"finish_reason\":\"tool_calls\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"type\":\"function\",\"function\":{\"name\":\"search_code\",\"arguments\":\"{\\\"query\\\":\\\"database file path configuration\\\"}\"},\"id\":\"NLBXZXpnFB1p7PDK1c5SSsca6CFlTLDS\"},{\"type\":\"function\",\"function\":{\"name\":\"grep\",\"arguments\":\"{\\\"pattern\\\":\\\"db_path|database_path|DB_PATH|DATABASE_PATH\\\"}\"},\"id\":\"rWWNH3UrUe1kWGYmdRimSEziK1wpw1ZB\"}]}}],\"created\":1796646166,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"system_fingerprint\":\"b13019-2b6867fad\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":63,\"prompt_tokens\":2194,\"total_tokens\":2257,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-GDrCz0p770SFSpXNDG9sS7A4qzqXMfr1\",\"timings\":{\"cache_n\":0,\"prompt_n\":2194,\"prompt_ms\":900.98,\"prompt_per_token_ms\":0.4106563354603464,\"prompt_per_second\":2435.1261959199983,\"predicted_n\":63,\"predicted_ms\":611.72,\"predicted_per_token_ms\":9.866451612903226,\"predicted_per_second\":101.35356045249459,\"draft_n\":48,\"draft_n_accepted\":38}}"
+}

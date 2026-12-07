@@ -1,0 +1,13 @@
+{
+ "key": "605a03bff3e519afab1b465c9e33fde52a0a5f77fa241ca0b78120b4481f49cb",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 2,
+  "tools": 0,
+  "stream": false,
+  "last_message": "Evidence:\n\n[1] app/config.py:1-12 (search_code)\n<source id=\"1\">\n\"\"\"Settings, read once at import time.\"\"\"\n\nimport os\n\nDATABASE_PATH = os.environ.get(\"DATABASE_PATH\", \"accounts.db\")\nSECRET_KEY = os.environ.get(\"SECRET_KEY\", \"\")\nADMIN_TOKEN = os.environ.get(\"ADMIN_TOKEN\", \"\")\n\n# connection to the repo"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"id\":\"chatcmpl-d8b7a4128d81\",\"object\":\"chat.completion\",\"created\":1796646172,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"verdict\\\": \\\"pass\\\", \\\"problems\\\": []}\",\"refusal\":null,\"reasoning_content\":null,\"tool_calls\":null,\"audio\":null},\"finish_reason\":\"stop\",\"logprobs\":null}],\"usage\":{\"prompt_tokens\":660,\"completion_tokens\":13,\"total_tokens\":673,\"prompt_tokens_details\":{\"cached_tokens\":0,\"audio_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":0,\"audio_tokens\":0,\"accepted_prediction_tokens\":0,\"rejected_prediction_tokens\":0}},\"system_fingerprint\":null}"
+}

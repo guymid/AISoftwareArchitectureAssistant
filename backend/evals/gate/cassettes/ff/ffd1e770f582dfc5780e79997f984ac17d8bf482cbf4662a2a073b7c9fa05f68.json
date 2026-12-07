@@ -1,0 +1,13 @@
+{
+ "key": "ffd1e770f582dfc5780e79997f984ac17d8bf482cbf4662a2a073b7c9fa05f68",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 2,
+  "tools": 0,
+  "stream": false,
+  "last_message": "What VAT rate is applied to invoices, and how are invoice numbers formed?"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"id\":\"chatcmpl-8eefdd4e912e\",\"object\":\"chat.completion\",\"created\":1796646337,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"```json\\n[\\n  \\\"What VAT rate is used when generating invoices?\\\",\\n  \\\"How are invoice numbers generated or formatted?\\\"\\n]\\n```\",\"refusal\":null,\"reasoning_content\":null,\"tool_calls\":null,\"audio\":null},\"finish_reason\":\"stop\",\"logprobs\":null}],\"usage\":{\"prompt_tokens\":93,\"completion_tokens\":32,\"total_tokens\":125,\"prompt_tokens_details\":{\"cached_tokens\":0,\"audio_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":0,\"audio_tokens\":0,\"accepted_prediction_tokens\":0,\"rejected_prediction_tokens\":0}},\"system_fingerprint\":null}"
+}

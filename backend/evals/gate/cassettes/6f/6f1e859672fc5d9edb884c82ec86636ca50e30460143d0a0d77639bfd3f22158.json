@@ -1,0 +1,13 @@
+{
+ "key": "6f1e859672fc5d9edb884c82ec86636ca50e30460143d0a0d77639bfd3f22158",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 8,
+  "tools": 10,
+  "stream": false,
+  "last_message": "defined: normalise_email at app/services/users.py:4\n5 reference(s)\n\n[8] app/repositories/users.py:22-26 (find_references)\n<source id=\"8\">\n22 |         with get_connection() as conn:\n23 |             cur = conn.execute(\n24 |                 \"INSERT INTO users (name, email) VALUES (?, ?)\", (name, norm"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"I have all the evidence needed.\\n\\n## Findings\\n\\n**1. Function used to normalize email addresses**\\n- `normalise_email(email: str) -> str` — a standalone function [7]\\n\\n**2. Where it's defined**\\n- Defined in `app/services/users.py` at line 4 [7]\\n- Imported and used in `app/repositories/users.py` (line 1 import, applied in the `add` method) [3][8]\\n- Also imported/tested in `tests/test_users.py` [9][10]\\n\\n**3. Transformations applied during normalization**\\nThe function body is a single chained expression: `email.strip().lower()` [7]. So two transformations are applied, in order:\\n- **`.strip()`** — removes leading and trailing whitespace [7]\\n- **`.lower()`** — converts the whole address to lowercase [7]\\n\\nThis is confirmed by the test case: `\\\"  Ann@Example.COM \\\"` → `\\\"ann@example.com\\\"` (whitespace stripped, mixed-case reduced) [2][9].\\n\\nNote: normalization is applied at the repository layer when a user is added — both in the `INSERT` SQL parameter and on the returned `User` object [8][11]. The service-level `register` method itself does not normalize; it delegates to the repository's `add`, which calls `normalise_email` [7][20-21].\"}}],\"created\":1796646182,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"system_fingerprint\":\"b13019-2b6867fad\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":302,\"prompt_tokens\":3572,\"total_tokens\":3874,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-hIlGPABxC00v3X3j6UcRexqDs816QXA8\",\"timings\":{\"cache_n\":0,\"prompt_n\":3572,\"prompt_ms\":1436.369,\"prompt_per_token_ms\":0.4021189809630459,\"prompt_per_second\":2486.8261567884024,\"predicted_n\":302,\"predicted_ms\":3301.765,\"predicted_per_token_ms\":10.969318936877077,\"predicted_per_second\":91.16336262574714,\"draft_n\":264,\"draft_n_accepted\":169}}"
+}

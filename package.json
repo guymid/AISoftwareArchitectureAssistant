@@ -1,0 +1,36 @@
+{
+  "name": "aisoftwarearchitectureassistant",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "dev:api": "cd backend && uv run uvicorn app.main:app --reload --port 8010",
+    "db:migrate": "cd backend && uv run alembic upgrade head",
+    "gen:api": "cd backend && uv run python scripts/export_openapi.py && cd .. && openapi-typescript lib/api/openapi.json -o lib/api/schema.d.ts",
+    "typecheck": "tsc --noEmit",
+    "test:api": "cd backend && uv run pytest",
+    "test:api:unit": "cd backend && uv run pytest tests/unit"
+  },
+  "dependencies": {
+    "@dagrejs/dagre": "^3.1.4",
+    "@xyflow/react": "^13.0.3",
+    "mermaid": "^12.4.1",
+    "next": "16.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.0",
+    "openapi-typescript": "^7.13.0",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5"
+  }
+}

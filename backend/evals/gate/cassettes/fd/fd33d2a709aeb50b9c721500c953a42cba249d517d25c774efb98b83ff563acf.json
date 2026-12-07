@@ -1,0 +1,13 @@
+{
+ "key": "fd33d2a709aeb50b9c721500c953a42cba249d517d25c774efb98b83ff563acf",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 2,
+  "tools": 0,
+  "stream": false,
+  "last_message": "Sources:\n\n[1] app/api/routes.py:1-8\n<source id=\"1\">\nfrom fastapi import APIRouter\n\nfrom app.services.orders import OrderService\n\nrouter = APIRouter()\nAPI_VERSION = \"v1\"\n\n\n</source>\n\n[2] pyproject.toml:1-7\n<source id=\"2\">\n[project]\nname = \"orders-fixture\"\nversion = \"0.1.0\"\ndependencies = [\n    \"fasta"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"id\":\"chatcmpl-4051c713cbb3\",\"object\":\"chat.completion\",\"created\":1796645481,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"`pyproject.toml` declares `fastapi==0.100.0` [2], while `requirements.txt` declares `fastapi==0.110.0` [3] — a version conflict between the two manifests, which is one of the seeded defects described in `README.md` [4].\\n\\nBoth files also pin `sqlalchemy>=2.0`, so that dependency agrees across manifests [2, 3].\",\"refusal\":null,\"reasoning_content\":\"The user asks which FastAPI version each dependency manifest declares. Sources: pyproject.toml [2] says fastapi==0.100.0, requirements.txt [3] says fastapi==0.110.0. That's a conflict noted in README [4].\\n\\nAnswer concisely with citations.\",\"tool_calls\":null,\"audio\":null},\"finish_reason\":\"stop\",\"logprobs\":null}],\"usage\":{\"prompt_tokens\":1344,\"completion_tokens\":163,\"total_tokens\":1507,\"prompt_tokens_details\":{\"cached_tokens\":0,\"audio_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":68,\"audio_tokens\":0,\"accepted_prediction_tokens\":0,\"rejected_prediction_tokens\":0}},\"system_fingerprint\":null}"
+}

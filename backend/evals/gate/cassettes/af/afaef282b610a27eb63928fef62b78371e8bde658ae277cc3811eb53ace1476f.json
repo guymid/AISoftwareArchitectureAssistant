@@ -1,0 +1,13 @@
+{
+ "key": "afaef282b610a27eb63928fef62b78371e8bde658ae277cc3811eb53ace1476f",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 8,
+  "tools": 10,
+  "stream": false,
+  "last_message": "[9] src/shop/api/app.py:1-13 (read_file)\n<source id=\"9\">\n 1 | from fastapi import FastAPI\n 2 | \n 3 | from shop.repositories.orders import OrderRepository\n 4 | from shop.services.orders import OrderService\n 5 | \n 6 | app = FastAPI()\n 7 | \n 8 | \n 9 | @app.post(\"/orders\")\n10 | def create_order(payload:"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"choices\":[{\"finish_reason\":\"tool_calls\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"I have all the evidence needed. Let me check whether there's any error handling at the API level for the ValueError.\",\"tool_calls\":[{\"type\":\"function\",\"function\":{\"name\":\"grep\",\"arguments\":\"{\\\"pattern\\\":\\\"except|HTTPException|error|try\\\",\\\"path_glob\\\":\\\"src/shop/api/\\\"}\"},\"id\":\"i9LZwFhFiOuGiSC5XkNK8VvtXh9jVTRp\"}]}}],\"created\":1796645564,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"system_fingerprint\":\"b13019-2b6867fad\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":72,\"prompt_tokens\":3392,\"total_tokens\":3464,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-fE2uxrxyautVoQcvAw3CnO3e4fipOeOL\",\"timings\":{\"cache_n\":0,\"prompt_n\":3392,\"prompt_ms\":1828.884,\"prompt_per_token_ms\":0.5391757075471698,\"prompt_per_second\":1854.6829651306482,\"predicted_n\":72,\"predicted_ms\":1942.638,\"predicted_per_token_ms\":27.361098591549293,\"predicted_per_second\":36.54824007354947,\"draft_n\":58,\"draft_n_accepted\":42}}"
+}

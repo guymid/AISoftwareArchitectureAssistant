@@ -1,0 +1,13 @@
+{
+ "key": "32a66189b381f7732d37a4d8d0f557c637ca25604158c34c4e617b958829846f",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 2,
+  "tools": 0,
+  "stream": false,
+  "last_message": "Sources:\n\n[1] src/shop/services/orders.py:1-7\n<source id=\"1\">\nfrom shop.repositories.orders import OrderRepository\n\nMAX_ITEMS = 50\nDISCOUNT_RATE = 0.1\nCURRENCY = \"EUR\"\n\n\n</source>\n\n[2] src/shop/api/app.py:9-12 · create_order\n<source id=\"2\">\n@app.post(\"/orders\")\ndef create_order(payload: dict):\n    s"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"id\":\"chatcmpl-4f8917cd5816\",\"object\":\"chat.completion\",\"created\":1796645466,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"**EUR.** The order service module defines `CURRENCY = \\\"EUR\\\"` as a module-level constant in `src/shop/services/orders.py` [1].\\n\\nNote: the sources don't show where this constant is actually applied — `place_order` calls `calculate_total(items)` [3], but that function's definition isn't included, so whether it uses `CURRENCY` can't be confirmed from these sources.\",\"refusal\":null,\"reasoning_content\":\"The sources show CURRENCY = \\\"EUR\\\" in src/shop/services/orders.py [1]. But is it used anywhere? The question asks which currency the order service uses. Answer: EUR, defined as constant CURRENCY = \\\"EUR\\\". Note that no source shows it being applied to totals — I could mention that but should be careful. Let me just answer concisely with citation.\\n\\nI can note that `calculate_total` is referenced in place_order [3] but its definition isn't in the sources, so whether CURRENCY is actually applied there isn't shown. That's a factual claim about absence of info — fine to mention briefly.\",\"tool_calls\":null,\"audio\":null},\"finish_reason\":\"stop\",\"logprobs\":null}],\"usage\":{\"prompt_tokens\":794,\"completion_tokens\":216,\"total_tokens\":1010,\"prompt_tokens_details\":{\"cached_tokens\":0,\"audio_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":130,\"audio_tokens\":0,\"accepted_prediction_tokens\":0,\"rejected_prediction_tokens\":0}},\"system_fingerprint\":null}"
+}

@@ -1,0 +1,13 @@
+{
+ "key": "8accd1a470aeb3cfeaf88eb1e1ab66ee904250449d68d9e8024253b4426129ba",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 2,
+  "tools": 0,
+  "stream": false,
+  "last_message": "When POST /orders is called, which functions run, in order, until the order is stored?"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"id\":\"chatcmpl-67a05c09cd57\",\"object\":\"chat.completion\",\"created\":1796645883,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"```json\\n[\\n  \\\"What route or handler is registered for POST /orders?\\\",\\n  \\\"Which middleware runs before the POST /orders handler?\\\",\\n  \\\"What function validates or processes the order data before storage?\\\",\\n  \\\"Which database or persistence function actually saves the order?\\\"\\n]\\n```\",\"refusal\":null,\"reasoning_content\":null,\"tool_calls\":null,\"audio\":null},\"finish_reason\":\"stop\",\"logprobs\":null}],\"usage\":{\"prompt_tokens\":98,\"completion_tokens\":63,\"total_tokens\":161,\"prompt_tokens_details\":{\"cached_tokens\":0,\"audio_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":0,\"audio_tokens\":0,\"accepted_prediction_tokens\":0,\"rejected_prediction_tokens\":0}},\"system_fingerprint\":null}"
+}

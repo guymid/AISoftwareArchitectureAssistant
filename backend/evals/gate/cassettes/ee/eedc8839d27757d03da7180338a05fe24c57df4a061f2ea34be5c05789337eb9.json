@@ -1,0 +1,13 @@
+{
+ "key": "eedc8839d27757d03da7180338a05fe24c57df4a061f2ea34be5c05789337eb9",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 5,
+  "tools": 10,
+  "stream": false,
+  "last_message": "no matches"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"choices\":[{\"finish_reason\":\"tool_calls\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"type\":\"function\",\"function\":{\"name\":\"read_file\",\"arguments\":\"{\\\"path\\\":\\\"app/config.py\\\"}\"},\"id\":\"20ZRszR4kJU0xYz2dX1tyMA1WtISv1Yu\"}]}}],\"created\":1796646167,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"system_fingerprint\":\"b13019-2b6867fad\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":27,\"prompt_tokens\":2773,\"total_tokens\":2800,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-2mP1p6Dn86Wfnkw62fISyOXXb5RM34xH\",\"timings\":{\"cache_n\":0,\"prompt_n\":2773,\"prompt_ms\":1136.35,\"prompt_per_token_ms\":0.4097908402452217,\"prompt_per_second\":2440.269283231399,\"predicted_n\":27,\"predicted_ms\":299.917,\"predicted_per_token_ms\":11.535269230769229,\"predicted_per_second\":86.69065108013218,\"draft_n\":22,\"draft_n_accepted\":15}}"
+}

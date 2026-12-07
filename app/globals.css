@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f7f7f8;
+  --foreground: #18181b;
+  --panel: #ffffff;
+  --line: #e4e4e7;
+  --muted: #71717a;
+  --accent: #2563eb;
+  --ok: #16a34a;
+  --warn: #d97706;
+  --bad: #dc2626;
+  /* architecture layers: categorical slots 1-4, validated (dataviz validate_palette.js) */
+  --layer-presentation: #257de0;
+  --layer-application: #f47230;
+  --layer-infrastructure: #00b894;
+  --layer-domain: #f2a600;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0b0b0d;
+    --foreground: #ececee;
+    --panel: #141417;
+    --line: #27272a;
+    --muted: #a1a1aa;
+    --accent: #60a5fa;
+    --ok: #4ade80;
+    --warn: #fbbf24;
+    --bad: #f87171;
+    --layer-presentation: #338ced;
+    --layer-application: #e76624;
+    --layer-infrastructure: #00a888;
+    --layer-domain: #d28e05;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-panel: var(--panel);
+  --color-line: var(--line);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}

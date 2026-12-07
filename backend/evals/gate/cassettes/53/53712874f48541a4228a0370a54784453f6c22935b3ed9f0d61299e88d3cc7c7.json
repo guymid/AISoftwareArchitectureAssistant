@@ -1,0 +1,13 @@
+{
+ "key": "53712874f48541a4228a0370a54784453f6c22935b3ed9f0d61299e88d3cc7c7",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 13,
+  "tools": 10,
+  "stream": false,
+  "last_message": "no matches"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"choices\":[{\"finish_reason\":\"tool_calls\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"I have gathered enough evidence. Let me verify there's no login/auth mechanism by checking the domain and confirming the `disabled` field is never checked anywhere for access control.\",\"tool_calls\":[{\"type\":\"function\",\"function\":{\"name\":\"grep\",\"arguments\":\"{\\\"pattern\\\":\\\"\\\\\\\\.disabled|is_admin|require_user|require_admin\\\",\\\"max_matches\\\":40}\"},\"id\":\"V7LmANbw5Zt2xhfyN2l0bvEvQEu5BMp4\"}]}}],\"created\":1796646144,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"system_fingerprint\":\"b13019-2b6867fad\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":83,\"prompt_tokens\":5293,\"total_tokens\":5376,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-E4jIbUNYNl4WPJEGNJUtGcIsFHYogPvo\",\"timings\":{\"cache_n\":0,\"prompt_n\":5293,\"prompt_ms\":2161.611,\"prompt_per_token_ms\":0.4083905157755526,\"prompt_per_second\":2448.6366880997552,\"predicted_n\":83,\"predicted_ms\":913.079,\"predicted_per_token_ms\":11.13510975609756,\"predicted_per_second\":89.80602992731187,\"draft_n\":72,\"draft_n_accepted\":46}}"
+}

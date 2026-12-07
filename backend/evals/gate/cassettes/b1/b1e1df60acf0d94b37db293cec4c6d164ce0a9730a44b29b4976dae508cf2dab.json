@@ -1,0 +1,13 @@
+{
+ "key": "b1e1df60acf0d94b37db293cec4c6d164ce0a9730a44b29b4976dae508cf2dab",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 2,
+  "tools": 0,
+  "stream": false,
+  "last_message": "Where is the order total calculated, and what discount does it apply?"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"id\":\"chatcmpl-614092713ce1\",\"object\":\"chat.completion\",\"created\":1796645525,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"```json\\n[\\n  \\\"Where is the order total amount computed or summed up?\\\",\\n  \\\"What discount logic or percentage is applied to the order total?\\\",\\n  \\\"Is there a function or method that calculates the final price after discounts?\\\"\\n]\\n```\",\"refusal\":null,\"reasoning_content\":null,\"tool_calls\":null,\"audio\":null},\"finish_reason\":\"stop\",\"logprobs\":null}],\"usage\":{\"prompt_tokens\":92,\"completion_tokens\":55,\"total_tokens\":147,\"prompt_tokens_details\":{\"cached_tokens\":0,\"audio_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":0,\"audio_tokens\":0,\"accepted_prediction_tokens\":0,\"rejected_prediction_tokens\":0}},\"system_fingerprint\":null}"
+}

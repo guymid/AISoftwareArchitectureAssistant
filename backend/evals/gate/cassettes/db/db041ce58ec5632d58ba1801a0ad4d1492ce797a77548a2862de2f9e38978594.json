@@ -1,0 +1,13 @@
+{
+ "key": "db041ce58ec5632d58ba1801a0ad4d1492ce797a77548a2862de2f9e38978594",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 7,
+  "tools": 10,
+  "stream": false,
+  "last_message": "[10] app/domain/order.py:1-17 (read_file)\n<source id=\"10\">\n 1 | from abc import ABC, abstractmethod\n 2 | from dataclasses import dataclass\n 3 | \n 4 | \n 5 | @dataclass\n 6 | class Order:\n 7 |     id: int\n 8 |     source: str = \"\"\n 9 | \n10 |     def to_dict(self) -> dict:\n11 |         return {\"id\": sel"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"Here are the findings:\\n\\n1. **Abstract port implemented:** The `SqlOrderRepository` (in `app/repositories/orders.py`) implements the abstract class **`OrderRepositoryPort`**, which is defined in `app/domain/order.py` [1][2][8].\\n\\n2. **Method declared in the interface:** `OrderRepositoryPort` declares a single abstract method:\\n   ```python\\n   @abstractmethod\\n   def load(self, order_id: int) -> Order: ...\\n   ```\\n   This is confirmed by reading the full source of `app/domain/order.py` [10].\"}}],\"created\":1796646034,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"system_fingerprint\":\"b13019-2b6867fad\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":125,\"prompt_tokens\":3103,\"total_tokens\":3228,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-4HngfBLddCNWMwglODI1p5GqJtt7I2oK\",\"timings\":{\"cache_n\":0,\"prompt_n\":3103,\"prompt_ms\":1279.645,\"prompt_per_token_ms\":0.41238962294553655,\"prompt_per_second\":2424.8912784405047,\"predicted_n\":125,\"predicted_ms\":1250.56,\"predicted_per_token_ms\":10.08516129032258,\"predicted_per_second\":99.15557830092119,\"draft_n\":102,\"draft_n_accepted\":73}}"
+}

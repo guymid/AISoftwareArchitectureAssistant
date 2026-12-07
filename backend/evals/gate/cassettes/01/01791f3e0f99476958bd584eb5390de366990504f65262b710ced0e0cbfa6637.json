@@ -1,0 +1,13 @@
+{
+ "key": "01791f3e0f99476958bd584eb5390de366990504f65262b710ced0e0cbfa6637",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 2,
+  "tools": 0,
+  "stream": false,
+  "last_message": "Evidence:\n\n[1] app/domain/order.py:14-16 · OrderRepositoryPort (search_code)\n<source id=\"1\">\nclass OrderRepositoryPort(ABC):\n    @abstractmethod\n    def load(self, order_id: int) -> Order: ...\n</source>\n\n[2] app/repositories/orders.py:5-7 · SqlOrderRepository (search_code)\n<source id=\"2\">\nclass SqlO"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"id\":\"chatcmpl-fabbec58739b\",\"object\":\"chat.completion\",\"created\":1796646034,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"The order repository implements **`OrderRepositoryPort`**, an abstract base class defined in `app/domain/order.py`, and it declares a single abstract method: `load(self, order_id: int) -> Order`.\\n\\nSupporting detail:\\n- `SqlOrderRepository` subclasses the port: `class SqlOrderRepository(OrderRepositoryPort)` [2][8].\\n- The port is declared as `class OrderRepositoryPort(ABC)` in `app/domain/order.py` [1][7][10].\\n- Its only abstract member is:\\n  ```python\\n  @abstractmethod\\n  def load(self, order_id: int) -> Order: ...\\n  ```\\n  [1][10]\\n- The concrete implementation satisfies that signature with `def load(self, order_id: int) -> Order` [2].\\n\\nNote: the evidence does not show any other abstract methods on the port, so `load` is the only declared method.\",\"refusal\":null,\"reasoning_content\":\"The question asks which abstract port the order repository implements and what method it declares. Evidence supports: SqlOrderRepository implements OrderRepositoryPort, declared in app/domain/order.py, with abstract method load(self, order_id: int) -> Order.\\n\\nNote investigator notes are not evidence but consistent. Answer concisely with citations.\",\"tool_calls\":null,\"audio\":null},\"finish_reason\":\"stop\",\"logprobs\":null}],\"usage\":{\"prompt_tokens\":1137,\"completion_tokens\":263,\"total_tokens\":1400,\"prompt_tokens_details\":{\"cached_tokens\":0,\"audio_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":65,\"audio_tokens\":0,\"accepted_prediction_tokens\":0,\"rejected_prediction_tokens\":0}},\"system_fingerprint\":null}"
+}

@@ -1,0 +1,13 @@
+{
+ "key": "ed8201281dcbe8d8cddf71770fab4255eb166211d90c543b120f71599f724b06",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 2,
+  "tools": 0,
+  "stream": false,
+  "last_message": "Evidence:\n\n[1] src/shop/services/orders.py:21-24 · calculate_total (search_code)\n<source id=\"1\">\ndef calculate_total(items: list) -> float:\n    \"\"\"Sum item prices and apply the discount.\"\"\"\n    subtotal = sum(i[\"price\"] for i in items)\n    return round(subtotal * (1 - DISCOUNT_RATE), 2)\n</source>\n\n["
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"id\":\"chatcmpl-5ddf66c86812\",\"object\":\"chat.completion\",\"created\":1796645544,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"The order total is calculated in `calculate_total()` at `src/shop/services/orders.py:21-24` [1][10]. It sums each item's `\\\"price\\\"` into a subtotal, then returns `round(subtotal * (1 - DISCOUNT_RATE), 2)` [1][10].\\n\\n**Discount:** a flat **10%**, defined as the module-level constant `DISCOUNT_RATE = 0.1` in `src/shop/services/orders.py:4` [2][9][10], so the customer pays 90% of the subtotal, rounded to two decimals [1][10].\\n\\n**Call flow:** `POST /orders` → `create_order` in `src/shop/api/app.py:9-12` [6] → `OrderService.place_order`, which validates `len(items) <= MAX_ITEMS` (50) and calls `calculate_total` before persisting the result as `\\\"total\\\"` via `self.repo.add(...)` [3][10].\",\"refusal\":null,\"reasoning_content\":\"The user asks where the order total is calculated and what discount applies. Answer with citations.\",\"tool_calls\":null,\"audio\":null},\"finish_reason\":\"stop\",\"logprobs\":null}],\"usage\":{\"prompt_tokens\":1525,\"completion_tokens\":232,\"total_tokens\":1757,\"prompt_tokens_details\":{\"cached_tokens\":0,\"audio_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":18,\"audio_tokens\":0,\"accepted_prediction_tokens\":0,\"rejected_prediction_tokens\":0}},\"system_fingerprint\":null}"
+}

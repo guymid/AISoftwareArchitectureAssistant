@@ -1,0 +1,13 @@
+{
+ "key": "7352c86a2c2042a78a68cc51d269c725b4de0bf93e95563c7312c09edac1061d",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 7,
+  "tools": 10,
+  "stream": false,
+  "last_message": "[7] app/config.py:1-13 (read_file)\n<source id=\"7\">\n 1 | \"\"\"Settings, read once at import time.\"\"\"\n 2 | \n 3 | import os\n 4 | \n 5 | DATABASE_PATH = os.environ.get(\"DATABASE_PATH\", \"accounts.db\")\n 6 | SECRET_KEY = os.environ.get(\"SECRET_KEY\", \"\")\n 7 | ADMIN_TOKEN = os.environ.get(\"ADMIN_TOKEN\", \"\")\n 8 "
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"Here are the findings:\\n\\n1. **Configuration variable:** The database file path is controlled by the environment variable `DATABASE_PATH`, read in `app/config.py` at line 5 [7]. It is stored as the module-level constant `config.DATABASE_PATH` and used by `get_connection()` in `app/db/connection.py` to open the SQLite connection [2].\\n\\n2. **Default value:** If the `DATABASE_PATH` environment variable is not set, the default is `\\\"accounts.db\\\"` (a relative path) [7].\"}}],\"created\":1796646170,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"system_fingerprint\":\"b13019-2b6867fad\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":111,\"prompt_tokens\":2975,\"total_tokens\":3086,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-vxR3nNcq6qhQIhch0mPikZZ1sMWUsUqU\",\"timings\":{\"cache_n\":0,\"prompt_n\":2975,\"prompt_ms\":1204.691,\"prompt_per_token_ms\":0.4049381512605042,\"prompt_per_second\":2469.5129290415553,\"predicted_n\":111,\"predicted_ms\":1198.095,\"predicted_per_token_ms\":10.891772727272727,\"predicted_per_second\":91.81241888164126,\"draft_n\":88,\"draft_n_accepted\":66}}"
+}

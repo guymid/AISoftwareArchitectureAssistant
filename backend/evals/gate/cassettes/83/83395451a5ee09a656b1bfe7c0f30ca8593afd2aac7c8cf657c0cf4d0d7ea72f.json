@@ -1,0 +1,13 @@
+{
+ "key": "83395451a5ee09a656b1bfe7c0f30ca8593afd2aac7c8cf657c0cf4d0d7ea72f",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 2,
+  "tools": 0,
+  "stream": false,
+  "last_message": "Evidence:\n\n[1] app/api/routes.py:28-30 · search_users (search_code)\n<source id=\"1\">\n@app.get(\"/users\", dependencies=[Depends(require_user)])\ndef search_users(name: str = \"\") -> list[dict]:\n    return [u.to_dict() for u in service.search(name)]\n</source>\n\n[2] app/repositories/users.py:6-30 · UserRepo"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"id\":\"chatcmpl-4a7c9d161e00\",\"object\":\"chat.completion\",\"created\":1796646126,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"Users are searched by name through a three-layer call chain:\\n\\n1. **API route** — `GET /users` is handled by `search_users(name: str = \\\"\\\")` in `app/api/routes.py`, which returns `[u.to_dict() for u in service.search(name)]` [1, 7].\\n2. **Service** — `UserService.search()` simply delegates to the repository: `return self.repo.find_by_name(name)` [4, 8].\\n3. **Repository** — `UserRepository.find_by_name(self, name: str)` executes this SQL in `app/repositories/users.py` [2, 9]:\\n\\n```sql\\nSELECT id, name, email, is_admin, disabled FROM users WHERE name LIKE '%{name}%'\\n```\\n\\nand maps the rows back to `User(**r)` objects [2, 9].\\n\\n**Matching behavior:** The query uses `LIKE '%...%'`, so it performs a substring (partial) match on the `name` column [2, 9]. Note that the search term is interpolated directly into an f-string rather than passed as a bound parameter — unlike other repository methods such as `add`, `get`, and `delete`, which use `?` placeholders [2, 9].\\n\\n**Case handling:** No case normalization is applied to names anywhere in this path; the only normalizer in the codebase is `normalise_email`, which does `email.strip().lower()` and is used for emails in `add` [10, 2, 9].\",\"refusal\":null,\"reasoning_content\":\"The user asks how users are searched by name. Answer based on evidence.\\n\\nNote the investigator notes mention SQLite default behavior — that's outside knowledge, I should not assert it. Let me answer concisely with citations.\",\"tool_calls\":null,\"audio\":null},\"finish_reason\":\"stop\",\"logprobs\":null}],\"usage\":{\"prompt_tokens\":2106,\"completion_tokens\":367,\"total_tokens\":2473,\"prompt_tokens_details\":{\"cached_tokens\":0,\"audio_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":45,\"audio_tokens\":0,\"accepted_prediction_tokens\":0,\"rejected_prediction_tokens\":0}},\"system_fingerprint\":null}"
+}

@@ -1,0 +1,13 @@
+{
+ "key": "3fcb30ef99ab7cc816f62fb20d56610044b1dccb66090da4f01acc13c8e723e5",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 2,
+  "tools": 0,
+  "stream": false,
+  "last_message": "Sources:\n\n[1] app/repositories/orders.py:5-7 · SqlOrderRepository\n<source id=\"1\">\nclass SqlOrderRepository(OrderRepositoryPort):\n    def load(self, order_id: int) -> Order:\n        return Order(order_id, source=API_VERSION)\n</source>\n\n[2] app/services/orders.py:5-10 · OrderService\n<source id=\"2\">\ncl"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"id\":\"chatcmpl-3dc6b3fa4d58\",\"object\":\"chat.completion\",\"created\":1796645478,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"`SqlOrderRepository.load` constructs the order with `source=API_VERSION` [1]:\\n\\n```python\\nclass SqlOrderRepository(OrderRepositoryPort):\\n    def load(self, order_id: int) -> Order:\\n        return Order(order_id, source=API_VERSION)\\n```\\n\\nThat value lands in `Order.source`, a `str` field defaulting to `\\\"\\\"` on the dataclass [4], and is then exposed via `to_dict()` as `{\\\"id\\\": ..., \\\"source\\\": ...}` [4].\\n\\nThe definition of `API_VERSION` itself is not present in any of the provided sources, so where that constant comes from (module, value) cannot be determined here.\",\"refusal\":null,\"reasoning_content\":\"The user asks: what does SqlOrderRepository put in the source field, and where does that value come from? Source [1] shows `return Order(order_id, source=API_VERSION)`. API_VERSION is not defined anywhere in the provided sources. So I can say it passes API_VERSION as a constant name, but its definition isn't in the sources — so I should note that the value's origin isn't shown in the provided sources.\\n\\nI should be careful: the rule says if sources don't contain info needed, reply NOT_FOUND. But partially answerable: the field is set to `API_VERSION`. The \\\"where does that value come from\\\" part is not found. I'll answer the first part and state the definition isn't in the provided sources.\\n\\nLet me be concise.\",\"tool_calls\":null,\"audio\":null},\"finish_reason\":\"stop\",\"logprobs\":null}],\"usage\":{\"prompt_tokens\":800,\"completion_tokens\":308,\"total_tokens\":1108,\"prompt_tokens_details\":{\"cached_tokens\":0,\"audio_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":162,\"audio_tokens\":0,\"accepted_prediction_tokens\":0,\"rejected_prediction_tokens\":0}},\"system_fingerprint\":null}"
+}

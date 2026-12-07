@@ -1,0 +1,6 @@
+[project]
+name = "shop"
+dependencies = ["fastapi>=0.110", "sqlalchemy>=2.0", "pydantic[email]>=2"]
+
+[dependency-groups]
+dev = ["pytest>=8"]

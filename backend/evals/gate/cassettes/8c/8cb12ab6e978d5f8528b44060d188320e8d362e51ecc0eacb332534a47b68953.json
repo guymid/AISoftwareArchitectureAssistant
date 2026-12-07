@@ -1,0 +1,13 @@
+{
+ "key": "8cb12ab6e978d5f8528b44060d188320e8d362e51ecc0eacb332534a47b68953",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 2,
+  "tools": 0,
+  "stream": false,
+  "last_message": "Evidence:\n\n[1] billing/retry.py:1-6 (search_code)\n<source id=\"1\">\n\"\"\"Retry policy for failed payment captures.\"\"\"\n\nMAX_ATTEMPTS = 5\nBACKOFF_SECONDS = 30\n\n\n</source>\n\n[2] billing/retry.py:7-11 · next_delay (search_code)\n<source id=\"2\">\ndef next_delay(attempt: int) -> int | None:\n    \"\"\"Seconds to wai"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"id\":\"chatcmpl-a61912f8a8d8\",\"object\":\"chat.completion\",\"created\":1796646337,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"verdict\\\": \\\"pass\\\", \\\"problems\\\": []}\",\"refusal\":null,\"reasoning_content\":null,\"tool_calls\":null,\"audio\":null},\"finish_reason\":\"stop\",\"logprobs\":null}],\"usage\":{\"prompt_tokens\":622,\"completion_tokens\":13,\"total_tokens\":635,\"prompt_tokens_details\":{\"cached_tokens\":0,\"audio_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":0,\"audio_tokens\":0,\"accepted_prediction_tokens\":0,\"rejected_prediction_tokens\":0}},\"system_fingerprint\":null}"
+}

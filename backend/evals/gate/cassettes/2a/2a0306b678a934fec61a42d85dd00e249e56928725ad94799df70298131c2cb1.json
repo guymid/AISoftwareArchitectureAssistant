@@ -1,0 +1,13 @@
+{
+ "key": "2a0306b678a934fec61a42d85dd00e249e56928725ad94799df70298131c2cb1",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 2,
+  "tools": 0,
+  "stream": false,
+  "last_message": "Evidence:\n\n[7] billing/invoice.py:1-28 (read_file)\n<source id=\"7\">\n 1 | \"\"\"Invoices for completed orders.\"\"\"\n 2 | \n 3 | from dataclasses import dataclass\n 4 | from datetime import date\n 5 | \n 6 | VAT_RATE = 0.21\n 7 | \n 8 | \n 9 | @dataclass\n10 | class Invoice:\n11 |     number: str\n12 |     net: float"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"id\":\"chatcmpl-bf0e0e2c371f\",\"object\":\"chat.completion\",\"created\":1796646347,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"verdict\\\": \\\"pass\\\", \\\"problems\\\": []}\",\"refusal\":null,\"reasoning_content\":null,\"tool_calls\":null,\"audio\":null},\"finish_reason\":\"stop\",\"logprobs\":null}],\"usage\":{\"prompt_tokens\":597,\"completion_tokens\":13,\"total_tokens\":610,\"prompt_tokens_details\":{\"cached_tokens\":0,\"audio_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":0,\"audio_tokens\":0,\"accepted_prediction_tokens\":0,\"rejected_prediction_tokens\":0}},\"system_fingerprint\":null}"
+}

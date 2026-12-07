@@ -1,0 +1,13 @@
+{
+ "key": "64df7bf93fc0b90839c1f7f991a1fdb2c7cec71ba97ee6922de6f1337c522f75",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 10,
+  "tools": 10,
+  "stream": false,
+  "last_message": "A reviewer rejected the answer written from your evidence:\n- citations [14, 15, 15, 15] do not refer to collected evidence\nGather whatever evidence is missing (or confirm the facts), then stop."
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"choices\":[{\"finish_reason\":\"tool_calls\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"The reviewer says my citations don't map to actual evidence IDs. Let me re-gather the evidence cleanly so each fact has a valid citation.\",\"tool_calls\":[{\"type\":\"function\",\"function\":{\"name\":\"read_file\",\"arguments\":\"{\\\"path\\\":\\\"app/api/auth.py\\\"}\"},\"id\":\"02fTDfTR1UODhhYnAg2fPE3lAfauOQ0T\"},{\"type\":\"function\",\"function\":{\"name\":\"read_file\",\"arguments\":\"{\\\"path\\\":\\\"app/config.py\\\"}\"},\"id\":\"9ZqlFA8z84bpslzPwf6ueN94aF2hkOPl\"},{\"type\":\"function\",\"function\":{\"name\":\"grep\",\"arguments\":\"{\\\"pattern\\\":\\\"require_admin|Depends\\\\\\\\(require_admin\\\\\\\\)\\\",\\\"is_regex\\\":true}\"},\"id\":\"37N3OONzfTGhK53PX19E21TvAWFWnxpJ\"}]}}],\"created\":1796646093,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"system_fingerprint\":\"b13019-2b6867fad\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":128,\"prompt_tokens\":3909,\"total_tokens\":4037,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-lwlbszXqVljfCXQEOEeUkDJaaJVBMceE\",\"timings\":{\"cache_n\":0,\"prompt_n\":3909,\"prompt_ms\":1612.686,\"prompt_per_token_ms\":0.4125571757482732,\"prompt_per_second\":2423.9064517209176,\"predicted_n\":128,\"predicted_ms\":1381.096,\"predicted_per_token_ms\":10.874771653543307,\"predicted_per_second\":91.95595382218181,\"draft_n\":110,\"draft_n_accepted\":72}}"
+}

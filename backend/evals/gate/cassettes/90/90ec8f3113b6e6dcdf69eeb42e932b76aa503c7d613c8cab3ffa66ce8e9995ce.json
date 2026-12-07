@@ -1,0 +1,13 @@
+{
+ "key": "90ec8f3113b6e6dcdf69eeb42e932b76aa503c7d613c8cab3ffa66ce8e9995ce",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 2,
+  "tools": 0,
+  "stream": false,
+  "last_message": "Evidence:\n\n[2] app/api/auth.py:14-16 · require_admin (search_code)\n<source id=\"2\">\ndef require_admin(x_admin_token: str = Header(default=\"\")) -> None:\n    if not config.ADMIN_TOKEN or not hmac.compare_digest(x_admin_token, config.ADMIN_TOKEN):\n        raise HTTPException(403, \"admin only\")\n</source>"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"id\":\"chatcmpl-8f0d267bc43b\",\"object\":\"chat.completion\",\"created\":1796646113,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"verdict\\\": \\\"pass\\\", \\\"problems\\\": []}\",\"refusal\":null,\"reasoning_content\":null,\"tool_calls\":null,\"audio\":null},\"finish_reason\":\"stop\",\"logprobs\":null}],\"usage\":{\"prompt_tokens\":926,\"completion_tokens\":13,\"total_tokens\":939,\"prompt_tokens_details\":{\"cached_tokens\":0,\"audio_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":0,\"audio_tokens\":0,\"accepted_prediction_tokens\":0,\"rejected_prediction_tokens\":0}},\"system_fingerprint\":null}"
+}

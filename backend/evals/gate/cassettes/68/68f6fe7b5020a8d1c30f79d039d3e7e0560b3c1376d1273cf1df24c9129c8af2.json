@@ -1,0 +1,13 @@
+{
+ "key": "68f6fe7b5020a8d1c30f79d039d3e7e0560b3c1376d1273cf1df24c9129c8af2",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 2,
+  "tools": 10,
+  "stream": false,
+  "last_message": "Question: Which abstract port does the order repository implement, and what method does it declare?\n\nSub-questions:\n1. What interface or abstract class does the OrderRepository implement?\n2. What methods are declared in the OrderRepository interface?"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"choices\":[{\"finish_reason\":\"tool_calls\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"type\":\"function\",\"function\":{\"name\":\"search_code\",\"arguments\":\"{\\\"query\\\":\\\"OrderRepository interface abstract port\\\"}\"},\"id\":\"wJCW5Oc3ZMg6c4QsuvP19LzxuqQpaep7\"},{\"type\":\"function\",\"function\":{\"name\":\"grep\",\"arguments\":\"{\\\"pattern\\\":\\\"OrderRepository\\\"}\"},\"id\":\"dg8kMicI9Nx2WqSPHrwB4iIxe5VvTZdp\"}]}}],\"created\":1796646029,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"system_fingerprint\":\"b13019-2b6867fad\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":55,\"prompt_tokens\":2193,\"total_tokens\":2248,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-IIoGu7enrM0Z5zIl5k1ZVZSAckZu1cLh\",\"timings\":{\"cache_n\":0,\"prompt_n\":2193,\"prompt_ms\":903.71,\"prompt_per_token_ms\":0.4120884632922937,\"prompt_per_second\":2426.6634207876423,\"predicted_n\":55,\"predicted_ms\":563.018,\"predicted_per_token_ms\":10.42625925925926,\"predicted_per_second\":95.91167600325389,\"draft_n\":44,\"draft_n_accepted\":32}}"
+}

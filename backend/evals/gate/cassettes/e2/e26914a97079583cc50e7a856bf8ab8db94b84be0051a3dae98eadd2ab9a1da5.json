@@ -1,0 +1,13 @@
+{
+ "key": "e26914a97079583cc50e7a856bf8ab8db94b84be0051a3dae98eadd2ab9a1da5",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 5,
+  "tools": 10,
+  "stream": false,
+  "last_message": "5 matching line(s) in 3 file(s)\n\n[7] app/domain/order.py:14-14 (grep)\n<source id=\"7\">\n14: class OrderRepositoryPort(ABC):\n</source>\n\n[8] app/repositories/orders.py:2-5 (grep)\n<source id=\"8\">\n2: from app.domain.order import Order, OrderRepositoryPort\n5: class SqlOrderRepository(OrderRepositoryPort):\n"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"choices\":[{\"finish_reason\":\"tool_calls\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"type\":\"function\",\"function\":{\"name\":\"read_file\",\"arguments\":\"{\\\"path\\\":\\\"app/domain/order.py\\\"}\"},\"id\":\"nEVH4qsTdEPvJYr7bD7ek2MOQPDEbq9W\"}]}}],\"created\":1796646031,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"system_fingerprint\":\"b13019-2b6867fad\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":28,\"prompt_tokens\":2895,\"total_tokens\":2923,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-wJLVUrFu3MrlHq1BLpL40XLeerKVMCdT\",\"timings\":{\"cache_n\":0,\"prompt_n\":2895,\"prompt_ms\":1170.009,\"prompt_per_token_ms\":0.40414818652849743,\"prompt_per_second\":2474.339940974813,\"predicted_n\":28,\"predicted_ms\":325.236,\"predicted_per_token_ms\":12.045777777777777,\"predicted_per_second\":83.01664022432942,\"draft_n\":24,\"draft_n_accepted\":15}}"
+}

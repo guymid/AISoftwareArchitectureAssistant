@@ -1,0 +1,136 @@
+{
+  "version": "arch_v1",
+  "human_verified": false,
+  "note": "Expected patterns and problems written by Claude after reading each repository's code; to be reviewed by a human.",
+  "repos": [
+    {
+      "name": "self",
+      "language": "Python + TypeScript",
+      "source": ".",
+      "local": true,
+      "patterns": {
+        "layered": "either",
+        "hexagonal": "absent",
+        "mvc": "absent",
+        "microservices": "absent",
+        "cqrs": "absent",
+        "repository": "absent",
+        "service_layer": "either",
+        "event_driven": "either",
+        "pipeline": "present",
+        "modular_monolith": "either"
+      },
+      "checks": [
+        {
+          "kind": "module_cycle",
+          "members": [
+            "backend/app",
+            "backend/app/api"
+          ]
+        },
+        {
+          "kind": "no_god_class"
+        }
+      ],
+      "problems": [
+        "cycle"
+      ],
+      "rationale": "Next.js frontend + FastAPI backend organised by capability (ingestion, rag, agents, analysis); processing is staged pipelines (ingestion pipeline, LangGraph graphs). There are no repository/DAO classes (the ORM class named `Repository` is an entity), no ports/adapters, no command/query split; a job queue and SSE are not an event-driven architecture, but a reader could argue either way."
+    },
+    {
+      "name": "spring-petclinic",
+      "language": "Java",
+      "source": "https://github.com/spring-projects/spring-petclinic",
+      "patterns": {
+        "layered": "either",
+        "hexagonal": "absent",
+        "mvc": "present",
+        "microservices": "absent",
+        "cqrs": "absent",
+        "repository": "present",
+        "service_layer": "absent",
+        "event_driven": "absent",
+        "pipeline": "absent",
+        "modular_monolith": "either"
+      },
+      "checks": [
+        {
+          "kind": "no_module_cycle"
+        },
+        {
+          "kind": "no_god_class"
+        },
+        {
+          "kind": "hotspots_available"
+        },
+        {
+          "kind": "role_files_at_least",
+          "role": "Controller",
+          "min": 5
+        },
+        {
+          "kind": "role_files_at_least",
+          "role": "Repository",
+          "min": 3
+        }
+      ],
+      "problems": [],
+      "rationale": "Spring Boot MVC: @Controller classes return Thymeleaf templates (src/main/resources/templates). Spring Data JPA repositories (OwnerRepository, VetRepository, PetTypeRepository). Package-by-feature (owner, vet, system) over a shared `model` package; controllers call repositories directly, so there is no service layer (only a stale test named ClinicServiceTests). One deployable plus a database (docker-compose, k8s): not microservices."
+    },
+    {
+      "name": "domain-driven-hexagon",
+      "language": "TypeScript",
+      "source": "https://github.com/Sairyss/domain-driven-hexagon",
+      "patterns": {
+        "layered": "either",
+        "hexagonal": "present",
+        "mvc": "absent",
+        "microservices": "absent",
+        "cqrs": "present",
+        "repository": "present",
+        "service_layer": "either",
+        "event_driven": "present",
+        "pipeline": "absent",
+        "modular_monolith": "present"
+      },
+      "checks": [
+        {
+          "kind": "module_cycle",
+          "members": [
+            "src/modules/user",
+            "src/modules/user/commands/create-user"
+          ]
+        },
+        {
+          "kind": "no_god_class"
+        },
+        {
+          "kind": "hotspots_available"
+        },
+        {
+          "kind": "abstract_types_at_least",
+          "min": 5
+        },
+        {
+          "kind": "role_files_at_least",
+          "role": "Port",
+          "min": 3
+        },
+        {
+          "kind": "role_files_at_least",
+          "role": "Event",
+          "min": 4
+        },
+        {
+          "kind": "role_files_at_least",
+          "role": "Command",
+          "min": 2
+        }
+      ],
+      "problems": [
+        "cycle"
+      ],
+      "rationale": "NestJS reference for DDD + hexagonal: ports (repository.port.ts, logger.port.ts) implemented by adapters (user.repository.ts), commands/queries folders with @nestjs/cqrs handlers, domain events (domain/events, EventEmitter2) handled across modules (wallet creates a wallet when a user is created), feature modules (modules/user, modules/wallet) in one deployable. Controllers have no views: not MVC. Command handlers are named *.service.ts, so 'service layer' is a judgement call; layers exist inside each module."
+    }
+  ]
+}

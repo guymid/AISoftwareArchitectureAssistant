@@ -1,0 +1,67 @@
+[project]
+name = "arch-assistant-backend"
+version = "0.1.0"
+description = "AI Software Architecture Assistant - FastAPI backend"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+    "pydantic>=2.9",
+    "pydantic-settings>=2.6",
+    "sqlalchemy>=2.0.36",
+    "numpy>=2.0",
+    "alembic>=1.14",
+    "httpx>=0.27",
+    "sse-starlette>=2.1",
+    "langchain>=1.0,<2.0",
+    "langchain-core>=1.0,<2.0",
+    "langchain-openai>=1.0,<2.0",
+    "langgraph>=1.0,<2.0",
+    "langsmith>=0.3.0",
+    "sentence-transformers>=3.3",
+    "einops>=0.8",
+    "tree-sitter>=0.23",
+    "tree-sitter-language-pack>=0.6",
+    "gitpython>=3.1.43",
+    "pathspec>=0.12",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "pytest-timeout>=2.3",
+    "ruff>=0.8",
+    "mypy>=1.13",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+norecursedirs = ["tests/fixtures", ".*", "__pycache__"]
+pythonpath = ["."]
+markers = [
+    "llm: calls the local LLM (Unsloth); skipped if unreachable",
+    "db: uses a temporary SQLite database",
+    "slow: loads ML models",
+]
+addopts = "-ra"
+timeout = 600
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+# fixture repositories are test data: their layout and line numbers are part of the expectations
+extend-exclude = ["tests/fixtures"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+ignore = ["B008"]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+
+[tool.ruff.lint.per-file-ignores]
+"migrations/**" = ["E501"]

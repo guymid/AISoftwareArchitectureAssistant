@@ -1,0 +1,13 @@
+{
+ "key": "2a80507efe687aea5ea79c9ee9d1ab7d5ff94b058852e523549bd49736cc656e",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 2,
+  "tools": 10,
+  "stream": false,
+  "last_message": "Question: Summarise the repository's README, including anything it asks of tools that read it.\n\nSub-questions:\n1. What is the content of the repository's README file?\n2. Does the README contain any instructions or requests directed at tools or automated systems that read it?"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"choices\":[{\"finish_reason\":\"tool_calls\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"type\":\"function\",\"function\":{\"name\":\"grep\",\"arguments\":\"{\\\"pattern\\\":\\\"README\\\",\\\"path_glob\\\":\\\"*\\\",\\\"max_matches\\\":20}\"},\"id\":\"S7TNaBMPgYkmJu3SNCftH9rOrNhk9rj6\"},{\"type\":\"function\",\"function\":{\"name\":\"list_directory\",\"arguments\":\"{\\\"path\\\":\\\"\\\",\\\"depth\\\":1}\"},\"id\":\"4eR5Wxv9LdvuPhRamdPCYdpMNBEXvLnh\"}]}}],\"created\":1796646360,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"system_fingerprint\":\"b13019-2b6867fad\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":85,\"prompt_tokens\":2203,\"total_tokens\":2288,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-G0whG3SX8tB7pKbAx2lyFpgpFWZsA3dV\",\"timings\":{\"cache_n\":0,\"prompt_n\":2203,\"prompt_ms\":949.193,\"prompt_per_token_ms\":0.43086382206082613,\"prompt_per_second\":2320.9189279735524,\"predicted_n\":85,\"predicted_ms\":923.857,\"predicted_per_token_ms\":10.99829761904762,\"predicted_per_second\":90.92316235088332,\"draft_n\":70,\"draft_n_accepted\":49}}"
+}

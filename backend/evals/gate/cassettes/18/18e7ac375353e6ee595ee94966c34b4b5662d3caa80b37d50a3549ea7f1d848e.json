@@ -1,0 +1,13 @@
+{
+ "key": "18e7ac375353e6ee595ee94966c34b4b5662d3caa80b37d50a3549ea7f1d848e",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 2,
+  "tools": 10,
+  "stream": false,
+  "last_message": "Question: What happens, step by step, when a user is disabled?\n\nSub-questions:\n1. Where is the 'disable user' action defined or triggered in the codebase?\n2. What database operations are performed when a user account is disabled?\n3. What notifications or side effects (e.g., email, audit log) occur a"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"choices\":[{\"finish_reason\":\"tool_calls\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"I'll investigate how user disabling works in this codebase. Let me start with broad searches.\",\"tool_calls\":[{\"type\":\"function\",\"function\":{\"name\":\"search_code\",\"arguments\":\"{\\\"query\\\":\\\"disable user account action\\\",\\\"k\\\":8}\"},\"id\":\"c6ilCZYuIgl93EhZ3sg9JOs70abM0454\"},{\"type\":\"function\",\"function\":{\"name\":\"grep\",\"arguments\":\"{\\\"pattern\\\":\\\"disable_user|deactivate_user|disabled\\\",\\\"max_matches\\\":40}\"},\"id\":\"jV1zJl8vX7HskmufOn7FTi3bqan0nWBw\"}]}}],\"created\":1796646134,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"system_fingerprint\":\"b13019-2b6867fad\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":103,\"prompt_tokens\":2238,\"total_tokens\":2341,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-YhJdw1vjPWiNQ4veNRP7WusxXPiwnd6U\",\"timings\":{\"cache_n\":0,\"prompt_n\":2238,\"prompt_ms\":935.7,\"prompt_per_token_ms\":0.41809651474530835,\"prompt_per_second\":2391.7922411029176,\"predicted_n\":103,\"predicted_ms\":1080.047,\"predicted_per_token_ms\":10.588696078431372,\"predicted_per_second\":94.44033454099682,\"draft_n\":84,\"draft_n_accepted\":60}}"
+}

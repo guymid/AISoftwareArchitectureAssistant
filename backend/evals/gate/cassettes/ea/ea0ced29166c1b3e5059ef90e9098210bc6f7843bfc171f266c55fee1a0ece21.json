@@ -1,0 +1,13 @@
+{
+ "key": "ea0ced29166c1b3e5059ef90e9098210bc6f7843bfc171f266c55fee1a0ece21",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 5,
+  "tools": 10,
+  "stream": false,
+  "last_message": "[1] docs/adr-001-layering.md:1-5 (get_docs) (already shown above)\n\n[3] pyproject.toml:1-6 (search_code)\n<source id=\"3\">\n[project]\nname = \"shop\"\ndependencies = [\"fastapi>=0.110\", \"sqlalchemy>=2.0\", \"pydantic[email]>=2\"]\n\n[dependency-groups]\ndev = [\"pytest>=8\"]\n\n</source>\n\n[2] README.md:1-11 (get_docs"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"choices\":[{\"finish_reason\":\"tool_calls\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"type\":\"function\",\"function\":{\"name\":\"list_directory\",\"arguments\":\"{\\\"path\\\":\\\"src/shop/api\\\",\\\"depth\\\":2}\"},\"id\":\"Mnc9FlqbtqqBV6BKjyq08gxd3hAKhvQT\"},{\"type\":\"function\",\"function\":{\"name\":\"grep\",\"arguments\":\"{\\\"pattern\\\":\\\"from shop\\\\\\\\.repositories|import shop\\\\\\\\.repositories\\\",\\\"path_glob\\\":\\\"src/shop/api/\\\"}\"},\"id\":\"oSbqASNaJpZ345co6bpJMuoMECgWrsHu\"}]}}],\"created\":1796645911,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"system_fingerprint\":\"b13019-2b6867fad\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":87,\"prompt_tokens\":2811,\"total_tokens\":2898,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-tOVaCVs0oAZxXdIcyInli5pZ2unv1Mnc\",\"timings\":{\"cache_n\":0,\"prompt_n\":2811,\"prompt_ms\":1207.022,\"prompt_per_token_ms\":0.42939238705087157,\"prompt_per_second\":2328.8722160822253,\"predicted_n\":87,\"predicted_ms\":1000.374,\"predicted_per_token_ms\":11.632255813953488,\"predicted_per_second\":85.96784802483872,\"draft_n\":70,\"draft_n_accepted\":51}}"
+}

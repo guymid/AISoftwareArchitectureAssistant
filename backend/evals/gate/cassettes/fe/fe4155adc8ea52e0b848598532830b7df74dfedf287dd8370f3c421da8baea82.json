@@ -1,0 +1,13 @@
+{
+ "key": "fe4155adc8ea52e0b848598532830b7df74dfedf287dd8370f3c421da8baea82",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 7,
+  "tools": 10,
+  "stream": false,
+  "last_message": "[7] billing/retry.py:1-12 (read_file)\n<source id=\"7\">\n 1 | \"\"\"Retry policy for failed payment captures.\"\"\"\n 2 | \n 3 | MAX_ATTEMPTS = 5\n 4 | BACKOFF_SECONDS = 30\n 5 | \n 6 | \n 7 | def next_delay(attempt: int) -> int | None:\n 8 |     \"\"\"Seconds to wait before `attempt` (1-based), or None when the captu"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"## Findings\\n\\n1. **Maximum number of retries:** `MAX_ATTEMPTS = 5` — the policy allows up to 5 attempts before giving up [1][7].\\n\\n2. **Delay between retries:** Exponential backoff starting at a base of `BACKOFF_SECONDS = 30`. The formula is `30 * 2^(attempt - 1)`, producing delays of:\\n   - Attempt 1 → wait 30 s\\n   - Attempt 2 → wait 60 s\\n   - Attempt 3 → wait 120 s\\n   - Attempt 4 → wait 240 s\\n   - Attempt 5 → no retry (returns `None`) [1][7]\\n\\n3. **Where it is defined:** The payment retry policy lives in the file **`billing/retry.py`**, which contains the two constants and the `next_delay()` function [1][7].\"}}],\"created\":1796646333,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"system_fingerprint\":\"b13019-2b6867fad\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":196,\"prompt_tokens\":3034,\"total_tokens\":3230,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-slFoUoPMfA4TxZmG1iqxQaPIMYgcJVfW\",\"timings\":{\"cache_n\":0,\"prompt_n\":3034,\"prompt_ms\":1263.835,\"prompt_per_token_ms\":0.4165573500329598,\"prompt_per_second\":2400.6298290520517,\"predicted_n\":196,\"predicted_ms\":2192.084,\"predicted_per_token_ms\":11.24145641025641,\"predicted_per_second\":88.95644509973158,\"draft_n\":164,\"draft_n_accepted\":113}}"
+}

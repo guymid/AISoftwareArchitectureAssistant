@@ -1,0 +1,13 @@
+{
+ "key": "e01748929ca5e931bdf9d1692144891c1cc58a7a57f4f993e764167cd147b0b3",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 2,
+  "tools": 10,
+  "stream": false,
+  "last_message": "Question: How does the accounts service send password-reset emails?\n\nSub-questions:\n1. What function or method in the accounts service handles sending password-reset emails?\n2. What email template or message format is used for password-reset emails?\n3. What external service or API does the accounts "
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"choices\":[{\"finish_reason\":\"tool_calls\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"I'll investigate how the accounts service sends password-reset emails.\",\"tool_calls\":[{\"type\":\"function\",\"function\":{\"name\":\"search_code\",\"arguments\":\"{\\\"query\\\":\\\"password reset email sending in accounts service\\\"}\"},\"id\":\"oPkvqgKSaucXlfsM27fFfKKsLkfdDbmT\"},{\"type\":\"function\",\"function\":{\"name\":\"grep\",\"arguments\":\"{\\\"pattern\\\":\\\"password.reset|reset_password|password_reset\\\",\\\"path_glob\\\":\\\"**/accounts/**\\\"}\"},\"id\":\"ouWBLuqMlNUYNkwz6ghcnJfiRAjPUbvf\"}]}}],\"created\":1796646191,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"system_fingerprint\":\"b13019-2b6867fad\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":90,\"prompt_tokens\":2212,\"total_tokens\":2302,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-501MV58UgTbQGCbaEwIyBGlmaqT13Ny8\",\"timings\":{\"cache_n\":0,\"prompt_n\":2212,\"prompt_ms\":953.963,\"prompt_per_token_ms\":0.43126717902350814,\"prompt_per_second\":2318.7482114086188,\"predicted_n\":90,\"predicted_ms\":930.725,\"predicted_per_token_ms\":10.457584269662922,\"predicted_per_second\":95.62437884444921,\"draft_n\":74,\"draft_n_accepted\":52}}"
+}

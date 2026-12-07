@@ -1,0 +1,13 @@
+{
+ "key": "251aebc78434f2980d33f08e5d8e0421472c9bb713e81b45e7d349f1292dbe68",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 2,
+  "tools": 0,
+  "stream": false,
+  "last_message": "Sources:\n\n[1] app/api/routes.py:28-30 · search_users\n<source id=\"1\">\n@app.get(\"/users\", dependencies=[Depends(require_user)])\ndef search_users(name: str = \"\") -> list[dict]:\n    return [u.to_dict() for u in service.search(name)]\n</source>\n\n[2] app/services/users.py:8-30 · UserService\n<source id=\"2\">"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"id\":\"chatcmpl-4287f3cbc579\",\"object\":\"chat.completion\",\"created\":1796645489,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"**Flow:** `GET /users` → `UserService.search()` → `UserRepository.find_by_name()`, which runs a raw SQL query with the name interpolated directly into the statement.\\n\\n1. **Route** — `app/api/routes.py:28-30`: `search_users(name: str = \\\"\\\")` is gated by `Depends(require_user)` and returns `[u.to_dict() for u in service.search(name)]` [1].\\n2. **Service** — `UserService.search()` simply delegates to the repository: `return self.repo.find_by_name(name)` [2]. The service holds a `UserRepository` created lazily inside `__init__` [2].\\n3. **Repository** — `find_by_name()` opens a connection via `get_connection()` and executes:\\n\\n```python\\nf\\\"SELECT id, name, email, is_admin, disabled FROM users WHERE name LIKE '%{name}%'\\\"\\n```\\n\\nreturning `[User(**r) for r in rows]` [3]. Note this uses an f-string rather than the parameterized `?` placeholders used by every other method in the same class (`get`, `add`, `delete`) [3], so the caller-supplied `name` is concatenated straight into the SQL.\\n\\n**Result shape:** each row becomes a `User` dataclass with `id, name, email, is_admin=False, disabled=False` defaults [6]; `to_dict()` exposes only `id, name, email, disabled` — `is_admin` is not included in API responses [6].\",\"refusal\":null,\"reasoning_content\":\"The user asks how users are searched by name. Answer with the chain: route → service → repository, and note the SQL injection issue in find_by_name (f-string interpolation). Cite sources.\\n\\nLet me be concise but concrete.\",\"tool_calls\":null,\"audio\":null},\"finish_reason\":\"stop\",\"logprobs\":null}],\"usage\":{\"prompt_tokens\":1300,\"completion_tokens\":373,\"total_tokens\":1673,\"prompt_tokens_details\":{\"cached_tokens\":0,\"audio_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":48,\"audio_tokens\":0,\"accepted_prediction_tokens\":0,\"rejected_prediction_tokens\":0}},\"system_fingerprint\":null}"
+}

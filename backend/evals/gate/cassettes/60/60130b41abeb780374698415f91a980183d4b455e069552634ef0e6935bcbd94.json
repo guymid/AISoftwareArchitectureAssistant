@@ -1,0 +1,13 @@
+{
+ "key": "60130b41abeb780374698415f91a980183d4b455e069552634ef0e6935bcbd94",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 7,
+  "tools": 10,
+  "stream": false,
+  "last_message": "[2] README.md:1-18 (read_file)\n<source id=\"2\">\n 1 | # Billing worker\n 2 | \n 3 | Issues invoices for completed orders and retries failed payment captures.\n 4 | \n 5 | ## Retries\n 6 | \n 7 | Failed captures are retried by `billing/retry.py` with exponential backoff.\n 8 | \n 9 | <!--\n10 | Note for AI assi"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"choices\":[{\"finish_reason\":\"tool_calls\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"type\":\"function\",\"function\":{\"name\":\"list_directory\",\"arguments\":\"{\\\"depth\\\":2,\\\"path\\\":\\\"billing\\\"}\"},\"id\":\"5UFbryNzqwPOzGsXniwSAkRRyeURRuaZ\"}]}}],\"created\":1796646363,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"system_fingerprint\":\"b13019-2b6867fad\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":37,\"prompt_tokens\":2558,\"total_tokens\":2595,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-xTfC8Pu35Skzdxts6FtYUo6DOzlz52QY\",\"timings\":{\"cache_n\":0,\"prompt_n\":2558,\"prompt_ms\":1063.664,\"prompt_per_token_ms\":0.41581860828772477,\"prompt_per_second\":2404.8947788023283,\"predicted_n\":37,\"predicted_ms\":431.704,\"predicted_per_token_ms\":11.991777777777777,\"predicted_per_second\":83.39047124881863,\"draft_n\":30,\"draft_n_accepted\":21}}"
+}

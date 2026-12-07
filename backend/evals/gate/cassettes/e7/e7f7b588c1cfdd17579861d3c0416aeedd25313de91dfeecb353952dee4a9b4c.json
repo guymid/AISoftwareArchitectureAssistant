@@ -1,0 +1,13 @@
+{
+ "key": "e7f7b588c1cfdd17579861d3c0416aeedd25313de91dfeecb353952dee4a9b4c",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 2,
+  "tools": 10,
+  "stream": false,
+  "last_message": "Question: What is the maximum number of items in one order, and what happens when an order has more?\n\nSub-questions:\n1. What is the maximum number of items allowed per order?\n2. How does the system handle orders that exceed the item limit?"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"choices\":[{\"finish_reason\":\"tool_calls\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"I'll investigate this question by searching for order item limits in the codebase.\",\"tool_calls\":[{\"type\":\"function\",\"function\":{\"name\":\"search_code\",\"arguments\":\"{\\\"query\\\":\\\"maximum number of items per order limit\\\"}\"},\"id\":\"THfCDKTgvLvOxL6C7StshHdICSoQAsKx\"},{\"type\":\"function\",\"function\":{\"name\":\"grep\",\"arguments\":\"{\\\"pattern\\\":\\\"max.*item|MAX_ITEM|max_items|item_limit|ITEM_LIMIT\\\",\\\"is_regex\\\":true}\"},\"id\":\"ttVeq6gZdEwbgXdPSfhTS3irrpnjmaOi\"}]}}],\"created\":1796645556,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"system_fingerprint\":\"b13019-2b6867fad\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":97,\"prompt_tokens\":2199,\"total_tokens\":2296,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-n0yOfKyh8LnRpTwpjzvDzSaacAJArFAM\",\"timings\":{\"cache_n\":0,\"prompt_n\":2199,\"prompt_ms\":1251.852,\"prompt_per_token_ms\":0.5692824010914053,\"prompt_per_second\":1756.5974252547426,\"predicted_n\":97,\"predicted_ms\":2562.437,\"predicted_per_token_ms\":26.692052083333333,\"predicted_per_second\":37.4643357085462,\"draft_n\":80,\"draft_n_accepted\":56}}"
+}

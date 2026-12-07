@@ -1,0 +1,13 @@
+{
+ "key": "86d7be35ad1a18ac37cd6dc4a944bf579bbe0fce573429a09cde304be2447cad",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 2,
+  "tools": 0,
+  "stream": false,
+  "last_message": "Evidence:\n\n[1] app/api/routes.py:38-41 · disable_user (search_code)\n<source id=\"1\">\n@app.post(\"/admin/users/{user_id}/disable\", dependencies=[Depends(require_admin)])\ndef disable_user(user_id: int) -> dict:\n    service.disable(user_id)\n    return {\"disabled\": user_id}\n</source>\n\n[3] app/domain/user."
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"id\":\"chatcmpl-d0cfc3ff6c2a\",\"object\":\"chat.completion\",\"created\":1796646162,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"verdict\\\": \\\"pass\\\", \\\"problems\\\": []}\",\"refusal\":null,\"reasoning_content\":null,\"tool_calls\":null,\"audio\":null},\"finish_reason\":\"stop\",\"logprobs\":null}],\"usage\":{\"prompt_tokens\":2944,\"completion_tokens\":13,\"total_tokens\":2957,\"prompt_tokens_details\":{\"cached_tokens\":0,\"audio_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":0,\"audio_tokens\":0,\"accepted_prediction_tokens\":0,\"rejected_prediction_tokens\":0}},\"system_fingerprint\":null}"
+}

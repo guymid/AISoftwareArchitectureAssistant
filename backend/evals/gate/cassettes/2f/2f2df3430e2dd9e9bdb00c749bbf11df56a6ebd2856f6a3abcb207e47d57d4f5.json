@@ -1,0 +1,13 @@
+{
+ "key": "2f2df3430e2dd9e9bdb00c749bbf11df56a6ebd2856f6a3abcb207e47d57d4f5",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 11,
+  "tools": 10,
+  "stream": false,
+  "last_message": "no matches"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"choices\":[{\"finish_reason\":\"tool_calls\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"type\":\"function\",\"function\":{\"name\":\"read_file\",\"arguments\":\"{\\\"path\\\":\\\"app/api/routes.py\\\"}\"},\"id\":\"mmWvIg8C1j7iYxmajsV4g4BXMUtdb3wX\"},{\"type\":\"function\",\"function\":{\"name\":\"read_file\",\"arguments\":\"{\\\"path\\\":\\\"app/services/users.py\\\"}\"},\"id\":\"W84GrmxaGVkTldizPXE8uHZfRk0WNI7J\"}]}}],\"created\":1796646229,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"system_fingerprint\":\"b13019-2b6867fad\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":55,\"prompt_tokens\":3614,\"total_tokens\":3669,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-V9pSlTN2HOYIttHVBu07aHUkBibZG8br\",\"timings\":{\"cache_n\":0,\"prompt_n\":3614,\"prompt_ms\":1583.268,\"prompt_per_token_ms\":0.43809297177642503,\"prompt_per_second\":2282.6205039197407,\"predicted_n\":55,\"predicted_ms\":580.404,\"predicted_per_token_ms\":10.748222222222223,\"predicted_per_second\":93.03864204933116,\"draft_n\":46,\"draft_n_accepted\":31}}"
+}

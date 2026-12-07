@@ -1,0 +1,13 @@
+{
+ "key": "bc425c5b0e108355af78f16bbdb44a6ee5f4025888372ff65ca92e4d5923080c",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 2,
+  "tools": 10,
+  "stream": false,
+  "last_message": "Question: When POST /orders is called, which functions run, in order, until the order is stored?\n\nSub-questions:\n1. What route or handler is registered for POST /orders?\n2. Which middleware runs before the POST /orders handler?\n3. What function validates or processes the order data before storage?\n4"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"choices\":[{\"finish_reason\":\"tool_calls\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"type\":\"function\",\"function\":{\"name\":\"search_code\",\"arguments\":\"{\\\"query\\\":\\\"POST /orders route handler\\\"}\"},\"id\":\"0yzw2723bSVsfwtxyQoDxmLselXkXf61\"},{\"type\":\"function\",\"function\":{\"name\":\"grep\",\"arguments\":\"{\\\"pattern\\\":\\\"/orders\\\",\\\"max_matches\\\":30}\"},\"id\":\"L2CWpyKeJflRok9qwpyxXdEDwtI3aRCk\"}]}}],\"created\":1796645885,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"system_fingerprint\":\"b13019-2b6867fad\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":67,\"prompt_tokens\":2224,\"total_tokens\":2291,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-xxS0FE4plAFGhR4oncHjHbxOSFRrhRO3\",\"timings\":{\"cache_n\":0,\"prompt_n\":2224,\"prompt_ms\":962.054,\"prompt_per_token_ms\":0.43257823741007195,\"prompt_per_second\":2311.720547911032,\"predicted_n\":67,\"predicted_ms\":682.51,\"predicted_per_token_ms\":10.341060606060607,\"predicted_per_second\":96.70187982593662,\"draft_n\":52,\"draft_n_accepted\":40}}"
+}

@@ -1,0 +1,13 @@
+{
+ "key": "88f785f0be657cb5279a1a723106eea7d9859fab8080561bee63955c252e842e",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 8,
+  "tools": 10,
+  "stream": false,
+  "last_message": "[7] app (list_directory)\n<source id=\"7\">\napi/  (1 files)\n  routes.py\ndomain/  (2 files)\n  big.py\n  order.py\nrepositories/  (1 files)\n  orders.py\nservices/  (1 files)\n  orders.py\n</source>"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"choices\":[{\"finish_reason\":\"tool_calls\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"type\":\"function\",\"function\":{\"name\":\"grep\",\"arguments\":\"{\\\"pattern\\\":\\\"event|message|queue|topic|stream\\\",\\\"is_regex\\\":true}\"},\"id\":\"ooEU4EDaBz4pZCs7YRmCA4yAVajpTFWn\"},{\"type\":\"function\",\"function\":{\"name\":\"get_docs\",\"arguments\":\"{\\\"topic\\\":\\\"message broker order events publishing\\\"}\"},\"id\":\"sXXE1QRzz0tAQxqCyyYfNA4cdye70nsD\"}]}}],\"created\":1796646071,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"system_fingerprint\":\"b13019-2b6867fad\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":75,\"prompt_tokens\":2963,\"total_tokens\":3038,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-r2AcxYc6TPqxTN9xxMUYD3hIIgP4bcDN\",\"timings\":{\"cache_n\":0,\"prompt_n\":2963,\"prompt_ms\":1186.668,\"prompt_per_token_ms\":0.4004954438069524,\"prompt_per_second\":2496.907306845723,\"predicted_n\":75,\"predicted_ms\":779.622,\"predicted_per_token_ms\":10.535432432432431,\"predicted_per_second\":94.9177934947962,\"draft_n\":64,\"draft_n_accepted\":42}}"
+}

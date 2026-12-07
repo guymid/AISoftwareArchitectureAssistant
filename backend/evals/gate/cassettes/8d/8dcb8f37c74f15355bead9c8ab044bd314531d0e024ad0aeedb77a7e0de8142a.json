@@ -1,0 +1,13 @@
+{
+ "key": "8dcb8f37c74f15355bead9c8ab044bd314531d0e024ad0aeedb77a7e0de8142a",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 10,
+  "tools": 10,
+  "stream": false,
+  "last_message": "[9] docs/adr-001-layering.md:1-5 (get_docs)\n<source id=\"9\">\n# ADR 001: Layered architecture\n\n## Decision\n\nWe use three layers: api, services, repositories. The api layer must never import repositories directly.\n</source>\n\n[10] README.md:1-11 (get_docs)\n<source id=\"10\">\n# Shop\n\nA small layered shop s"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"Here are my findings:\\n\\n1. **Currency used:** The order service uses **EUR** (Euro). [1][7]\\n\\n2. **Where it is defined:** The currency is set as a module-level constant `CURRENCY = \\\"EUR\\\"` at line 5 of `src/shop/services/orders.py`. [7][8] It is the only occurrence of `CURRENCY` in the entire codebase, meaning it is not configurable via environment variables or external config — it is hardcoded in the service module. [8]\\n\\n**Note:** Although the constant is defined, it is not actually referenced anywhere else in the code (the `place_order` method and `calculate_total` function don't use it). It appears to be declared but unused.\"}}],\"created\":1796645990,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"system_fingerprint\":\"b13019-2b6867fad\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":155,\"prompt_tokens\":3383,\"total_tokens\":3538,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-k6boGjQLf0BmzrrbsBzJV2xQh9frIsvs\",\"timings\":{\"cache_n\":0,\"prompt_n\":3383,\"prompt_ms\":1397.816,\"prompt_per_token_ms\":0.4131882944132427,\"prompt_per_second\":2420.204089808673,\"predicted_n\":155,\"predicted_ms\":1747.008,\"predicted_per_token_ms\":11.344207792207792,\"predicted_per_second\":88.15071253251273,\"draft_n\":138,\"draft_n_accepted\":85}}"
+}

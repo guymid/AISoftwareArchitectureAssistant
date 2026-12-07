@@ -1,0 +1,13 @@
+{
+ "key": "7537d4d6f9912e194be9cb7e59bf63ea26700966b2e8fa71a4469dc5f0345453",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 5,
+  "tools": 10,
+  "stream": false,
+  "last_message": "3 matching line(s) in 2 file(s)\n\n[7] app/domain/order.py:8-11 (grep)\n<source id=\"7\">\n8: source: str = \"\"\n11: return {\"id\": self.id, \"source\": self.source}\n</source>\n\n[8] app/repositories/orders.py:7-7 (grep)\n<source id=\"8\">\n7: return Order(order_id, source=API_VERSION)\n</source>"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"choices\":[{\"finish_reason\":\"tool_calls\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"Now let me find where `API_VERSION` is defined and imported in the repository file.\",\"tool_calls\":[{\"type\":\"function\",\"function\":{\"name\":\"read_file\",\"arguments\":\"{\\\"path\\\":\\\"app/repositories/orders.py\\\"}\"},\"id\":\"FVS8PgDjmB1YMs2PrPJPFp9ENHn04PZr\"},{\"type\":\"function\",\"function\":{\"name\":\"grep\",\"arguments\":\"{\\\"pattern\\\":\\\"API_VERSION\\\",\\\"max_matches\\\":20}\"},\"id\":\"Zy9jZN3LMzuYnVjMcdIIBt6T6XsTIwOm\"}]}}],\"created\":1796646043,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"system_fingerprint\":\"b13019-2b6867fad\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":86,\"prompt_tokens\":2959,\"total_tokens\":3045,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-g0W19B6iUmMdp7MyG2Nz6iLDJrxEWStV\",\"timings\":{\"cache_n\":0,\"prompt_n\":2959,\"prompt_ms\":1188.724,\"prompt_per_token_ms\":0.40173166610341327,\"prompt_per_second\":2489.2237390681103,\"predicted_n\":86,\"predicted_ms\":865.178,\"predicted_per_token_ms\":10.178564705882353,\"predicted_per_second\":98.24567892387462,\"draft_n\":68,\"draft_n_accepted\":51}}"
+}

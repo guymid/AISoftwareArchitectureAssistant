@@ -1,0 +1,13 @@
+{
+ "key": "fffed52cd295791e607f562600da126681eae303d9a459d2b05c4be3dba9a3e5",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 2,
+  "tools": 10,
+  "stream": false,
+  "last_message": "Question: Which currency does the order service use?\n\nSub-questions:\n1. What currency is used in the order service?\n2. Where is the currency field defined or configured in the order service?"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"choices\":[{\"finish_reason\":\"tool_calls\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"type\":\"function\",\"function\":{\"name\":\"search_code\",\"arguments\":\"{\\\"query\\\":\\\"currency order service\\\"}\"},\"id\":\"fZr2rcEQh3j9czQ3PMuhdSNHxOd24hyH\"},{\"type\":\"function\",\"function\":{\"name\":\"grep\",\"arguments\":\"{\\\"pattern\\\":\\\"currency\\\",\\\"path_glob\\\":\\\"**/order*/**\\\",\\\"max_matches\\\":30}\"},\"id\":\"Op5aCOXjX1xKjy59T7NUCNeYDSvw3GNL\"}]}}],\"created\":1796645983,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"system_fingerprint\":\"b13019-2b6867fad\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":81,\"prompt_tokens\":2186,\"total_tokens\":2267,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-xHZCacKwqoMYQCrNTait61r7MKCnG6kT\",\"timings\":{\"cache_n\":0,\"prompt_n\":2186,\"prompt_ms\":928.572,\"prompt_per_token_ms\":0.42478133577310156,\"prompt_per_second\":2354.152397444678,\"predicted_n\":81,\"predicted_ms\":866.502,\"predicted_per_token_ms\":10.831275,\"predicted_per_second\":92.32523410217172,\"draft_n\":68,\"draft_n_accepted\":46}}"
+}

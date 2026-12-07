@@ -1,0 +1,13 @@
+{
+ "key": "1855d3739cd00af3ec9e8da71b69f74e2e8f9db6ded721df33c9bab898aef745",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 2,
+  "tools": 0,
+  "stream": false,
+  "last_message": "Sources:\n\n[1] app/domain/order.py:14-16 · OrderRepositoryPort\n<source id=\"1\">\nclass OrderRepositoryPort(ABC):\n    @abstractmethod\n    def load(self, order_id: int) -> Order: ...\n</source>\n\n[2] app/repositories/orders.py:5-7 · SqlOrderRepository\n<source id=\"2\">\nclass SqlOrderRepository(OrderRepositor"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"id\":\"chatcmpl-3cfdecc4fc02\",\"object\":\"chat.completion\",\"created\":1796645475,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"`SqlOrderRepository` implements the `OrderRepositoryPort` abstract base class defined in `app/domain/order.py`, and it declares/implements the single abstract method `load(self, order_id: int) -> Order` [1, 2].\\n\\nDetails:\\n- `OrderRepositoryPort(ABC)` declares one abstract member: `def load(self, order_id: int) -> Order: ...` [1]\\n- `SqlOrderRepository(OrderRepositoryPort)` overrides that method, returning `Order(order_id, source=API_VERSION)` [2]\",\"refusal\":null,\"reasoning_content\":\"The question asks which abstract port SqlOrderRepository implements and what method it declares. Source [1] shows OrderRepositoryPort with abstract load. Source [2] shows SqlOrderRepository(OrderRepositoryPort) implementing load.\\n\\nNote: source [5] shows Order dataclass with id, not order_id — but that's not asked.\",\"tool_calls\":null,\"audio\":null},\"finish_reason\":\"stop\",\"logprobs\":null}],\"usage\":{\"prompt_tokens\":1392,\"completion_tokens\":182,\"total_tokens\":1574,\"prompt_tokens_details\":{\"cached_tokens\":0,\"audio_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":67,\"audio_tokens\":0,\"accepted_prediction_tokens\":0,\"rejected_prediction_tokens\":0}},\"system_fingerprint\":null}"
+}

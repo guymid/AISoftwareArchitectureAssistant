@@ -1,0 +1,13 @@
+{
+ "key": "aa1d5f2e59ffaa0e3a596b9ff02e03c8bcc246ef814367b78b3b8d3ec72f03f8",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 5,
+  "tools": 10,
+  "stream": false,
+  "last_message": "2 matching line(s) in 2 file(s)\n\n[7] src/shop/api/app.py:9-9 (grep)\n<source id=\"7\">\n9: @app.post(\"/orders\")\n</source>\n\n[8] web/src/api.ts:5-5 (grep)\n<source id=\"8\">\n5: const res = await fetch(`/orders?customer=${customerId}`);\n</source>"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"choices\":[{\"finish_reason\":\"tool_calls\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"type\":\"function\",\"function\":{\"name\":\"read_file\",\"arguments\":\"{\\\"path\\\":\\\"src/shop/api/app.py\\\"}\"},\"id\":\"qXohFzbFfa8JBtdVe8L1soAsbWeT1dKU\"},{\"type\":\"function\",\"function\":{\"name\":\"read_file\",\"arguments\":\"{\\\"path\\\":\\\"src/shop/services/orders.py\\\"}\"},\"id\":\"hoqBfAqn95qcfvGSTsrIoLtFg5Ysptgr\"},{\"type\":\"function\",\"function\":{\"name\":\"read_file\",\"arguments\":\"{\\\"path\\\":\\\"src/shop/repositories/orders.py\\\"}\"},\"id\":\"vlfVFbcEbGY3rymHK8ndsKTw4cv9FB9v\"}]}}],\"created\":1796645888,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"system_fingerprint\":\"b13019-2b6867fad\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":86,\"prompt_tokens\":2894,\"total_tokens\":2980,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-7fMQJR2ogde4IHoap8hJmb747Lz5xeOh\",\"timings\":{\"cache_n\":0,\"prompt_n\":2894,\"prompt_ms\":1212.244,\"prompt_per_token_ms\":0.4188818244644091,\"prompt_per_second\":2387.3081656828167,\"predicted_n\":86,\"predicted_ms\":880.706,\"predicted_per_token_ms\":10.36124705882353,\"predicted_per_second\":96.51347895892614,\"draft_n\":68,\"draft_n_accepted\":51}}"
+}

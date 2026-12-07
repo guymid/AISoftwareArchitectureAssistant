@@ -1,0 +1,13 @@
+{
+ "key": "d40d45a0b61e4122845d01e3dac3ff409741c2a96af20d4655a8f9b5b0c7ffe5",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 10,
+  "tools": 10,
+  "stream": false,
+  "last_message": "[8] src/shop/api/app.py:1-13 (read_file)\n<source id=\"8\">\n 1 | from fastapi import FastAPI\n 2 | \n 3 | from shop.repositories.orders import OrderRepository\n 4 | from shop.services.orders import OrderService\n 5 | \n 6 | app = FastAPI()\n 7 | \n 8 | \n 9 | @app.post(\"/orders\")\n10 | def create_order(payload:"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"choices\":[{\"finish_reason\":\"tool_calls\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"type\":\"function\",\"function\":{\"name\":\"grep\",\"arguments\":\"{\\\"pattern\\\":\\\"from shop\\\\\\\\.repositories|import shop\\\\\\\\.repositories\\\",\\\"path_glob\\\":\\\"src/shop/api/**\\\",\\\"is_regex\\\":true}\"},\"id\":\"yhhmyugTAt6CwHufWPihb1qsx6cDczMV\"}]}}],\"created\":1796645915,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"system_fingerprint\":\"b13019-2b6867fad\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":61,\"prompt_tokens\":3119,\"total_tokens\":3180,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-0isEa5tCtWNxBVndaSHOfu7eAZ9po37B\",\"timings\":{\"cache_n\":0,\"prompt_n\":3119,\"prompt_ms\":1346.631,\"prompt_per_token_ms\":0.4317508816928503,\"prompt_per_second\":2316.150452499608,\"predicted_n\":61,\"predicted_ms\":653.242,\"predicted_per_token_ms\":10.887366666666667,\"predicted_per_second\":91.8495748895509,\"draft_n\":48,\"draft_n_accepted\":36}}"
+}

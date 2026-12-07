@@ -1,0 +1,13 @@
+{
+ "key": "475709a1d2245f359de37d92a45630ec6965e14d65cda3907a3e048b6c84e796",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 2,
+  "tools": 0,
+  "stream": false,
+  "last_message": "Evidence:\n\n[1] web/src/api.ts:4-7 · fetchOrders (search_code)\n<source id=\"1\">\nexport async function fetchOrders(customerId: number) {\n  const res = await fetch(`/orders?customer=${customerId}`);\n  return res.json();\n}\n</source>\n\n[2] web/src/api.ts:9-10 · useOrders (search_code)\n<source id=\"2\">\nexpor"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"id\":\"chatcmpl-4b273ba21e5c\",\"object\":\"chat.completion\",\"created\":1796645965,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"The web client fetches orders through `fetchOrders` in `web/src/api.ts`, wrapped by the TanStack React Query hook `useOrders`.\\n\\n**1. The raw request** — `fetchOrders(customerId)` issues a native `fetch()` to `/orders?customer=${customerId}` and returns `res.json()` [9]. The only parameter is the customer ID, passed as a query string; there is no pagination or limit in the client call [9].\\n\\n**2. The hook wrapper** — `useOrders` calls `useQuery({ queryKey: [\\\"orders\\\", customerId], queryFn: () => fetchOrders(customerId) })`, so results are cached/keyed per customer [9, 2].\\n\\n**3. Consumption and rendering** — `OrderList` in `web/src/components/OrderList.tsx` takes a `customerId` prop, calls `const { data } = useOrders(customerId)`, then renders `<ul>` by mapping over `(data ?? [])`, showing each order's `total` in an `<li>` keyed by `o.id` [10, 5].\\n\\n**Caveat:** the backend code indexed here only shows a `POST /orders` route (`create_order`) that delegates to `OrderService.place_order` [4, 6], and a repository method `OrderRepository.find_by_customer` that returns `.all()` for a given `customer_id` with no limit/offset [3]. The `GET /orders?customer=` retrieval route the client calls is not present in the evidence.\",\"refusal\":null,\"reasoning_content\":\"The user asks how the web client fetches a customer's orders. Answer with evidence citations.\",\"tool_calls\":null,\"audio\":null},\"finish_reason\":\"stop\",\"logprobs\":null}],\"usage\":{\"prompt_tokens\":1487,\"completion_tokens\":340,\"total_tokens\":1827,\"prompt_tokens_details\":{\"cached_tokens\":0,\"audio_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":19,\"audio_tokens\":0,\"accepted_prediction_tokens\":0,\"rejected_prediction_tokens\":0}},\"system_fingerprint\":null}"
+}

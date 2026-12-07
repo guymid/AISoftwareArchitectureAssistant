@@ -1,0 +1,13 @@
+{
+ "key": "842699a583756f8fa7ab03b4be19eec408a0420caff0b25cb4908aac3fdb82d5",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 2,
+  "tools": 0,
+  "stream": false,
+  "last_message": "Evidence:\n\n[1] src/shop/services/orders.py:1-7 (search_code)\n<source id=\"1\">\nfrom shop.repositories.orders import OrderRepository\n\nMAX_ITEMS = 50\nDISCOUNT_RATE = 0.1\nCURRENCY = \"EUR\"\n\n\n</source>\n\n[2] src/shop/repositories/orders.py:4-8 · OrderRepository (search_code)\n<source id=\"2\">\nclass OrderRepos"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"id\":\"chatcmpl-1a47c957b72b\",\"object\":\"chat.completion\",\"created\":1796646009,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"NOT_FOUND\",\"refusal\":null,\"reasoning_content\":\"The evidence shows no refund/cancellation logic. The answer should be NOT_FOUND per rules... but the question asks how refunds are processed; evidence doesn't contain that info. Rule says reply exactly NOT_FOUND. However, I could note absence — but rule says if evidence does not contain info needed to answer, reply exactly NOT_FOUND and nothing else.\\n\\nThe evidence does show absence of refund logic, but the instruction is strict: \\\"If the evidence does not contain the information needed to answer, reply with exactly NOT_FOUND and nothing else.\\\" The question asks how refunds are processed — no such code exists in evidence. So NOT_FOUND.\",\"tool_calls\":null,\"audio\":null},\"finish_reason\":\"stop\",\"logprobs\":null}],\"usage\":{\"prompt_tokens\":1600,\"completion_tokens\":130,\"total_tokens\":1730,\"prompt_tokens_details\":{\"cached_tokens\":0,\"audio_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":126,\"audio_tokens\":0,\"accepted_prediction_tokens\":0,\"rejected_prediction_tokens\":0}},\"system_fingerprint\":null}"
+}

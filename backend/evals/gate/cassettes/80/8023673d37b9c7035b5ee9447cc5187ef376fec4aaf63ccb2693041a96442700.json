@@ -1,0 +1,13 @@
+{
+ "key": "8023673d37b9c7035b5ee9447cc5187ef376fec4aaf63ccb2693041a96442700",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 10,
+  "tools": 10,
+  "stream": false,
+  "last_message": "no matches"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"I have all the evidence needed to answer both sub-questions.\\n\\n## Findings\\n\\n**1. Maximum number of items allowed per order: 50**\\n- The limit is defined as a module-level constant `MAX_ITEMS = 50` in `src/shop/services/orders.py` [2][8].\\n\\n**2. How the system handles orders that exceed the item limit:**\\n- In `OrderService.place_order()`, the very first check is `if len(items) > MAX_ITEMS: raise ValueError(\\\"too many items\\\")` [1][8]. So when an order exceeds 50 items, the service raises a `ValueError` with the message `\\\"too many items\\\"` and the order is **not** created (no total is calculated and nothing is persisted to the repository) [8].\\n- At the API layer (`src/shop/api/app.py`), the `POST /orders` endpoint calls `service.place_order(...)` directly with **no try/except or error handling** — a grep for `except`, `HTTPException`, `error`, or `try` in `src/shop/api/` returned no matches [9]. This means the raised `ValueError` is not caught, so it would propagate as an unhandled exception (resulting in a 500 Internal Server Error from FastAPI) rather than a clean validation error response.\\n\\n**Summary:** The maximum is **50 items per order**. Orders exceeding this limit are rejected — `OrderService.place_order()` raises a `ValueError(\\\"too many items\\\")` before any calculation or persistence occurs [8]. However, because the API endpoint has no exception handling, this rejection surfaces as an unhandled server error rather than a graceful client-facing validation message [9].\"}}],\"created\":1796645605,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"system_fingerprint\":\"b13019-2b6867fad\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":361,\"prompt_tokens\":3478,\"total_tokens\":3839,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-EjeskoGDCIVRUS6dspQwwM7lQcuCmjie\",\"timings\":{\"cache_n\":0,\"prompt_n\":3478,\"prompt_ms\":1577.706,\"prompt_per_token_ms\":0.45362449683726275,\"prompt_per_second\":2204.466484883749,\"predicted_n\":361,\"predicted_ms\":4042.189,\"predicted_per_token_ms\":11.228302777777778,\"predicted_per_second\":89.06065500648288,\"draft_n\":290,\"draft_n_accepted\":216}}"
+}

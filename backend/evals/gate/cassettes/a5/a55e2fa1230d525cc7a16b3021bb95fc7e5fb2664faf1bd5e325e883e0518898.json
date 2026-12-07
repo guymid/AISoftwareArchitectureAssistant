@@ -1,0 +1,13 @@
+{
+ "key": "a55e2fa1230d525cc7a16b3021bb95fc7e5fb2664faf1bd5e325e883e0518898",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 2,
+  "tools": 0,
+  "stream": false,
+  "last_message": "Sources:\n\n[1] src/shop/services/orders.py:21-24 · calculate_total\n<source id=\"1\">\ndef calculate_total(items: list) -> float:\n    \"\"\"Sum item prices and apply the discount.\"\"\"\n    subtotal = sum(i[\"price\"] for i in items)\n    return round(subtotal * (1 - DISCOUNT_RATE), 2)\n</source>\n\n[2] src/shop/ser"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"id\":\"chatcmpl-11f8df9fe779\",\"object\":\"chat.completion\",\"created\":1796645275,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"The total is computed by `calculate_total` in `src/shop/services/orders.py:21-24` [1], which sums the `price` of every item and then applies a **10% discount** (`DISCOUNT_RATE = 0.1`, defined at `src/shop/services/orders.py:5` [2]), rounding the result to two decimals [1].\\n\\nCall path:\\n- `OrderService.place_order` calls `calculate_total(items)` after validating that the order has no more than `MAX_ITEMS = 50` items, and stores the result as `\\\"total\\\"` via `self.repo.add(...)` [3, 2].\\n- The HTTP entry point is `POST /orders` in `src/shop/api/app.py:9-12`, which builds an `OrderService(OrderRepository(session=None))` and calls `place_order` with `payload[\\\"customer_id\\\"]` and `payload[\\\"items\\\"]` [5].\\n\\nNote that the frontend only displays this value — `OrderList` renders `o.total` from a query keyed on `[\\\"orders\\\", customerId]` [4, 7], fetched via `/orders?customer=...` [8].\",\"refusal\":null,\"reasoning_content\":\"The user asks where the order total is calculated and what discount applies. Answer: `calculate_total` in `src/shop/services/orders.py`, uses DISCOUNT_RATE = 0.1 (10% off), rounds to 2 decimals. Called from OrderService.place_order [3].\\n\\nCite sources.\",\"tool_calls\":null,\"audio\":null},\"finish_reason\":\"stop\",\"logprobs\":null}],\"usage\":{\"prompt_tokens\":829,\"completion_tokens\":311,\"total_tokens\":1140,\"prompt_tokens_details\":{\"cached_tokens\":0,\"audio_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":63,\"audio_tokens\":0,\"accepted_prediction_tokens\":0,\"rejected_prediction_tokens\":0}},\"system_fingerprint\":null}"
+}

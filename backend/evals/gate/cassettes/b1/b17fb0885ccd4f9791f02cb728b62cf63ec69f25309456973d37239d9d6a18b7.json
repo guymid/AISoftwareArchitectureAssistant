@@ -1,0 +1,13 @@
+{
+ "key": "b17fb0885ccd4f9791f02cb728b62cf63ec69f25309456973d37239d9d6a18b7",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 2,
+  "tools": 10,
+  "stream": false,
+  "last_message": "Question: What does SqlOrderRepository put in an order's source field, and where does that value come from?\n\nSub-questions:\n1. What is the 'source' field on the Order entity or model?\n2. How does SqlOrderRepository set or populate the source field when creating or saving an order?\n3. Where does the "
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"choices\":[{\"finish_reason\":\"tool_calls\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"I'll investigate how `SqlOrderRepository` handles the `source` field on orders. Let me start by searching for relevant code.\",\"tool_calls\":[{\"type\":\"function\",\"function\":{\"name\":\"search_code\",\"arguments\":\"{\\\"query\\\":\\\"SqlOrderRepository source field order creation\\\",\\\"k\\\":6}\"},\"id\":\"A58aXMBmvJTNe7eRJRL3idsyC5FYg1uc\"},{\"type\":\"function\",\"function\":{\"name\":\"grep\",\"arguments\":\"{\\\"pattern\\\":\\\"source\\\",\\\"path_glob\\\":\\\"**/*order*\\\",\\\"max_matches\\\":40}\"},\"id\":\"LQfy05zIfTr3neQt8V73Yu16mShxXabP\"}]}}],\"created\":1796646041,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"system_fingerprint\":\"b13019-2b6867fad\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":122,\"prompt_tokens\":2234,\"total_tokens\":2356,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-zuM6RIKKdw1qdpKMiVTkpv2VWxBKgTxZ\",\"timings\":{\"cache_n\":0,\"prompt_n\":2234,\"prompt_ms\":914.055,\"prompt_per_token_ms\":0.4091562220232766,\"prompt_per_second\":2444.0542418125824,\"predicted_n\":122,\"predicted_ms\":1264.173,\"predicted_per_token_ms\":10.447710743801652,\"predicted_per_second\":95.71474790238362,\"draft_n\":100,\"draft_n_accepted\":71}}"
+}

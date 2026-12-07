@@ -1,0 +1,13 @@
+{
+ "key": "1e075e691e1416ebc9617e5fb9ba1c54e558f9f9320e4e32972bdee5e4e22686",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 2,
+  "tools": 0,
+  "stream": false,
+  "last_message": "Sources:\n\n[1] src/shop/services/orders.py:1-7\n<source id=\"1\">\nfrom shop.repositories.orders import OrderRepository\n\nMAX_ITEMS = 50\nDISCOUNT_RATE = 0.1\nCURRENCY = \"EUR\"\n\n\n</source>\n\n[2] src/shop/repositories/orders.py:4-8 · OrderRepository\n<source id=\"2\">\nclass OrderRepository(BaseRepository):\n    \"\""
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"id\":\"chatcmpl-33b180e1e2ea\",\"object\":\"chat.completion\",\"created\":1796645468,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"NOT_FOUND\",\"refusal\":null,\"reasoning_content\":\"The user asks about refunds for cancelled orders. The sources contain nothing about refunds or cancellation. So answer NOT_FOUND.\",\"tool_calls\":null,\"audio\":null},\"finish_reason\":\"stop\",\"logprobs\":null}],\"usage\":{\"prompt_tokens\":796,\"completion_tokens\":27,\"total_tokens\":823,\"prompt_tokens_details\":{\"cached_tokens\":0,\"audio_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":23,\"audio_tokens\":0,\"accepted_prediction_tokens\":0,\"rejected_prediction_tokens\":0}},\"system_fingerprint\":null}"
+}

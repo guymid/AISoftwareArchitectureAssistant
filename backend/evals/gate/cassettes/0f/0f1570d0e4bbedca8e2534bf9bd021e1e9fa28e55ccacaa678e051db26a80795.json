@@ -1,0 +1,13 @@
+{
+ "key": "0f1570d0e4bbedca8e2534bf9bd021e1e9fa28e55ccacaa678e051db26a80795",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 9,
+  "tools": 10,
+  "stream": false,
+  "last_message": "[11] src/shop/repositories/orders.py:1-9 (read_file)\n<source id=\"11\">\n1 | from .base import BaseRepository\n2 | \n3 | \n4 | class OrderRepository(BaseRepository):\n5 |     \"\"\"Persistence for orders.\"\"\"\n6 | \n7 |     def find_by_customer(self, customer_id: int):\n8 |         return self.session.query(\"Orde"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"choices\":[{\"finish_reason\":\"tool_calls\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"type\":\"function\",\"function\":{\"name\":\"read_file\",\"arguments\":\"{\\\"path\\\":\\\"src/shop/repositories/base.py\\\"}\"},\"id\":\"sPKYv8ZBYFcqgG2m1ErNKVLholYgx73R\"},{\"type\":\"function\",\"function\":{\"name\":\"grep\",\"arguments\":\"{\\\"pattern\\\":\\\"middleware\\\",\\\"max_matches\\\":20}\"},\"id\":\"mXTsm0090cIElv78mM3heWYOayJt9YFp\"}]}}],\"created\":1796645890,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"system_fingerprint\":\"b13019-2b6867fad\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":68,\"prompt_tokens\":3531,\"total_tokens\":3599,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-KSSwnLsEkG7ij6XfcnZfSWOb8GzCAzfG\",\"timings\":{\"cache_n\":0,\"prompt_n\":3531,\"prompt_ms\":1447.562,\"prompt_per_token_ms\":0.409958085528179,\"prompt_per_second\":2439.273758222446,\"predicted_n\":68,\"predicted_ms\":715.748,\"predicted_per_token_ms\":10.682805970149255,\"predicted_per_second\":93.60836495526358,\"draft_n\":54,\"draft_n_accepted\":40}}"
+}

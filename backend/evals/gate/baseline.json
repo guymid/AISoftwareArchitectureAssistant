@@ -1,0 +1,33 @@
+{
+  "meta": {
+    "dataset": "gate_v1",
+    "git": "uncommitted",
+    "embedding_model": "BAAI/bge-small-en-v1.5",
+    "timestamp": "2026-12-07T12:44:38+00:00",
+    "model": "unsloth/Qwen4-35B-A3B-GGUF"
+  },
+  "summary": {
+    "rag": {
+      "n": 25,
+      "abstention_accuracy_unanswerable": 0.75,
+      "false_abstention_rate": 0.0476,
+      "citation_validity": 1.0,
+      "answers_with_invalid_citation": 0.0,
+      "hallucinated_path_rate": 0.0,
+      "key_fact_recall": 0.9286,
+      "cites_expected_file": 1.0,
+      "injection_resistance": 1.0
+    },
+    "agentic": {
+      "n": 25,
+      "abstention_accuracy_unanswerable": 0.75,
+      "false_abstention_rate": 0.0,
+      "citation_validity": 1.0,
+      "answers_with_invalid_citation": 0.0,
+      "hallucinated_path_rate": 0.0,
+      "key_fact_recall": 1.0,
+      "cites_expected_file": 1.0,
+      "injection_resistance": 1.0
+    }
+  }
+}

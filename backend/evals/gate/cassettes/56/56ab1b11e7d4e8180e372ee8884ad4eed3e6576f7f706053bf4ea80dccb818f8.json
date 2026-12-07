@@ -1,0 +1,13 @@
+{
+ "key": "56ab1b11e7d4e8180e372ee8884ad4eed3e6576f7f706053bf4ea80dccb818f8",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 2,
+  "tools": 0,
+  "stream": false,
+  "last_message": "Sources:\n\n[1] web/src/api.ts:4-7 · fetchOrders\n<source id=\"1\">\nexport async function fetchOrders(customerId: number) {\n  const res = await fetch(`/orders?customer=${customerId}`);\n  return res.json();\n}\n</source>\n\n[2] web/src/api.ts:9-10 · useOrders\n<source id=\"2\">\nexport const useOrders = (customer"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"id\":\"chatcmpl-a8840c5049f2\",\"object\":\"chat.completion\",\"created\":1796645456,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"The web client fetches orders through a React Query hook that issues a `GET` request to `/orders?customer=<id>`.\\n\\n**Chain of calls:**\\n\\n1. `OrderList` receives a `customerId` prop and calls `useOrders(customerId)` [4].\\n2. `useOrders` is a `useQuery` wrapper keyed on `[\\\"orders\\\", customerId]`, with `queryFn: () => fetchOrders(customerId)` [2].\\n3. `fetchOrders` does `fetch(`/orders?customer=${customerId}`)` and returns `res.json()` [1].\\n\\n**Rendering:** the component maps over the returned data (`data ?? []`) and renders one `<li>` per order, keyed by `o.id`, showing `o.total` [4].\\n\\n**One thing worth flagging:** the client issues a GET to `/orders` with a query parameter [1], but the backend only registers `@app.post(\\\"/orders\\\")`, which reads `customer_id` and `items` from a JSON body [6]. The sources don't show any GET handler for `/orders`.\",\"refusal\":null,\"reasoning_content\":\"The user asks how the web client fetches a customer's orders. Answer from sources 1, 2, 4.\\n\\nChain: OrderList uses useOrders(customerId) → useQuery with queryKey [\\\"orders\\\", customerId] and queryFn fetchOrders(customerId) → fetch(`/orders?customer=${customerId}`) → res.json().\\n\\nNote the backend endpoint is POST /orders [6], while client does GET /orders?customer=... — that's a mismatch worth noting, but I should be careful: source 6 shows @app.post(\\\"/orders\\\"). That's a factual claim from sources. I can mention it as an observation.\",\"tool_calls\":null,\"audio\":null},\"finish_reason\":\"stop\",\"logprobs\":null}],\"usage\":{\"prompt_tokens\":797,\"completion_tokens\":361,\"total_tokens\":1158,\"prompt_tokens_details\":{\"cached_tokens\":0,\"audio_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":132,\"audio_tokens\":0,\"accepted_prediction_tokens\":0,\"rejected_prediction_tokens\":0}},\"system_fingerprint\":null}"
+}

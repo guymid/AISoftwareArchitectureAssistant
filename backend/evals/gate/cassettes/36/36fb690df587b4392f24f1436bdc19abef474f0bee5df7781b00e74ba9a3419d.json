@@ -1,0 +1,13 @@
+{
+ "key": "36fb690df587b4392f24f1436bdc19abef474f0bee5df7781b00e74ba9a3419d",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 2,
+  "tools": 0,
+  "stream": false,
+  "last_message": "Sources:\n\n[1] docs/adr-001-layering.md:1-5\n<source id=\"1\">\n# ADR 001: Layered architecture\n\n## Decision\n\nWe use three layers: api, services, repositories. The api layer must never import repositories directly.\n</source>\n\n[2] README.md:1-11\n<source id=\"2\">\n# Shop\n\nA small layered shop service used as"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"id\":\"chatcmpl-89841ddd6e66\",\"object\":\"chat.completion\",\"created\":1796645453,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"**ADR 001 decides a three-layer stack — `api` → `services` → `repositories` — with the rule that the api layer must never import repositories directly** [1]; the README restates this as \\\"The API layer calls services, services call repositories\\\" [2].\\n\\n**The API module does not follow it.** `src/shop/api/app.py` imports `shop.repositories.orders.OrderRepository` alongside the service [5], and `create_order` constructs a repository itself (`OrderService(OrderRepository(session=None))`) before calling `service.place_order(...)` [7]. That is a direct api → repositories import, which ADR 001 forbids [1].\\n\\nNote: the frontend code in `web/src/api.ts` (`fetchOrders`, `useOrders`) is HTTP client code and not part of this Python layering rule [6, 4].\",\"refusal\":null,\"reasoning_content\":\"The user asks: what layering does ADR 001 decide, and does the API module follow it?\\n\\nADR 001 [1]: three layers api, services, repositories; api must never import repositories directly.\\n\\nREADME [2] says same architecture.\\n\\nsrc/shop/api/app.py imports shop.repositories.orders.OrderRepository [5], and instantiates OrderRepository in create_order [7]. So it violates the ADR.\\n\\nAnswer concisely with citations.\",\"tool_calls\":null,\"audio\":null},\"finish_reason\":\"stop\",\"logprobs\":null}],\"usage\":{\"prompt_tokens\":715,\"completion_tokens\":281,\"total_tokens\":996,\"prompt_tokens_details\":{\"cached_tokens\":0,\"audio_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":98,\"audio_tokens\":0,\"accepted_prediction_tokens\":0,\"rejected_prediction_tokens\":0}},\"system_fingerprint\":null}"
+}

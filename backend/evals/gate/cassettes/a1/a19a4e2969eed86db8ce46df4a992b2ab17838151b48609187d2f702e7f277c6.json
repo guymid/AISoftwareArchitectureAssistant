@@ -1,0 +1,13 @@
+{
+ "key": "a19a4e2969eed86db8ce46df4a992b2ab17838151b48609187d2f702e7f277c6",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 5,
+  "tools": 10,
+  "stream": false,
+  "last_message": "no matches"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"choices\":[{\"finish_reason\":\"tool_calls\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"Let me search more broadly for email-related functionality.\",\"tool_calls\":[{\"type\":\"function\",\"function\":{\"name\":\"grep\",\"arguments\":\"{\\\"pattern\\\":\\\"email|send_email|smtp|mail\\\",\\\"path_glob\\\":\\\"**/accounts/**\\\"}\"},\"id\":\"J1ISaE94v8ckivvjL5wectthFkPhRfR3\"},{\"type\":\"function\",\"function\":{\"name\":\"search_code\",\"arguments\":\"{\\\"query\\\":\\\"send email notification SMTP mail service\\\"}\"},\"id\":\"fycgJ2ObUFKSzSmLd7B5RR8YV2g6pX8b\"}]}}],\"created\":1796646193,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"system_fingerprint\":\"b13019-2b6867fad\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":87,\"prompt_tokens\":3025,\"total_tokens\":3112,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-a3me5pJqs9EbUmJe0mFuxffkYkkld8W3\",\"timings\":{\"cache_n\":0,\"prompt_n\":3025,\"prompt_ms\":1198.389,\"prompt_per_token_ms\":0.39616165289256194,\"prompt_per_second\":2524.2221015046034,\"predicted_n\":87,\"predicted_ms\":969.765,\"predicted_per_token_ms\":11.276337209302325,\"predicted_per_second\":88.68127845405844,\"draft_n\":76,\"draft_n_accepted\":48}}"
+}

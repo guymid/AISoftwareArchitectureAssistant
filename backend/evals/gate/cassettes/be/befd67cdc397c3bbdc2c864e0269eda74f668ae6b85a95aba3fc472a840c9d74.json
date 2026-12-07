@@ -1,0 +1,13 @@
+{
+ "key": "befd67cdc397c3bbdc2c864e0269eda74f668ae6b85a95aba3fc472a840c9d74",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 2,
+  "tools": 0,
+  "stream": false,
+  "last_message": "Evidence:\n\n[1] src/shop/services/orders.py:8-18 · OrderService (search_code)\n<source id=\"1\">\nclass OrderService:\n    \"\"\"Business rules for placing orders.\"\"\"\n\n    def __init__(self, repo: OrderRepository):\n        self.repo = repo\n\n    def place_order(self, customer_id: int, items: list) -> dict:\n  "
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"id\":\"chatcmpl-0240ac7867fe\",\"object\":\"chat.completion\",\"created\":1796645712,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"verdict\\\": \\\"pass\\\", \\\"problems\\\": []}\",\"refusal\":null,\"reasoning_content\":null,\"tool_calls\":null,\"audio\":null},\"finish_reason\":\"stop\",\"logprobs\":null}],\"usage\":{\"prompt_tokens\":1026,\"completion_tokens\":13,\"total_tokens\":1039,\"prompt_tokens_details\":{\"cached_tokens\":0,\"audio_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":0,\"audio_tokens\":0,\"accepted_prediction_tokens\":0,\"rejected_prediction_tokens\":0}},\"system_fingerprint\":null}"
+}

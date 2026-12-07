@@ -1,0 +1,13 @@
+{
+ "key": "7c41058045a0f270794dcef75fe9f9a95fdbd47aebfd43352ee44e30eb93633b",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 2,
+  "tools": 0,
+  "stream": false,
+  "last_message": "Evidence:\n\n[1] README.md:1-8 (search_code)\n<source id=\"1\">\n# Orders service (architecture fixture)\n\nA tiny layered service: `app/api` (HTTP routes) calls `app/services`, which uses\n`app/repositories` for persistence and `app/domain` for the business types.\n\nSeeded defects for the analysis tests: a d"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"id\":\"chatcmpl-8ad3f27a93f4\",\"object\":\"chat.completion\",\"created\":1796646076,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"NOT_FOUND\",\"refusal\":null,\"reasoning_content\":\"The evidence shows no message broker. Answer NOT_FOUND per rules. But the question asks which broker — evidence doesn't contain it. Reply exactly NOT_FOUND.\",\"tool_calls\":null,\"audio\":null},\"finish_reason\":\"stop\",\"logprobs\":null}],\"usage\":{\"prompt_tokens\":1140,\"completion_tokens\":35,\"total_tokens\":1175,\"prompt_tokens_details\":{\"cached_tokens\":0,\"audio_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":31,\"audio_tokens\":0,\"accepted_prediction_tokens\":0,\"rejected_prediction_tokens\":0}},\"system_fingerprint\":null}"
+}

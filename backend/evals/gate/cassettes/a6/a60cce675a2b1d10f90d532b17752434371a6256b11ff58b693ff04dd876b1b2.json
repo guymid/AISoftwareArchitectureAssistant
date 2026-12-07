@@ -1,0 +1,13 @@
+{
+ "key": "a60cce675a2b1d10f90d532b17752434371a6256b11ff58b693ff04dd876b1b2",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 2,
+  "tools": 10,
+  "stream": false,
+  "last_message": "Question: Which message broker do order events get published to?\n\nSub-questions:\n1. What message broker is used for publishing order events?\n2. Where are order events published to in the codebase?"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"choices\":[{\"finish_reason\":\"tool_calls\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"type\":\"function\",\"function\":{\"name\":\"search_code\",\"arguments\":\"{\\\"query\\\":\\\"order events publish message broker\\\"}\"},\"id\":\"bqVAw03Z4jRM3W15aup5pkMy3wSSxbqD\"},{\"type\":\"function\",\"function\":{\"name\":\"grep\",\"arguments\":\"{\\\"pattern\\\":\\\"publish.*order|order.*publish|order_event|OrderEvent\\\",\\\"is_regex\\\":true}\"},\"id\":\"vjeiKR0fgNsmGRKSPrNZ6M7fF1baoSpP\"}]}}],\"created\":1796646067,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"system_fingerprint\":\"b13019-2b6867fad\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":78,\"prompt_tokens\":2187,\"total_tokens\":2265,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-dU4pXnCkiaFUfHQrX5ieCGDajS2wsV9o\",\"timings\":{\"cache_n\":0,\"prompt_n\":2187,\"prompt_ms\":897.335,\"prompt_per_token_ms\":0.41030406950160037,\"prompt_per_second\":2437.216869953808,\"predicted_n\":78,\"predicted_ms\":799.643,\"predicted_per_token_ms\":10.384974025974026,\"predicted_per_second\":96.29297073819191,\"draft_n\":64,\"draft_n_accepted\":45}}"
+}

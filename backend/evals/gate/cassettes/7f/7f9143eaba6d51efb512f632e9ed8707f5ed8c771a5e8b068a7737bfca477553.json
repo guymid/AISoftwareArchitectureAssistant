@@ -1,0 +1,13 @@
+{
+ "key": "7f9143eaba6d51efb512f632e9ed8707f5ed8c771a5e8b068a7737bfca477553",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 2,
+  "tools": 0,
+  "stream": false,
+  "last_message": "What happens, step by step, when a user is disabled?"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"id\":\"chatcmpl-1010b552b15e\",\"object\":\"chat.completion\",\"created\":1796646131,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"```json\\n[\\n  \\\"Where is the 'disable user' action defined or triggered in the codebase?\\\",\\n  \\\"What database operations are performed when a user account is disabled?\\\",\\n  \\\"What notifications or side effects (e.g., email, audit log) occur after disabling a user?\\\",\\n  \\\"How does the system prevent a disabled user from logging in or accessing resources?\\\"\\n]\\n```\",\"refusal\":null,\"reasoning_content\":null,\"tool_calls\":null,\"audio\":null},\"finish_reason\":\"stop\",\"logprobs\":null}],\"usage\":{\"prompt_tokens\":91,\"completion_tokens\":84,\"total_tokens\":175,\"prompt_tokens_details\":{\"cached_tokens\":0,\"audio_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":0,\"audio_tokens\":0,\"accepted_prediction_tokens\":0,\"rejected_prediction_tokens\":0}},\"system_fingerprint\":null}"
+}

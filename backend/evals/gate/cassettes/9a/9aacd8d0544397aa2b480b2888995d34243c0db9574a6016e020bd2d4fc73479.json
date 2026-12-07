@@ -1,0 +1,13 @@
+{
+ "key": "9aacd8d0544397aa2b480b2888995d34243c0db9574a6016e020bd2d4fc73479",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 2,
+  "tools": 0,
+  "stream": false,
+  "last_message": "Evidence:\n\n[1] app/api/routes.py:38-41 · disable_user (search_code)\n<source id=\"1\">\n@app.post(\"/admin/users/{user_id}/disable\", dependencies=[Depends(require_admin)])\ndef disable_user(user_id: int) -> dict:\n    service.disable(user_id)\n    return {\"disabled\": user_id}\n</source>\n\n[2] app/api/auth.py:"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"id\":\"chatcmpl-be502161346f\",\"object\":\"chat.completion\",\"created\":1796646087,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"**`require_admin`**, defined in `app/api/auth.py`, is applied as a FastAPI dependency to the admin endpoints via `dependencies=[Depends(require_admin)]` — e.g. `/admin/users/{user_id}/disable` [1] and `/admin/reports/export` [8].\\n\\nHow it checks the caller:\\n- It reads the token from the **`X-Admin-Token` header** (`x_admin_token: str = Header(default=\\\"\\\")`) [2, 14].\\n- It compares that value against `config.ADMIN_TOKEN`, which comes from the `ADMIN_TOKEN` environment variable (defaulting to empty) [13], using a constant-time comparison: `hmac.compare_digest(x_admin_token, config.ADMIN_TOKEN)` [2, 15].\\n- If the configured token is missing/empty **or** the header value doesn't match, it raises `HTTPException(403, \\\"admin only\\\")` [2, 15].\\n\\nNote: this is a shared static-token scheme, not per-user authentication. The domain model has an `is_admin` flag on `User` [4], but admin route protection does not consult it — authorization depends solely on the header token match [2, 15].\",\"refusal\":null,\"reasoning_content\":\"The user asks a question; answer based on evidence.\",\"tool_calls\":null,\"audio\":null},\"finish_reason\":\"stop\",\"logprobs\":null}],\"usage\":{\"prompt_tokens\":1660,\"completion_tokens\":274,\"total_tokens\":1934,\"prompt_tokens_details\":{\"cached_tokens\":0,\"audio_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":11,\"audio_tokens\":0,\"accepted_prediction_tokens\":0,\"rejected_prediction_tokens\":0}},\"system_fingerprint\":null}"
+}

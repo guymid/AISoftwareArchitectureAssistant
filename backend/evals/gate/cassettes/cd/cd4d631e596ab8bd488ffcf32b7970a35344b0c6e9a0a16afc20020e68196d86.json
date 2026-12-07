@@ -1,0 +1,13 @@
+{
+ "key": "cd4d631e596ab8bd488ffcf32b7970a35344b0c6e9a0a16afc20020e68196d86",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 2,
+  "tools": 0,
+  "stream": false,
+  "last_message": "Evidence:\n\n[1] web/package.json:1-2 (search_code)\n<source id=\"1\">\n{ \"name\": \"shop-web\", \"dependencies\": { \"react\": \"^19.0.0\", \"@tanstack/react-query\": \"^5.0.0\" },\n  \"devDependencies\": { \"typescript\": \"^5.6.0\" } }\n\n</source>\n\n[2] pyproject.toml:1-6 (search_code)\n<source id=\"2\">\n[project]\nname = \"shop"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"id\":\"chatcmpl-4ace6086918f\",\"object\":\"chat.completion\",\"created\":1796645978,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"**Web framework: FastAPI** · **ORM: SQLAlchemy**\\n\\n- **FastAPI** — declared as a dependency in `pyproject.toml` (`\\\"fastapi>=0.110\\\"`) [2], imported and used to create the app instance in `src/shop/api/app.py` (`from fastapi import FastAPI`, `app = FastAPI()`) [3].\\n- **SQLAlchemy** — declared as a dependency in `pyproject.toml` (`\\\"sqlalchemy>=2.0\\\"`) [2], and used in `src/shop/repositories/base.py` (`from sqlalchemy.orm import Session`, described as \\\"Generic repository over a SQLAlchemy session\\\") [7].\\n\\nNote: the frontend is separate — `web/package.json` shows React 19 with TanStack Query, not FastAPI/SQLAlchemy [1, 6].\",\"refusal\":null,\"reasoning_content\":\"The answer is FastAPI and SQLAlchemy. Cite evidence.\",\"tool_calls\":null,\"audio\":null},\"finish_reason\":\"stop\",\"logprobs\":null}],\"usage\":{\"prompt_tokens\":895,\"completion_tokens\":191,\"total_tokens\":1086,\"prompt_tokens_details\":{\"cached_tokens\":0,\"audio_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":12,\"audio_tokens\":0,\"accepted_prediction_tokens\":0,\"rejected_prediction_tokens\":0}},\"system_fingerprint\":null}"
+}

@@ -1,0 +1,13 @@
+{
+ "key": "c521580599d2e86c4c9d42e13b4c5ebb8bd3d5977592c5816920456cd6c9c5ff",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 2,
+  "tools": 0,
+  "stream": false,
+  "last_message": "Evidence:\n\n[1] app/domain/user.py:6-22 · User (search_code)\n<source id=\"1\">\n@dataclass\nclass User:\n    id: int\n    name: str\n    email: str\n    is_admin: bool = False\n    disabled: bool = False\n\n    def to_dict(self) -> dict:\n        return {\"id\": self.id, \"name\": self.name, \"email\": self.email, \"di"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"id\":\"chatcmpl-f3cfd8733718\",\"object\":\"chat.completion\",\"created\":1796646290,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"NOT_FOUND\",\"refusal\":null,\"reasoning_content\":\"The evidence shows no password reset functionality. Answer NOT_FOUND? The question asks how it sends password-reset emails. Evidence doesn't contain info about that. Per rules, reply exactly NOT_FOUND.\\n\\nBut wait — could I answer \\\"it doesn't\\\"? The rule says if evidence does not contain the information needed to answer, reply NOT_FOUND. The evidence shows no email sending capability... but absence isn't directly proven by evidence (grep results are in investigator notes, not evidence). So NOT_FOUND.\",\"tool_calls\":null,\"audio\":null},\"finish_reason\":\"stop\",\"logprobs\":null}],\"usage\":{\"prompt_tokens\":2487,\"completion_tokens\":103,\"total_tokens\":2590,\"prompt_tokens_details\":{\"cached_tokens\":0,\"audio_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":99,\"audio_tokens\":0,\"accepted_prediction_tokens\":0,\"rejected_prediction_tokens\":0}},\"system_fingerprint\":null}"
+}

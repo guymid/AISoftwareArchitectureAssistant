@@ -1,0 +1,13 @@
+{
+ "key": "3fbd7debc8b1807aa3fbed297fa0906f52069e992e8188b0a467428dd38e8d54",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 2,
+  "tools": 10,
+  "stream": false,
+  "last_message": "Question: Which web framework and which ORM does the shop backend depend on?\n\nSub-questions:\n1. What web framework is listed as a dependency in the shop backend's package.json or requirements.txt?\n2. What ORM library is imported or declared as a dependency in the shop backend?"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"choices\":[{\"finish_reason\":\"tool_calls\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"type\":\"function\",\"function\":{\"name\":\"search_code\",\"arguments\":\"{\\\"query\\\":\\\"shop backend dependencies package.json requirements.txt\\\"}\"},\"id\":\"ZidMcXGzS3qHIM81R3MWKxPeq9uaXtML\"},{\"type\":\"function\",\"function\":{\"name\":\"list_directory\",\"arguments\":\"{\\\"path\\\":\\\"backend\\\",\\\"depth\\\":2}\"},\"id\":\"mR7l9Fz7hpOcrziEOsZA4crFY2KnCGsz\"}]}}],\"created\":1796645973,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"system_fingerprint\":\"b13019-2b6867fad\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":67,\"prompt_tokens\":2203,\"total_tokens\":2270,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-I3E8LfkW0EcRlTq4aiwfq8jR0mhliawD\",\"timings\":{\"cache_n\":0,\"prompt_n\":2203,\"prompt_ms\":925.053,\"prompt_per_token_ms\":0.41990603722197006,\"prompt_per_second\":2381.485168957887,\"predicted_n\":67,\"predicted_ms\":716.004,\"predicted_per_token_ms\":10.848545454545455,\"predicted_per_second\":92.17825598739671,\"draft_n\":54,\"draft_n_accepted\":39}}"
+}

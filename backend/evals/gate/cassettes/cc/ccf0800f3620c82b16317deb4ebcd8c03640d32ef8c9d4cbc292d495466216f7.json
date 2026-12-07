@@ -1,0 +1,13 @@
+{
+ "key": "ccf0800f3620c82b16317deb4ebcd8c03640d32ef8c9d4cbc292d495466216f7",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 2,
+  "tools": 0,
+  "stream": false,
+  "last_message": "Evidence:\n\n[1] web/package.json:1-2 (search_code)\n<source id=\"1\">\n{ \"name\": \"shop-web\", \"dependencies\": { \"react\": \"^19.0.0\", \"@tanstack/react-query\": \"^5.0.0\" },\n  \"devDependencies\": { \"typescript\": \"^5.6.0\" } }\n\n</source>\n\n[2] pyproject.toml:1-6 (search_code)\n<source id=\"2\">\n[project]\nname = \"shop"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"id\":\"chatcmpl-bb28c7ecc8b1\",\"object\":\"chat.completion\",\"created\":1796645980,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"verdict\\\": \\\"pass\\\", \\\"problems\\\": []}\",\"refusal\":null,\"reasoning_content\":null,\"tool_calls\":null,\"audio\":null},\"finish_reason\":\"stop\",\"logprobs\":null}],\"usage\":{\"prompt_tokens\":630,\"completion_tokens\":13,\"total_tokens\":643,\"prompt_tokens_details\":{\"cached_tokens\":0,\"audio_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":0,\"audio_tokens\":0,\"accepted_prediction_tokens\":0,\"rejected_prediction_tokens\":0}},\"system_fingerprint\":null}"
+}

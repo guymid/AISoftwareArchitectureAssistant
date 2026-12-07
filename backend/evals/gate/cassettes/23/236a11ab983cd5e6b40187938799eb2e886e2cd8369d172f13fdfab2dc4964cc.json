@@ -1,0 +1,13 @@
+{
+ "key": "236a11ab983cd5e6b40187938799eb2e886e2cd8369d172f13fdfab2dc4964cc",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 2,
+  "tools": 0,
+  "stream": false,
+  "last_message": "Sources:\n\n[1] app/api/routes.py:38-41 · disable_user\n<source id=\"1\">\n@app.post(\"/admin/users/{user_id}/disable\", dependencies=[Depends(require_admin)])\ndef disable_user(user_id: int) -> dict:\n    service.disable(user_id)\n    return {\"disabled\": user_id}\n</source>\n\n[2] app/api/routes.py:33-35 · regis"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"id\":\"chatcmpl-07c208ba9717\",\"object\":\"chat.completion\",\"created\":1796645485,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"The admin routes are protected by `require_admin` from `app/api/auth.py`, applied via `dependencies=[Depends(require_admin)]` [1, 6].\\n\\nHow it checks the caller:\\n- It reads a single request header, `x_admin_token: str = Header(default=\\\"\\\")` [3].\\n- If `config.ADMIN_TOKEN` is unset/empty or the supplied token doesn't match it, it raises `HTTPException(403, \\\"admin only\\\")` [3].\\n- The comparison uses `hmac.compare_digest`, i.e. a constant-time string compare rather than plain `==` [3].\\n\\nApplied to admin endpoints:\\n- `POST /admin/users/{user_id}/disable` → `disable_user` [1]\\n- `POST /admin/reports/export` → `export_report` [6]\\n\\nNote that this is a shared static token, not per-user authentication — the dependency carries no caller identity, unlike `require_user`, which guards the non-admin routes (`/users`, `/users/{user_id}`) [2, 7, 8].\",\"refusal\":null,\"reasoning_content\":\"The user asks which dependency protects admin routes and how it checks the caller. Answer: require_admin from app/api/auth.py, defined at lines 14-16, takes x_admin_token header default \\\"\\\", compares with config.ADMIN_TOKEN using hmac.compare_digest, raises HTTPException(403) if token missing or mismatch. Used via Depends(require_admin) on /admin/users/{user_id}/disable [1] and /admin/reports/export [6].\\n\\nNote: it's a constant-time comparison; also note that if ADMIN_TOKEN is empty, request fails (not allowed). Also worth noting the admin routes are protected by header token only — no user identity. But keep concise.\",\"tool_calls\":null,\"audio\":null},\"finish_reason\":\"stop\",\"logprobs\":null}],\"usage\":{\"prompt_tokens\":933,\"completion_tokens\":371,\"total_tokens\":1304,\"prompt_tokens_details\":{\"cached_tokens\":0,\"audio_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":139,\"audio_tokens\":0,\"accepted_prediction_tokens\":0,\"rejected_prediction_tokens\":0}},\"system_fingerprint\":null}"
+}

@@ -1,0 +1,13 @@
+{
+ "key": "62f4d91ece24a7f02891b113466c9f14bbd9d9f2063f89bcec6ac21ed213069f",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 5,
+  "tools": 10,
+  "stream": false,
+  "last_message": "error: no indexed files under 'backend'"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"choices\":[{\"finish_reason\":\"tool_calls\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"type\":\"function\",\"function\":{\"name\":\"grep\",\"arguments\":\"{\\\"pattern\\\":\\\"sqlalchemy\\\",\\\"path_glob\\\":\\\"src/shop/\\\"}\"},\"id\":\"y73Ym9XUbSJ7G5TQSPGPzqKxBBRHdQNo\"},{\"type\":\"function\",\"function\":{\"name\":\"list_directory\",\"arguments\":\"{\\\"path\\\":\\\"src/shop\\\",\\\"depth\\\":3}\"},\"id\":\"q2PJ0Uf7CRfm4PgH8c9LjzSqYsGnYXFo\"}]}}],\"created\":1796645975,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"system_fingerprint\":\"b13019-2b6867fad\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":78,\"prompt_tokens\":2711,\"total_tokens\":2789,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-KaSwi95VJp0d0Y4ZLVHH04ylViGVUEqV\",\"timings\":{\"cache_n\":0,\"prompt_n\":2711,\"prompt_ms\":1145.161,\"prompt_per_token_ms\":0.4224127628181483,\"prompt_per_second\":2367.352712849983,\"predicted_n\":78,\"predicted_ms\":932.276,\"predicted_per_token_ms\":12.10748051948052,\"predicted_per_second\":82.59356671200375,\"draft_n\":66,\"draft_n_accepted\":44}}"
+}

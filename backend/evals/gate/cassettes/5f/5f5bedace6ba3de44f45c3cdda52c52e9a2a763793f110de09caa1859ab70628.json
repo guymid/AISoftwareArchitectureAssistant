@@ -1,0 +1,13 @@
+{
+ "key": "5f5bedace6ba3de44f45c3cdda52c52e9a2a763793f110de09caa1859ab70628",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 5,
+  "tools": 10,
+  "stream": false,
+  "last_message": "3 matching line(s) in 1 file(s)\n\n[9] src/shop/services/orders.py:4-24 (grep)\n<source id=\"9\">\n4: DISCOUNT_RATE = 0.1\n22: \"\"\"Sum item prices and apply the discount.\"\"\"\n24: return round(subtotal * (1 - DISCOUNT_RATE), 2)\n</source>"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"choices\":[{\"finish_reason\":\"tool_calls\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"Let me read the full orders service file to confirm all details.\",\"tool_calls\":[{\"type\":\"function\",\"function\":{\"name\":\"read_file\",\"arguments\":\"{\\\"path\\\":\\\"src/shop/services/orders.py\\\"}\"},\"id\":\"xiCusZ0Pok61c8HesckN9RHKdaeHQmmv\"}]}}],\"created\":1796645533,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"system_fingerprint\":\"b13019-2b6867fad\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":42,\"prompt_tokens\":3041,\"total_tokens\":3083,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-pZDk4h2YsbAp1CiY0VITG5hSpA7nPYbC\",\"timings\":{\"cache_n\":0,\"prompt_n\":3041,\"prompt_ms\":1505.079,\"prompt_per_token_ms\":0.4949289707333114,\"prompt_per_second\":2020.4919475987638,\"predicted_n\":42,\"predicted_ms\":1375.613,\"predicted_per_token_ms\":33.55153658536585,\"predicted_per_second\":29.804894254416027,\"draft_n\":34,\"draft_n_accepted\":24}}"
+}

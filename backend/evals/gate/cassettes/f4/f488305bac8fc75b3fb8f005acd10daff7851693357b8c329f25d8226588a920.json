@@ -1,0 +1,13 @@
+{
+ "key": "f488305bac8fc75b3fb8f005acd10daff7851693357b8c329f25d8226588a920",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 5,
+  "tools": 10,
+  "stream": false,
+  "last_message": "7 matching line(s) in 4 file(s)\n\n[7] app/api/auth.py:14-14 (grep)\n<source id=\"7\">\n14: def require_admin(x_admin_token: str = Header(default=\"\")) -> None:\n</source>\n\n[8] app/api/routes.py:7-50 (grep)\n<source id=\"8\">\n7: from app.api.auth import require_admin, require_user\n38: @app.post(\"/admin/users/{"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"choices\":[{\"finish_reason\":\"tool_calls\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"Let me read the full auth.py file to confirm the details.\",\"tool_calls\":[{\"type\":\"function\",\"function\":{\"name\":\"read_file\",\"arguments\":\"{\\\"path\\\":\\\"app/api/auth.py\\\"}\"},\"id\":\"0voijIjHUlc2gMwW9cSKSdWAPPQxawmw\"},{\"type\":\"function\",\"function\":{\"name\":\"grep\",\"arguments\":\"{\\\"pattern\\\":\\\"ADMIN_TOKEN\\\"}\"},\"id\":\"wziBDSeKUjRcjFGkBkLgAEoI9KD6Y4fi\"}]}}],\"created\":1796646082,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"system_fingerprint\":\"b13019-2b6867fad\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":67,\"prompt_tokens\":3132,\"total_tokens\":3199,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-B7k0y05YAeSNTbmjDGnD0AE2jkqBzSKI\",\"timings\":{\"cache_n\":0,\"prompt_n\":3132,\"prompt_ms\":1279.672,\"prompt_per_token_ms\":0.40857982120051084,\"prompt_per_second\":2447.5021724316857,\"predicted_n\":67,\"predicted_ms\":687.401,\"predicted_per_token_ms\":10.415166666666666,\"predicted_per_second\":96.0138259909427,\"draft_n\":54,\"draft_n_accepted\":39}}"
+}

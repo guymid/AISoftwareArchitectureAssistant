@@ -1,0 +1,13 @@
+{
+ "key": "73184ab458d606e8f78c3dcee4e5d699af3a697511ab6c25c0cb8a038066601b",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 2,
+  "tools": 10,
+  "stream": false,
+  "last_message": "Question: How are email addresses normalised before they are stored?\n\nSub-questions:\n1. What function or method is used to normalize email addresses?\n2. Where is the email normalization logic defined in the codebase?\n3. What transformations are applied to email addresses during normalization?"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"choices\":[{\"finish_reason\":\"tool_calls\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"I'll investigate how email addresses are normalized in this codebase.\",\"tool_calls\":[{\"type\":\"function\",\"function\":{\"name\":\"search_code\",\"arguments\":\"{\\\"query\\\":\\\"normalize email address\\\"}\"},\"id\":\"eCqN8XsvgJztHVXZkyHvKhfvOucswMNq\"},{\"type\":\"function\",\"function\":{\"name\":\"grep\",\"arguments\":\"{\\\"pattern\\\":\\\"normaliz.*email|email.*normaliz\\\",\\\"is_regex\\\":true}\"},\"id\":\"1jllFPs2CIjG8I9DUPZFbXlREDaoKsWN\"}]}}],\"created\":1796646176,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"system_fingerprint\":\"b13019-2b6867fad\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":85,\"prompt_tokens\":2203,\"total_tokens\":2288,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-klf2xqQ2vmzU0lAVjDW1I6T51GCAi20T\",\"timings\":{\"cache_n\":0,\"prompt_n\":2203,\"prompt_ms\":904.689,\"prompt_per_token_ms\":0.4106622787108488,\"prompt_per_second\":2435.0909539079175,\"predicted_n\":85,\"predicted_ms\":926.7,\"predicted_per_token_ms\":11.032142857142858,\"predicted_per_second\":90.64422143088377,\"draft_n\":70,\"draft_n_accepted\":49}}"
+}

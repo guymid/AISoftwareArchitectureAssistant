@@ -1,0 +1,13 @@
+{
+ "key": "fa8dbaf2f78131ff1d314d510882d0d3bc9be664ed6da6f9082e5785efd3cad3",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 2,
+  "tools": 0,
+  "stream": false,
+  "last_message": "Evidence:\n\n[1] app/api/routes.py:9-11 · get_order (search_code)\n<source id=\"1\">\n@router.get(\"/orders/{order_id}\")\ndef get_order(order_id: int) -> dict:\n    return OrderService().get(order_id).to_dict()\n</source>\n\n[2] app/domain/order.py:5-11 · Order (search_code)\n<source id=\"2\">\n@dataclass\nclass Ord"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"id\":\"chatcmpl-7a6b66761a17\",\"object\":\"chat.completion\",\"created\":1796646022,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"**Chain:** `get_order` → `OrderService().get()` → `SqlOrderRepository.load()`, which returns a domain `Order`.\\n\\n1. **Route handler** — `app/api/routes.py:9-11` defines `@router.get(\\\"/orders/{order_id}\\\")` on a FastAPI `APIRouter`, and the body is `return OrderService().get(order_id).to_dict()` [1, 7, 8]. The service is imported from `app.services.orders` [3, 8].\\n\\n2. **Service** — `OrderService.get(self, order_id: int) -> Order` in `app/services/orders.py:9-10` simply delegates to `self.repo.load(order_id)` [5, 9]. The repository is constructed eagerly in the service's `__init__`: `self.repo = SqlOrderRepository()` [5, 9], and the service imports it from `app.repositories.orders` [9].\\n\\n3. **Repository** — `SqlOrderRepository(OrderRepositoryPort).load(self, order_id: int) -> Order` in `app/repositories/orders.py:5-7` returns `Order(order_id, source=API_VERSION)` [4, 10]. This is a stub: it builds an in-memory domain object from the ID rather than querying storage.\\n\\n4. **Domain** — The returned `Order` dataclass (`id: int`, `source: str = \\\"\\\"`) is serialized by its own `to_dict()`, yielding `{\\\"id\\\": ..., \\\"source\\\": ...}` [2].\\n\\n**Layer violation:** `app/repositories/orders.py:1` does `from app.api.routes import API_VERSION`, so the repository depends on the HTTP layer — one of the seeded defects noted in `README.md:6` [6, 10].\",\"refusal\":null,\"reasoning_content\":\"The user asks how GET /orders/{order_id} loads an order, from route down to repository. Answer with citations.\",\"tool_calls\":null,\"audio\":null},\"finish_reason\":\"stop\",\"logprobs\":null}],\"usage\":{\"prompt_tokens\":1510,\"completion_tokens\":406,\"total_tokens\":1916,\"prompt_tokens_details\":{\"cached_tokens\":0,\"audio_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":25,\"audio_tokens\":0,\"accepted_prediction_tokens\":0,\"rejected_prediction_tokens\":0}},\"system_fingerprint\":null}"
+}

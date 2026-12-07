@@ -1,0 +1,13 @@
+{
+ "key": "79390c11cffae652db6899fbc9b0706cbdd2818c0497fb63a96422771e38d2a0",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 9,
+  "tools": 10,
+  "stream": false,
+  "last_message": "no matches"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"choices\":[{\"finish_reason\":\"tool_calls\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"Let me confirm there's no login mechanism and check the full domain/repository for any side effects.\",\"tool_calls\":[{\"type\":\"function\",\"function\":{\"name\":\"read_file\",\"arguments\":\"{\\\"path\\\":\\\"app/services/users.py\\\"}\"},\"id\":\"lfelvm7pPpXYGhfohD8XVxgX7QEohpn7\"},{\"type\":\"function\",\"function\":{\"name\":\"read_file\",\"arguments\":\"{\\\"path\\\":\\\"app/repositories/users.py\\\"}\"},\"id\":\"prAAhMBzZLl09kNCGoc2eMAQdtgnhCy9\"},{\"type\":\"function\",\"function\":{\"name\":\"grep\",\"arguments\":\"{\\\"pattern\\\":\\\"login|authenticate|token|session|password\\\",\\\"max_matches\\\":40}\"},\"id\":\"9806MXFVONtpS54M3V50sOB8SOnMudBk\"}]}}],\"created\":1796646140,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"system_fingerprint\":\"b13019-2b6867fad\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":121,\"prompt_tokens\":4405,\"total_tokens\":4526,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-v4WvLtlij504cRjdLgJOwPEB4LGhrtu9\",\"timings\":{\"cache_n\":0,\"prompt_n\":4405,\"prompt_ms\":1790.004,\"prompt_per_token_ms\":0.40635732122587964,\"prompt_per_second\":2460.8883555567472,\"predicted_n\":121,\"predicted_ms\":1362.669,\"predicted_per_token_ms\":11.355575,\"predicted_per_second\":88.06247151729436,\"draft_n\":106,\"draft_n_accepted\":67}}"
+}

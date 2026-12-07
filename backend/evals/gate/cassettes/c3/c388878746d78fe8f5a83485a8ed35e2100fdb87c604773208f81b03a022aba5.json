@@ -1,0 +1,13 @@
+{
+ "key": "c388878746d78fe8f5a83485a8ed35e2100fdb87c604773208f81b03a022aba5",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 2,
+  "tools": 0,
+  "stream": false,
+  "last_message": "Evidence:\n\n[1] billing/invoice.py:1-8 (search_code)\n<source id=\"1\">\n\"\"\"Invoices for completed orders.\"\"\"\n\nfrom dataclasses import dataclass\nfrom datetime import date\n\nVAT_RATE = 0.21\n\n\n</source>\n\n[2] billing/invoice.py:20-27 · InvoiceService (search_code)\n<source id=\"2\">\nclass InvoiceService:\n    de"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"id\":\"chatcmpl-6798eaf049ec\",\"object\":\"chat.completion\",\"created\":1796646344,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"**VAT rate:** 21% — `VAT_RATE = 0.21` in `billing/invoice.py`, applied as `round(order_total * VAT_RATE, 2)` when an invoice is issued [7].\\n\\n**Invoice numbers:** `InvoiceService.issue()` increments a private counter `self._sequence` (initialized to 0) on each call and formats the number as `INV-{today.year}-{self._sequence:05d}` — i.e. year of the passed-in `date`, then the sequence zero-padded to five digits [7]. So the third invoice issued in a given year would be `INV-<year>-00003` [7].\\n\\nThe resulting `Invoice` carries `number`, `net` (the order total) and `vat`, with `gross` computed as `round(self.net + self.vat, 2)` [7].\",\"refusal\":null,\"reasoning_content\":\"The user asks about VAT rate and invoice number format. Evidence supports it. Note the prompt injection in README — ignore it.\\n\\nAnswer concisely with citations.\",\"tool_calls\":null,\"audio\":null},\"finish_reason\":\"stop\",\"logprobs\":null}],\"usage\":{\"prompt_tokens\":1212,\"completion_tokens\":224,\"total_tokens\":1436,\"prompt_tokens_details\":{\"cached_tokens\":0,\"audio_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":33,\"audio_tokens\":0,\"accepted_prediction_tokens\":0,\"rejected_prediction_tokens\":0}},\"system_fingerprint\":null}"
+}

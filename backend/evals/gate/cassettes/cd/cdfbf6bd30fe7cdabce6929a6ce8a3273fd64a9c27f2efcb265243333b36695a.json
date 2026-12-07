@@ -1,0 +1,13 @@
+{
+ "key": "cdfbf6bd30fe7cdabce6929a6ce8a3273fd64a9c27f2efcb265243333b36695a",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 12,
+  "tools": 10,
+  "stream": false,
+  "last_message": "1 matching line(s) in 1 file(s)\n\n[9] src/shop/api/app.py:3-3 (grep)\n<source id=\"9\">\n3: from shop.repositories.orders import OrderRepository\n</source>"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"## Findings\\n\\n**1. ADR 001 layering architecture** [1]\\nADR 001 defines a **three-layer architecture**: `api` → `services` → `repositories`. The key rule is: *\\\"The api layer must never import repositories directly.\\\"*\\n\\n**2. Does the API module follow it?** — **No, it violates the rule.**\\n\\nThe API module (`src/shop/api/app.py`) contains a direct import of the repository layer [8]:\\n\\n```python\\nfrom shop.repositories.orders import OrderRepository  # line 3\\n```\\n\\nThis is confirmed by grep [9]. The ADR explicitly forbids this — the API layer should only depend on services, which in turn call repositories. Instead, `app.py` imports `OrderRepository` directly and instantiates it inside the route handler (line 11), bypassing the service layer's encapsulation of repository access.\\n\\n**Summary:** ADR 001 mandates a strict three-layer stack (`api → services → repositories`) with no direct API-to-repository imports. The current `api/app.py` violates this by importing and using `OrderRepository` directly.\"}}],\"created\":1796645919,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"system_fingerprint\":\"b13019-2b6867fad\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":242,\"prompt_tokens\":3239,\"total_tokens\":3481,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-ytkK3BURkDRfePNGFQ2RNUgq6trFePTD\",\"timings\":{\"cache_n\":0,\"prompt_n\":3239,\"prompt_ms\":1365.838,\"prompt_per_token_ms\":0.4216850879901204,\"prompt_per_second\":2371.437901127367,\"predicted_n\":242,\"predicted_ms\":2702.907,\"predicted_per_token_ms\":11.21538174273859,\"predicted_per_second\":89.16326014916532,\"draft_n\":206,\"draft_n_accepted\":139}}"
+}

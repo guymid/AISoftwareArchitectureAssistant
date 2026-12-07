@@ -1,0 +1,13 @@
+{
+ "key": "a7b1a055d85d3a7e83a63dba91b0140bc935b59c952b1355215791ef65ae8573",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 2,
+  "tools": 10,
+  "stream": false,
+  "last_message": "Question: What layering does ADR 001 decide, and does the API module follow it?\n\nSub-questions:\n1. What layering architecture does ADR 001 define?\n2. Does the API module import or depend on modules from layers that violate the ADR 001 layering rules?"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"choices\":[{\"finish_reason\":\"tool_calls\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"type\":\"function\",\"function\":{\"name\":\"get_docs\",\"arguments\":\"{\\\"topic\\\":\\\"ADR 001 layering architecture\\\"}\"},\"id\":\"CsvRh9YcZrII23JfTAiqA9yVd4A4WKdk\"},{\"type\":\"function\",\"function\":{\"name\":\"search_code\",\"arguments\":\"{\\\"query\\\":\\\"ADR 001 layering architecture decision\\\"}\"},\"id\":\"tlDxqLJuGXmxqbomxoBw6uGKFOdTEEFe\"}]}}],\"created\":1796645908,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"system_fingerprint\":\"b13019-2b6867fad\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":65,\"prompt_tokens\":2213,\"total_tokens\":2278,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-jhKNU3lC1HmG7DSV2JplBS1pEzBKXogY\",\"timings\":{\"cache_n\":0,\"prompt_n\":2213,\"prompt_ms\":996.415,\"prompt_per_token_ms\":0.45025530953456844,\"prompt_per_second\":2220.962149305259,\"predicted_n\":65,\"predicted_ms\":692.057,\"predicted_per_token_ms\":10.813390625,\"predicted_per_second\":92.47793173105683,\"draft_n\":50,\"draft_n_accepted\":39}}"
+}

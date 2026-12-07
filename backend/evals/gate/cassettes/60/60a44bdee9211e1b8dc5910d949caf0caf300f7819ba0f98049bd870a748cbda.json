@@ -1,0 +1,13 @@
+{
+ "key": "60a44bdee9211e1b8dc5910d949caf0caf300f7819ba0f98049bd870a748cbda",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 2,
+  "tools": 10,
+  "stream": false,
+  "last_message": "Question: Which class do the repositories inherit from, and what does its add method do?\n\nSub-questions:\n1. What is the base class that the repository classes inherit from?\n2. What is the implementation of the add method in the base repository class?"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"choices\":[{\"finish_reason\":\"tool_calls\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":null,\"tool_calls\":[{\"type\":\"function\",\"function\":{\"name\":\"search_code\",\"arguments\":\"{\\\"query\\\":\\\"repository base class inheritance\\\"}\"},\"id\":\"kakD932RjA0H6xu9ZWkALzfMOIwgvo13\"},{\"type\":\"function\",\"function\":{\"name\":\"grep\",\"arguments\":\"{\\\"pattern\\\":\\\"class.*Repository\\\",\\\"is_regex\\\":true}\"},\"id\":\"qY7tuKhRDvwzhfi6BhLMeyQcqIRmCqu4\"}]}}],\"created\":1796645749,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"system_fingerprint\":\"b13019-2b6867fad\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":67,\"prompt_tokens\":2198,\"total_tokens\":2265,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-QipcwBiZBevsglWMdmeqZjiMRkVRAcbD\",\"timings\":{\"cache_n\":0,\"prompt_n\":2198,\"prompt_ms\":1024.656,\"prompt_per_token_ms\":0.46617652411282984,\"prompt_per_second\":2145.1101638013147,\"predicted_n\":67,\"predicted_ms\":858.575,\"predicted_per_token_ms\":13.008712121212122,\"predicted_per_second\":76.8715604344408,\"draft_n\":52,\"draft_n_accepted\":40}}"
+}

@@ -1,0 +1,13 @@
+{
+ "key": "715f1d386eee412d6fb474c8c51638f63646335827076b81d05e2d1a168fe073",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 2,
+  "tools": 0,
+  "stream": false,
+  "last_message": "Evidence:\n\n[7] src/shop/services/orders.py:1-25 (read_file)\n<source id=\"7\">\n 1 | from shop.repositories.orders import OrderRepository\n 2 | \n 3 | MAX_ITEMS = 50\n 4 | DISCOUNT_RATE = 0.1\n 5 | CURRENCY = \"EUR\"\n 6 | \n 7 | \n 8 | class OrderService:\n 9 |     \"\"\"Business rules for placing orders.\"\"\"\n10 | \n"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"id\":\"chatcmpl-83e865d0bb12\",\"object\":\"chat.completion\",\"created\":1796645993,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"verdict\\\": \\\"pass\\\", \\\"problems\\\": []}\",\"refusal\":null,\"reasoning_content\":null,\"tool_calls\":null,\"audio\":null},\"finish_reason\":\"stop\",\"logprobs\":null}],\"usage\":{\"prompt_tokens\":559,\"completion_tokens\":13,\"total_tokens\":572,\"prompt_tokens_details\":{\"cached_tokens\":0,\"audio_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":0,\"audio_tokens\":0,\"accepted_prediction_tokens\":0,\"rejected_prediction_tokens\":0}},\"system_fingerprint\":null}"
+}

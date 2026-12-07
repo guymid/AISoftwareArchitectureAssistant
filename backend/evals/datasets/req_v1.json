@@ -1,0 +1,221 @@
+{
+  "name": "req_v1",
+  "description": "Stage 5 exit: 10 requirement cases over the three reference repositories, each with the existing files that must change (scored for recall), files that may reasonably change (never counted against precision), and where new files belong. Written by Claude from reading the code, before any model output was seen; not yet human-verified.",
+  "author": "claude",
+  "human_verified": false,
+  "repos": [
+    {"name": "self", "source": ".", "local": true, "reindex": true},
+    {"name": "spring-petclinic", "source": "https://github.com/spring-projects/spring-petclinic"},
+    {"name": "domain-driven-hexagon", "source": "https://github.com/Sairyss/domain-driven-hexagon"}
+  ],
+  "cases": [
+    {
+      "id": "pc-owner-email",
+      "repo": "spring-petclinic",
+      "requirement": "Owners should have an email address. It is entered on the owner form (required, must be a valid email), shown on the owner details page, and stored in the database.",
+      "must": [
+        "src/main/java/org/springframework/samples/petclinic/owner/Owner.java",
+        "src/main/resources/templates/owners/createOrUpdateOwnerForm.html",
+        "src/main/resources/templates/owners/ownerDetails.html",
+        "src/main/resources/db/h2/schema.sql"
+      ],
+      "may": [
+        "src/main/resources/db/mysql/schema.sql",
+        "src/main/resources/db/postgres/schema.sql",
+        "src/main/resources/db/h2/data.sql",
+        "src/main/resources/db/mysql/data.sql",
+        "src/main/resources/db/postgres/data.sql",
+        "src/main/resources/templates/owners/ownersList.html",
+        "src/main/java/org/springframework/samples/petclinic/owner/OwnerController.java",
+        "src/main/java/org/springframework/samples/petclinic/model/Person.java",
+        "src/test/java/org/springframework/samples/petclinic/owner/OwnerControllerTests.java",
+        "src/test/java/org/springframework/samples/petclinic/owner/OwnerTests.java",
+        "src/test/java/org/springframework/samples/petclinic/model/ValidatorTests.java",
+        "src/test/java/org/springframework/samples/petclinic/service/ClinicServiceTests.java"
+      ],
+      "rationale": "Owner is the JPA entity (bean validation annotations live there); the form and details templates render its fields; schema.sql creates the owners table (h2 is the default profile, mysql/postgres are alternatives)."
+    },
+    {
+      "id": "pc-delete-visit",
+      "repo": "spring-petclinic",
+      "requirement": "Staff can delete a visit that was entered by mistake, from the owner details page where visits are listed. Ask for confirmation first.",
+      "must": [
+        "src/main/java/org/springframework/samples/petclinic/owner/VisitController.java",
+        "src/main/resources/templates/owners/ownerDetails.html"
+      ],
+      "may": [
+        "src/main/java/org/springframework/samples/petclinic/owner/Pet.java",
+        "src/main/java/org/springframework/samples/petclinic/owner/Owner.java",
+        "src/main/java/org/springframework/samples/petclinic/owner/Visit.java",
+        "src/main/java/org/springframework/samples/petclinic/owner/OwnerRepository.java",
+        "src/test/java/org/springframework/samples/petclinic/owner/VisitControllerTests.java",
+        "src/main/resources/templates/fragments/layout.html"
+      ],
+      "rationale": "VisitController owns the visit routes; ownerDetails.html lists the visits. Visits are reached through Pet/Owner (no VisitRepository), so removing one goes through the aggregate and OwnerRepository.save."
+    },
+    {
+      "id": "pc-vet-filter",
+      "repo": "spring-petclinic",
+      "requirement": "On the veterinarians page, let users filter the list by specialty (for example only radiology vets). The JSON endpoint should accept the same filter.",
+      "must": [
+        "src/main/java/org/springframework/samples/petclinic/vet/VetController.java",
+        "src/main/resources/templates/vets/vetList.html"
+      ],
+      "may": [
+        "src/main/java/org/springframework/samples/petclinic/vet/VetRepository.java",
+        "src/main/java/org/springframework/samples/petclinic/vet/Vets.java",
+        "src/main/java/org/springframework/samples/petclinic/vet/Vet.java",
+        "src/main/java/org/springframework/samples/petclinic/vet/Specialty.java",
+        "src/main/java/org/springframework/samples/petclinic/system/CacheConfiguration.java",
+        "src/test/java/org/springframework/samples/petclinic/vet/VetControllerTests.java"
+      ],
+      "rationale": "VetController serves both /vets.html and the /vets JSON resource; vetList.html renders the table. Filtering can be done in the repository (a new query) or in the controller, so VetRepository is optional; the vets cache in CacheConfiguration is affected if the repository query changes."
+    },
+    {
+      "id": "pc-pet-weight",
+      "repo": "spring-petclinic",
+      "requirement": "Record each pet's weight in kilograms. It is required when a pet is added or edited, must be greater than zero, and appears in the pet list on the owner page.",
+      "must": [
+        "src/main/java/org/springframework/samples/petclinic/owner/Pet.java",
+        "src/main/resources/templates/pets/createOrUpdatePetForm.html",
+        "src/main/resources/templates/owners/ownerDetails.html",
+        "src/main/resources/db/h2/schema.sql"
+      ],
+      "may": [
+        "src/main/java/org/springframework/samples/petclinic/owner/PetValidator.java",
+        "src/main/java/org/springframework/samples/petclinic/owner/PetController.java",
+        "src/main/resources/db/mysql/schema.sql",
+        "src/main/resources/db/postgres/schema.sql",
+        "src/main/resources/db/h2/data.sql",
+        "src/main/resources/db/mysql/data.sql",
+        "src/main/resources/db/postgres/data.sql",
+        "src/test/java/org/springframework/samples/petclinic/owner/PetValidatorTests.java",
+        "src/test/java/org/springframework/samples/petclinic/owner/PetControllerTests.java",
+        "src/test/java/org/springframework/samples/petclinic/service/ClinicServiceTests.java"
+      ],
+      "rationale": "Pet is the entity; the pet form and owner details render it; the pets table is in schema.sql. Validation can be annotations on Pet or the existing PetValidator, so the validator is optional."
+    },
+    {
+      "id": "ddh-update-address",
+      "repo": "domain-driven-hexagon",
+      "requirement": "Add an HTTP endpoint to update a user's address (country, street, postal code). It should follow the existing command pattern and publish the existing UserAddressUpdated domain event.",
+      "must": [
+        "src/modules/user/user.module.ts",
+        "src/configs/app.routes.ts"
+      ],
+      "may": [
+        "src/modules/user/domain/user.entity.ts",
+        "src/modules/user/domain/user.types.ts",
+        "src/modules/user/domain/user.errors.ts",
+        "src/modules/user/domain/value-objects/address.value-object.ts",
+        "src/modules/user/domain/events/user-address-updated.domain-event.ts",
+        "src/modules/user/database/user.repository.ts",
+        "src/modules/user/database/user.repository.port.ts",
+        "src/modules/user/user.mapper.ts",
+        "src/modules/user/user.di-tokens.ts",
+        "tests/user/user-shared-steps.ts",
+        "tests/test-utils/ApiClient.ts"
+      ],
+      "new_under": ["src/modules/user/commands/", "tests/user/"],
+      "rationale": "UserEntity.updateAddress already exists and emits the event, so the work is a new command folder (command, service, controller, request DTO) registered in user.module.ts with a route in app.routes.ts."
+    },
+    {
+      "id": "ddh-wallet-deposit",
+      "repo": "domain-driven-hexagon",
+      "requirement": "Users can deposit money into their wallet through a new HTTP endpoint. The amount must be positive; return the new balance.",
+      "must": [
+        "src/modules/wallet/wallet.module.ts",
+        "src/configs/app.routes.ts"
+      ],
+      "may": [
+        "src/modules/wallet/domain/wallet.entity.ts",
+        "src/modules/wallet/domain/wallet.errors.ts",
+        "src/modules/wallet/database/wallet.repository.ts",
+        "src/modules/wallet/database/wallet.repository.port.ts",
+        "src/modules/wallet/wallet.mapper.ts",
+        "src/modules/wallet/wallet.di-tokens.ts",
+        "src/libs/exceptions/exceptions.ts",
+        "tests/test-utils/ApiClient.ts"
+      ],
+      "new_under": ["src/modules/wallet/commands/", "tests/wallet/"],
+      "rationale": "WalletEntity.deposit exists; the wallet module has no controllers or command bus yet, so wallet.module.ts must register the new controller and command handler (and import CqrsModule), and app.routes.ts needs the route."
+    },
+    {
+      "id": "ddh-delete-wallet",
+      "repo": "domain-driven-hexagon",
+      "requirement": "When a user is deleted, their wallet must be deleted too, in the same transaction.",
+      "must": [
+        "src/modules/wallet/wallet.module.ts"
+      ],
+      "may": [
+        "src/modules/wallet/database/wallet.repository.ts",
+        "src/modules/wallet/database/wallet.repository.port.ts",
+        "src/modules/wallet/domain/wallet.entity.ts",
+        "src/modules/wallet/domain/wallet.errors.ts",
+        "src/modules/user/domain/events/user-deleted.domain-event.ts",
+        "src/modules/user/commands/delete-user/delete-user.service.ts",
+        "src/libs/db/sql-repository.base.ts",
+        "src/libs/ddd/repository.port.ts",
+        "tests/user/delete-user/delete-user.e2e-spec.ts"
+      ],
+      "new_under": ["src/modules/wallet/application/event-handlers/"],
+      "rationale": "Mirrors create-wallet-when-user-is-created: a new domain event handler for UserDeletedDomainEvent, registered in wallet.module.ts. The repository may need a lookup by user id."
+    },
+    {
+      "id": "self-composer",
+      "repo": "self",
+      "requirement": "Support PHP projects: read composer.json so that their Composer packages (require and require-dev) appear in the dependency list and in the architecture analysis.",
+      "must": [
+        "backend/app/ingestion/manifests.py"
+      ],
+      "may": [
+        "backend/tests/unit/test_ingestion.py",
+        "backend/app/analysis/deps.py",
+        "backend/app/ingestion/pipeline.py",
+        "backend/app/ingestion/files.py",
+        "README.md",
+        "docs/PLAN.md"
+      ],
+      "rationale": "All manifest parsers and the filename dispatch (_parser_for) live in manifests.py; the pipeline calls parse_manifest generically, so one file must change (plus tests)."
+    },
+    {
+      "id": "self-rename-repo",
+      "repo": "self",
+      "requirement": "Let users rename a repository from the repository page. The new name must not be empty and is shown everywhere the repository is listed.",
+      "must": [
+        "backend/app/api/repos.py",
+        "backend/app/api/schemas.py",
+        "lib/api/client.ts",
+        "app/repos/[id]/RepoWorkspace.tsx"
+      ],
+      "may": [
+        "lib/api/schema.d.ts",
+        "lib/api/openapi.json",
+        "backend/app/models.py",
+        "backend/tests/integration/test_ingestion_pipeline.py",
+        "backend/tests/integration/conftest.py",
+        "app/page.tsx",
+        "app/repos/[id]/page.tsx"
+      ],
+      "rationale": "The repos router has no update route yet (needs a PATCH and a request schema); the frontend calls the API through lib/api/client.ts and the repository page header is RepoWorkspace.tsx. Repository.name already exists, so no migration."
+    },
+    {
+      "id": "self-max-files",
+      "repo": "self",
+      "requirement": "Add a configurable limit on the number of files a repository may have. Indexing a repository with more indexable files than the limit fails with a clear error message instead of running for a long time.",
+      "must": [
+        "backend/app/core/config.py",
+        "backend/app/ingestion/pipeline.py"
+      ],
+      "may": [
+        "backend/app/ingestion/files.py",
+        "backend/tests/integration/test_ingestion_pipeline.py",
+        "backend/tests/unit/test_ingestion.py",
+        ".env.example",
+        "README.md",
+        "app/repos/[id]/JobProgress.tsx"
+      ],
+      "rationale": "Settings live in core/config.py (max_file_bytes is the precedent); run_ingestion discovers files via files.iter_source_files and is where the job should fail early."
+    }
+  ]
+}

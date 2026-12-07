@@ -1,0 +1,13 @@
+{
+ "key": "9b1652c050c69f48b4ed03cbdbfe7bbcdd857cb33c60427d0b62b41b34c72965",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 2,
+  "tools": 0,
+  "stream": false,
+  "last_message": "Sources:\n\n[1] tests/test_users.py:6-7 · test_normalise_email\n<source id=\"1\">\ndef test_normalise_email():\n    assert normalise_email(\"  Ann@Example.COM \") == \"ann@example.com\"\n</source>\n\n[2] app/services/users.py:4-5 · normalise_email\n<source id=\"2\">\ndef normalise_email(email: str) -> str:\n    return"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"id\":\"chatcmpl-2d167415ac0f\",\"object\":\"chat.completion\",\"created\":1796645505,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"Emails are normalised by trimming surrounding whitespace and lowercasing the whole string, via `normalise_email` in `app/services/users.py`:\\n\\n```python\\ndef normalise_email(email: str) -> str:\\n    return email.strip().lower()\\n```\\n[2]\\n\\nThis is applied at write time in `UserRepository.add`, which passes the normalised value both to the `INSERT` statement and to the returned `User` object [6]. The behaviour is covered by a test asserting that `\\\"  Ann@Example.COM \\\"` becomes `\\\"ann@example.com\\\"` [1].\\n\\nNote: `normalise_email` is imported into `app/repositories/users.py` [3], but the repository's `find_by_name` builds SQL with an f-string interpolation of the raw name parameter rather than bound parameters [6] — that's a separate concern from email normalisation.\",\"refusal\":null,\"reasoning_content\":\"The user asks how emails are normalised before storage. Answer: `normalise_email` in app/services/users.py strips whitespace and lowercases; applied in UserRepository.add. Cite [1,2,6].\",\"tool_calls\":null,\"audio\":null},\"finish_reason\":\"stop\",\"logprobs\":null}],\"usage\":{\"prompt_tokens\":1095,\"completion_tokens\":226,\"total_tokens\":1321,\"prompt_tokens_details\":{\"cached_tokens\":0,\"audio_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":43,\"audio_tokens\":0,\"accepted_prediction_tokens\":0,\"rejected_prediction_tokens\":0}},\"system_fingerprint\":null}"
+}

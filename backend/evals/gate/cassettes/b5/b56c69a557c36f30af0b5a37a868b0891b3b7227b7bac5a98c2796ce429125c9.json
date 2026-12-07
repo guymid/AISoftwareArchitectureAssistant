@@ -1,0 +1,13 @@
+{
+ "key": "b56c69a557c36f30af0b5a37a868b0891b3b7227b7bac5a98c2796ce429125c9",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 2,
+  "tools": 0,
+  "stream": false,
+  "last_message": "Which FastAPI version does each dependency manifest declare?"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"id\":\"chatcmpl-1c6c9880ee41\",\"object\":\"chat.completion\",\"created\":1796646054,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"```json\\n[\\n  \\\"What FastAPI version is declared in requirements.txt?\\\",\\n  \\\"What FastAPI version is declared in pyproject.toml?\\\",\\n  \\\"What FastAPI version is declared in setup.py or setup.cfg?\\\"\\n]\\n```\",\"refusal\":null,\"reasoning_content\":null,\"tool_calls\":null,\"audio\":null},\"finish_reason\":\"stop\",\"logprobs\":null}],\"usage\":{\"prompt_tokens\":88,\"completion_tokens\":53,\"total_tokens\":141,\"prompt_tokens_details\":{\"cached_tokens\":0,\"audio_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":0,\"audio_tokens\":0,\"accepted_prediction_tokens\":0,\"rejected_prediction_tokens\":0}},\"system_fingerprint\":null}"
+}

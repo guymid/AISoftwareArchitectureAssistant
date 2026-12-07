@@ -1,0 +1,13 @@
+{
+ "key": "94547b1ee636d86f4fb4065fc0bae910806b5c7d0162f6f925c9bb2ba927d1ce",
+ "request": {
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "messages": 2,
+  "tools": 0,
+  "stream": false,
+  "last_message": "How does the web client fetch a customer's orders?"
+ },
+ "status": 200,
+ "content_type": "application/json",
+ "body": "{\"id\":\"chatcmpl-565f0e24c3d4\",\"object\":\"chat.completion\",\"created\":1796645955,\"model\":\"unsloth/Qwen4-35B-A3B-GGUF\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"```json\\n[\\n  \\\"What API endpoint or method does the web client use to retrieve customer orders?\\\",\\n  \\\"How is the order data fetched and rendered in the web client component?\\\",\\n  \\\"What parameters (e.g., customer ID, pagination) are passed when fetching orders?\\\"\\n]\\n```\",\"refusal\":null,\"reasoning_content\":null,\"tool_calls\":null,\"audio\":null},\"finish_reason\":\"stop\",\"logprobs\":null}],\"usage\":{\"prompt_tokens\":89,\"completion_tokens\":64,\"total_tokens\":153,\"prompt_tokens_details\":{\"cached_tokens\":0,\"audio_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":0,\"audio_tokens\":0,\"accepted_prediction_tokens\":0,\"rejected_prediction_tokens\":0}},\"system_fingerprint\":null}"
+}

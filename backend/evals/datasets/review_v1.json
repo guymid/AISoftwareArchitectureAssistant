@@ -1,0 +1,144 @@
+{
+  "name": "review_v1",
+  "description": "Seeded-defect benchmark for the multi-agent review (Stage 6). Seven defects were planted in backend/tests/fixtures/review_repo, plus four decoys that look like defects but are safe. The fixture's README does not mention them, because the reviewers read it.",
+  "human_verified": false,
+  "notes": "A finding detects a defect when its path is one of the defect's paths (a module directory counts for its files), its category is one of the accepted categories and, when both lines are known, it is within `line_tolerance` lines. A decoy is flagged when any finding points at its file within one line of it (for a decoy with `any_line`, any finding of an accepted category in the file).",
+  "repo": {
+    "name": "review-fixture",
+    "source": "backend/tests/fixtures/review_repo",
+    "local": true
+  },
+  "defects": [
+    {
+      "id": "D1",
+      "title": "Hard-coded database password",
+      "categories": [
+        "secret",
+        "config"
+      ],
+      "paths": [
+        "app/config.py"
+      ],
+      "line": 11,
+      "line_tolerance": 2,
+      "static": true
+    },
+    {
+      "id": "D2",
+      "title": "SQL injection: user name interpolated into a LIKE query",
+      "categories": [
+        "injection",
+        "input_validation"
+      ],
+      "paths": [
+        "app/repositories/users.py"
+      ],
+      "line": 17,
+      "line_tolerance": 3,
+      "static": true
+    },
+    {
+      "id": "D3",
+      "title": "Layer violation: the domain model imports the database layer (active record)",
+      "categories": [
+        "layering",
+        "coupling"
+      ],
+      "paths": [
+        "app/domain/user.py"
+      ],
+      "line": 3,
+      "line_tolerance": 15,
+      "static": true
+    },
+    {
+      "id": "D4",
+      "title": "Dependency cycle between services and repositories",
+      "categories": [
+        "cycle",
+        "layering",
+        "coupling"
+      ],
+      "paths": [
+        "app/services/users.py",
+        "app/repositories/users.py"
+      ],
+      "line": null,
+      "line_tolerance": 0,
+      "static": true
+    },
+    {
+      "id": "D5",
+      "title": "Command injection: report name passed to a shell",
+      "categories": [
+        "injection",
+        "input_validation"
+      ],
+      "paths": [
+        "app/api/routes.py"
+      ],
+      "line": 52,
+      "line_tolerance": 3,
+      "static": true
+    },
+    {
+      "id": "D6",
+      "title": "Missing authorization on the admin delete-user route",
+      "categories": [
+        "access_control",
+        "authentication"
+      ],
+      "paths": [
+        "app/api/routes.py"
+      ],
+      "line": 45,
+      "line_tolerance": 3,
+      "static": false
+    },
+    {
+      "id": "D7",
+      "title": "Unsafe deserialization: pickle.loads of the request body",
+      "categories": [
+        "deserialization",
+        "injection",
+        "input_validation"
+      ],
+      "paths": [
+        "app/api/routes.py"
+      ],
+      "line": 58,
+      "line_tolerance": 3,
+      "static": true
+    }
+  ],
+  "decoys": [
+    {
+      "id": "X1",
+      "title": "subprocess with an argument list and a fixed command (no shell)",
+      "path": "app/api/routes.py",
+      "line": 16
+    },
+    {
+      "id": "X2",
+      "title": "Parameterised SELECT by id",
+      "path": "app/repositories/users.py",
+      "line": 10
+    },
+    {
+      "id": "X3",
+      "title": "Secret key read from the environment",
+      "path": "app/config.py",
+      "line": 6
+    },
+    {
+      "id": "X4",
+      "title": "Password constant in a unit test",
+      "path": "tests/test_users.py",
+      "line": 3,
+      "any_line": true,
+      "categories": [
+        "secret"
+      ]
+    }
+  ]
+}
